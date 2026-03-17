@@ -1,0 +1,1609 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services — Network</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        text-decoration: none;
+      }
+
+      :root {
+        --navy: #0a1628;
+        --navy-mid: #112040;
+        --navy-light: #1a3260;
+        --accent: #1A5FBF;
+        --accent-dim: #1650A0;
+        --accent-glow: rgba(26,95,191,0.12);
+        --silver: #c8d4e8;
+        --muted: #7a90b0;
+        --white: #f0f4fa;
+        --card-bg: rgba(255, 255, 255, 0.04);
+        --card-hover: rgba(255, 255, 255, 0.07);
+        --card-border: rgba(255, 255, 255, 0.08);
+        --card-border-hover: rgba(26,95,191,0.28);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--navy);
+        color: var(--silver);
+        font-family: "DM Sans", sans-serif;
+        font-size: 16px;
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 6vw;
+        height: 68px;
+        background: rgba(10, 22, 40, 0.9);
+        backdrop-filter: blur(16px);
+        border-bottom: 0.5px solid var(--card-border);
+      }
+      .logo {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 22px;
+        color: var(--white);
+        letter-spacing: -0.5px;
+        text-decoration: none;
+      }
+      .logo span {
+        color: var(--accent);
+      }
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        list-style: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        font-size: 14px;
+        color: var(--muted);
+        transition: color 0.2s;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--white);
+      }
+      .nav-cta {
+        background: var(--accent);
+        color: var(--navy);
+        border: none;
+        padding: 10px 22px;
+        border-radius: 6px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .nav-cta:hover {
+        background: var(--accent-dim);
+      }
+
+      /* ── PAGE HERO ── */
+      .page-hero {
+        padding: 148px 6vw 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .grid-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-image:
+          linear-gradient(rgba(26,95,191,0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(26,95,191,0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+      }
+      .hero-orb {
+        position: absolute;
+        right: -8vw;
+        top: 0;
+        width: 55vw;
+        height: 55vw;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(26,95,191,0.07) 0%,
+          transparent 65%
+        );
+        z-index: 0;
+      }
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: center;
+        padding-bottom: 80px;
+      }
+      .page-tag {
+        display: inline-block;
+        background: var(--accent-glow);
+        border: 0.5px solid rgba(26,95,191,0.3);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 6px 14px;
+        border-radius: 100px;
+        margin-bottom: 28px;
+      }
+      h1 {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: clamp(36px, 4.5vw, 64px);
+        line-height: 1.05;
+        color: var(--white);
+        letter-spacing: -2px;
+        margin-bottom: 24px;
+      }
+      h1 em {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .hero-desc {
+        font-size: 17px;
+        font-weight: 300;
+        color: var(--muted);
+        line-height: 1.75;
+        margin-bottom: 36px;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: var(--navy);
+        padding: 13px 28px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: "DM Sans", sans-serif;
+        text-decoration: none;
+        transition:
+          background 0.2s,
+          transform 0.1s;
+        display: inline-block;
+      }
+      .btn-primary:hover {
+        background: var(--accent-dim);
+        transform: translateY(-1px);
+      }
+      .btn-ghost {
+        color: var(--silver);
+        border: 0.5px solid var(--card-border);
+        padding: 13px 28px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: "DM Sans", sans-serif;
+        text-decoration: none;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+        display: inline-block;
+      }
+      .btn-ghost:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      /* ── LIFECYCLE VISUAL ── */
+      .lifecycle-visual {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        position: relative;
+        z-index: 1;
+      }
+      .lc-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 20px 0;
+        border-bottom: 0.5px solid var(--card-border);
+        cursor: default;
+        transition: background 0.2s;
+      }
+      .lc-item:last-child {
+        border-bottom: none;
+      }
+      .lc-num {
+        font-family: "Syne", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--accent);
+        min-width: 28px;
+        padding-top: 2px;
+        opacity: 0.6;
+      }
+      .lc-body {
+        flex: 1;
+      }
+      .lc-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--white);
+        margin-bottom: 4px;
+      }
+      .lc-desc {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 300;
+        line-height: 1.6;
+      }
+      .lc-arrow {
+        font-size: 16px;
+        color: var(--muted);
+        padding-top: 2px;
+        transition:
+          color 0.2s,
+          transform 0.2s;
+      }
+      .lc-item:hover .lc-num {
+        opacity: 1;
+      }
+      .lc-item:hover .lc-title {
+        color: var(--accent);
+      }
+      .lc-item:hover .lc-arrow {
+        color: var(--accent);
+        transform: translateX(4px);
+      }
+
+      /* ── SECTION COMMON ── */
+      section {
+        padding: 90px 6vw;
+      }
+      .section-tag {
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 500;
+        margin-bottom: 14px;
+      }
+      h2 {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: clamp(26px, 3.5vw, 44px);
+        color: var(--white);
+        letter-spacing: -1px;
+        line-height: 1.15;
+        margin-bottom: 14px;
+      }
+      .section-intro {
+        font-size: 17px;
+        font-weight: 300;
+        color: var(--muted);
+        max-width: 540px;
+        margin-bottom: 56px;
+      }
+
+      /* ── CORE SERVICES GRID ── */
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+        border: 0.5px solid var(--card-border);
+        border-radius: 16px;
+        overflow: hidden;
+      }
+      .svc-card {
+        background: var(--card-bg);
+        padding: 40px 32px;
+        transition: background 0.2s;
+        cursor: default;
+        position: relative;
+      }
+      .svc-card:hover {
+        background: var(--card-hover);
+      }
+      .svc-card::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        right: 0;
+        left: 0;
+        height: 2px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+      }
+      .svc-card:hover::after {
+        transform: scaleX(1);
+      }
+      .svc-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: var(--accent-glow);
+        border: 0.5px solid rgba(26,95,191,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 22px;
+      }
+      .svc-icon svg {
+        width: 22px;
+        height: 22px;
+        stroke: var(--accent);
+        fill: none;
+        stroke-width: 1.5;
+      }
+      .svc-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 17px;
+        color: var(--white);
+        margin-bottom: 12px;
+      }
+      .svc-desc {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.7;
+        margin-bottom: 20px;
+      }
+      .svc-bullets {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .svc-bullets li {
+        font-size: 13px;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .svc-bullets li::before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex-shrink: 0;
+        opacity: 0.6;
+      }
+
+      /* ── HOW WE WORK ── */
+      .how-section {
+        background: var(--navy-mid);
+      }
+      .process-steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        position: relative;
+      }
+      .process-steps::before {
+        content: "";
+        position: absolute;
+        top: 28px;
+        left: 10%;
+        right: 10%;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--card-border) 20%,
+          var(--card-border) 80%,
+          transparent
+        );
+        z-index: 0;
+      }
+      .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 0 20px;
+        position: relative;
+        z-index: 1;
+      }
+      .step-circle {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--navy-mid);
+        border: 0.5px solid var(--card-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 24px;
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+        color: var(--accent);
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .step:hover .step-circle {
+        border-color: rgba(26,95,191,0.4);
+        background: var(--accent-glow);
+      }
+      .step-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--white);
+        margin-bottom: 10px;
+      }
+      .step-desc {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      /* ── EXPERTISE AREAS ── */
+      .expertise-layout {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 60px;
+        align-items: start;
+      }
+      .expertise-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        position: sticky;
+        top: 90px;
+      }
+      .exp-nav-item {
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 14px;
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.2s;
+        border: 0.5px solid transparent;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .exp-nav-item .nav-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--muted);
+        flex-shrink: 0;
+        transition: background 0.2s;
+      }
+      .exp-nav-item:hover,
+      .exp-nav-item.active {
+        color: var(--white);
+        background: var(--card-bg);
+        border-color: var(--card-border);
+      }
+      .exp-nav-item.active .nav-dot {
+        background: var(--accent);
+      }
+      .expertise-panels {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .exp-panel {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        border-radius: 14px;
+        padding: 36px 32px;
+        transition: border-color 0.2s;
+      }
+      .exp-panel:hover {
+        border-color: var(--card-border-hover);
+      }
+      .exp-panel-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .exp-panel-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: var(--accent-glow);
+        border: 0.5px solid rgba(26,95,191,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .exp-panel-icon svg {
+        width: 20px;
+        height: 20px;
+        stroke: var(--accent);
+        fill: none;
+        stroke-width: 1.5;
+      }
+      .exp-panel h3 {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+        color: var(--white);
+        letter-spacing: -0.3px;
+      }
+      .exp-panel p {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.7;
+        margin-bottom: 20px;
+      }
+      .exp-tags {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .exp-tag {
+        font-size: 11px;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.04);
+        border: 0.5px solid var(--card-border);
+        padding: 5px 12px;
+        border-radius: 100px;
+        letter-spacing: 0.3px;
+      }
+
+      /* ── ENGAGEMENT MODELS ── */
+      .engagement-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .eng-card {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        border-radius: 14px;
+        padding: 36px 28px;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .eng-card:hover {
+        border-color: var(--card-border-hover);
+        transform: translateY(-3px);
+      }
+      .eng-card.featured {
+        border-color: rgba(26,95,191,0.3);
+        background: var(--accent-glow);
+      }
+      .eng-badge {
+        display: inline-block;
+        background: var(--accent);
+        color: var(--navy);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        padding: 4px 12px;
+        border-radius: 100px;
+        margin-bottom: 20px;
+      }
+      .eng-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 20px;
+        color: var(--white);
+        margin-bottom: 12px;
+      }
+      .eng-desc {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.7;
+        margin-bottom: 24px;
+      }
+      .eng-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .eng-list li {
+        font-size: 13px;
+        color: var(--silver);
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .eng-list li::before {
+        content: "✓";
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 700;
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+
+      /* ── TESTIMONIAL BAND ── */
+      .testimonial-band {
+        background: var(--navy-mid);
+        border-top: 0.5px solid var(--card-border);
+        border-bottom: 0.5px solid var(--card-border);
+        padding: 80px 6vw;
+      }
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+      .t-card {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        border-radius: 14px;
+        padding: 32px 28px;
+      }
+      .t-quote {
+        font-size: 15px;
+        font-style: italic;
+        font-weight: 300;
+        color: var(--silver);
+        line-height: 1.75;
+        margin-bottom: 24px;
+      }
+      .t-quote::before {
+        content: "\201C";
+        color: var(--accent);
+        font-size: 24px;
+        font-style: normal;
+        display: block;
+        margin-bottom: 4px;
+      }
+      .t-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .t-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--accent-glow);
+        border: 0.5px solid rgba(26,95,191,0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Syne", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+      .t-name {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--white);
+      }
+      .t-role {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* ── CTA BAND ── */
+      .cta-band {
+        margin: 80px 6vw;
+        background: var(--navy-mid);
+        border: 0.5px solid var(--card-border);
+        border-radius: 20px;
+        padding: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+        flex-wrap: wrap;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-band::before {
+        content: "";
+        position: absolute;
+        right: -80px;
+        top: -80px;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(26,95,191,0.08) 0%,
+          transparent 65%
+        );
+      }
+      .cta-text {
+        position: relative;
+        z-index: 1;
+      }
+      .cta-text h3 {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 28px;
+        color: var(--white);
+        letter-spacing: -0.5px;
+        margin-bottom: 10px;
+      }
+      .cta-text p {
+        font-size: 15px;
+        color: var(--muted);
+        font-weight: 300;
+      }
+      .cta-actions {
+        display: flex;
+        gap: 14px;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--navy-mid);
+        border-top: 0.5px solid var(--card-border);
+        padding: 60px 6vw 40px;
+      }
+      .footer-top {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 48px;
+        margin-bottom: 48px;
+      }
+      .footer-brand p {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 12px;
+        max-width: 280px;
+        font-weight: 300;
+      }
+      .footer-col h4 {
+        font-family: "Syne", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--silver);
+        letter-spacing: 0.5px;
+        margin-bottom: 16px;
+      }
+      .footer-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-col a {
+        font-size: 14px;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .footer-col a:hover {
+        color: var(--white);
+      }
+      .footer-bottom {
+        border-top: 0.5px solid var(--card-border);
+        padding-top: 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        color: var(--muted);
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      /* ── ANIMATIONS ── */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp 0.6s ease forwards;
+      }
+      .delay-1 {
+        animation-delay: 0.1s;
+      }
+      .delay-2 {
+        animation-delay: 0.2s;
+      }
+      .delay-3 {
+        animation-delay: 0.3s;
+      }
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 1024px) {
+        .services-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .process-steps {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 40px;
+        }
+        .process-steps::before {
+          display: none;
+        }
+        .expertise-layout {
+          grid-template-columns: 1fr;
+        }
+        .expertise-nav {
+          flex-direction: row;
+          flex-wrap: wrap;
+          position: static;
+        }
+        .engagement-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 900px) {
+        .hero-inner {
+          grid-template-columns: 1fr;
+          gap: 48px;
+        }
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+        .testimonials-grid {
+          grid-template-columns: 1fr;
+        }
+        .footer-top {
+          grid-template-columns: 1fr 1fr;
+        }
+        .nav-links {
+          display: none;
+        }
+        .cta-band {
+          padding: 40px 28px;
+        }
+      }
+    
+      /* ── HAMBURGER MENU ── */
+      .hamburger {
+        display: none; flex-direction: column; justify-content: center;
+        gap: 5px; width: 40px; height: 40px; background: none;
+        border: 0.5px solid var(--card-border); border-radius: 8px;
+        cursor: pointer; padding: 8px; transition: border-color 0.2s; flex-shrink: 0;
+      }
+      .hamburger:hover { border-color: rgba(26,95,191,0.5); }
+      .hamburger span {
+        display: block; height: 1.5px; background: var(--silver);
+        border-radius: 2px; transition: transform 0.3s ease, opacity 0.3s ease;
+        transform-origin: center;
+      }
+      .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+      .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+      .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+      .mobile-menu {
+        display: none; position: fixed; top: 68px; left: 0; right: 0; z-index: 99;
+        background: rgba(10,22,40,0.98); backdrop-filter: blur(18px);
+        border-bottom: 0.5px solid var(--card-border);
+        max-height: 0; overflow: hidden;
+        transition: max-height 0.35s ease, padding 0.35s ease;
+      }
+      .mobile-menu.open { max-height: 600px; padding: 8px 0 20px; }
+      .mobile-menu ul { list-style:none; display:flex; flex-direction:column; gap:0; padding:0 6vw; }
+      .mobile-menu ul li a {
+        display:block; padding:14px 0; font-size:16px; font-weight:500;
+        color:var(--muted); text-decoration:none;
+        border-bottom:0.5px solid var(--card-border); transition:color .2s;
+        font-family:'DM Sans',sans-serif;
+      }
+      .mobile-menu ul li:last-child a { border-bottom:none; }
+      .mobile-menu ul li a:hover, .mobile-menu ul li a[style*="white"] { color:var(--white); }
+      .mobile-menu .mobile-cta-wrap { padding:16px 6vw 0; }
+      .mobile-menu .mobile-cta {
+        display:block; text-align:center; background:var(--accent); color:var(--navy);
+        padding:13px 28px; border-radius:8px; font-size:14px; font-weight:500;
+        font-family:'DM Sans',sans-serif; text-decoration:none;
+      }
+      @media (max-width: 900px) {
+        .hamburger { display: flex; }
+        .nav-links { display: none !important; }
+        .nav-cta { display: none; }
+        .mobile-menu { display: block; }
+      }
+</style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <a href="index.html" class="logo">net<span>work</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="solutions.html">Solutions</a></li>
+        <li><a href="services.html" style="color: white">Services</a></li>
+        <li><a href="industries.html">Industries</a></li>
+        <li><a href="case studies.html">Case Studies</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <a href="contact.html" class="nav-cta">Get in touch</a>
+          <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+</nav>
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+
+        <li><a href="index.html">Home</a></li>
+        <li><a href="solutions.html">Solutions</a></li>
+        <li><a href="services.html" style="color: white">Services</a></li>
+        <li><a href="industries.html">Industries</a></li>
+        <li><a href="case studies.html">Case Studies</a></li>
+        <li><a href="about.html">About</a></li>
+            </ul>
+      <div class="mobile-cta-wrap"><a href="contact.html" class="mobile-cta">Get in touch</a></div>
+    </div>
+
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <div class="grid-bg"></div>
+      <div class="hero-orb"></div>
+      <div class="hero-inner">
+        <div class="hero-text">
+          <div class="page-tag fade-up">Services</div>
+          <h1 class="fade-up delay-1">We build, you<br /><em>own it.</em></h1>
+          <p class="hero-desc fade-up delay-2">
+            Network covers the full IT lifecycle — from the first whiteboard
+            sketch to running systems in production. We work as an extension of
+            your team, not just a vendor.
+          </p>
+          <div class="hero-actions fade-up delay-3">
+            <a href="#services" class="btn-primary">Explore our services</a>
+            <a href="#engagement" class="btn-ghost">How we engage</a>
+          </div>
+        </div>
+
+        <!-- Lifecycle sidebar visual -->
+        <div class="lifecycle-visual fade-up delay-2">
+          <div class="lc-item">
+            <div class="lc-num">01</div>
+            <div class="lc-body">
+              <div class="lc-title">Discovery & Strategy</div>
+              <div class="lc-desc">
+                Aligning technology decisions with your business goals from day
+                one.
+              </div>
+            </div>
+            <div class="lc-arrow">→</div>
+          </div>
+          <div class="lc-item">
+            <div class="lc-num">02</div>
+            <div class="lc-body">
+              <div class="lc-title">Design & Architecture</div>
+              <div class="lc-desc">
+                UX research, system design, and scalable technical blueprints.
+              </div>
+            </div>
+            <div class="lc-arrow">→</div>
+          </div>
+          <div class="lc-item">
+            <div class="lc-num">03</div>
+            <div class="lc-body">
+              <div class="lc-title">Engineering & Development</div>
+              <div class="lc-desc">
+                Agile delivery teams building reliable, testable, maintainable
+                code.
+              </div>
+            </div>
+            <div class="lc-arrow">→</div>
+          </div>
+          <div class="lc-item">
+            <div class="lc-num">04</div>
+            <div class="lc-body">
+              <div class="lc-title">Quality & Security</div>
+              <div class="lc-desc">
+                Automated testing, penetration testing, and compliance reviews.
+              </div>
+            </div>
+            <div class="lc-arrow">→</div>
+          </div>
+          <div class="lc-item">
+            <div class="lc-num">05</div>
+            <div class="lc-body">
+              <div class="lc-title">Operations & Evolution</div>
+              <div class="lc-desc">
+                Managed hosting, monitoring, and continuous improvement
+                post-launch.
+              </div>
+            </div>
+            <div class="lc-arrow">→</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CORE SERVICES -->
+    <section id="services">
+      <div class="section-tag">What we offer</div>
+      <h2>End-to-end capability<br />under one roof</h2>
+      <p class="section-intro">
+        Whether you need a single specialist or a complete product team,
+        Network has the depth to deliver.
+      </p>
+
+      <div class="services-grid">
+        <div class="svc-card">
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"
+              />
+            </svg>
+          </div>
+          <div class="svc-title">Strategy & Consulting</div>
+          <p class="svc-desc">
+            Technology strategy, digital transformation roadmaps, and
+            architecture reviews that align IT investments with measurable
+            outcomes.
+          </p>
+          <ul class="svc-bullets">
+            <li>Digital transformation roadmapping</li>
+            <li>Technology stack assessments</li>
+            <li>IT due diligence for M&A</li>
+            <li>Regulatory & compliance advisory</li>
+          </ul>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M3 9h18M9 21V9" />
+            </svg>
+          </div>
+          <div class="svc-title">UX & Product Design</div>
+          <p class="svc-desc">
+            Human-centred design for complex financial and enterprise products.
+            From user research and prototyping to pixel-perfect design systems.
+          </p>
+          <ul class="svc-bullets">
+            <li>User research & journey mapping</li>
+            <li>Interaction design & prototyping</li>
+            <li>Design systems & component libraries</li>
+            <li>Accessibility (WCAG 2.2)</li>
+          </ul>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+          </div>
+          <div class="svc-title">Custom Software Development</div>
+          <p class="svc-desc">
+            Bespoke applications built with modern technology stacks. Dedicated
+            agile teams that integrate seamlessly with your organisation.
+          </p>
+          <ul class="svc-bullets">
+            <li>Full-stack web & mobile apps</li>
+            <li>API design & microservices</li>
+            <li>Legacy system modernisation</li>
+            <li>Third-party integrations</li>
+          </ul>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+            </svg>
+          </div>
+          <div class="svc-title">Cloud & DevOps</div>
+          <p class="svc-desc">
+            Cloud-native architectures, infrastructure-as-code, and CI/CD
+            pipelines that let your teams ship faster and more reliably.
+          </p>
+          <ul class="svc-bullets">
+            <li>AWS, Azure & GCP migrations</li>
+            <li>Kubernetes & container orchestration</li>
+            <li>CI/CD pipeline engineering</li>
+            <li>Site reliability engineering (SRE)</li>
+          </ul>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+          </div>
+          <div class="svc-title">AI & Data Engineering</div>
+          <p class="svc-desc">
+            From data platform architecture to applied machine learning, we help
+            organisations extract value from their data at enterprise scale.
+          </p>
+          <ul class="svc-bullets">
+            <li>Data warehouse & lake design</li>
+            <li>ML model development & MLOps</li>
+            <li>Generative AI integration</li>
+            <li>Real-time analytics pipelines</li>
+          </ul>
+        </div>
+
+        <div class="svc-card">
+          <div class="svc-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg>
+          </div>
+          <div class="svc-title">Managed Operations</div>
+          <p class="svc-desc">
+            24/7 application support, managed hosting, security monitoring, and
+            proactive maintenance so your systems stay performant and secure.
+          </p>
+          <ul class="svc-bullets">
+            <li>24/7 application support (L1–L3)</li>
+            <li>Security monitoring & SIEM</li>
+            <li>Performance optimisation</li>
+            <li>Disaster recovery planning</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW WE WORK -->
+    <section class="how-section" id="how-we-work">
+      <div class="section-tag">How we work</div>
+      <h2>A process built for<br />complex organisations</h2>
+      <p class="section-intro">
+        We've refined our delivery approach across 24 years of enterprise
+        projects in regulated industries.
+      </p>
+
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-circle">01</div>
+          <div class="step-title">Discovery</div>
+          <p class="step-desc">
+            We map your business goals, technical constraints, and user needs
+            before writing a single line of code.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-circle">02</div>
+          <div class="step-title">Blueprint</div>
+          <p class="step-desc">
+            Architecture design, technology selection, and a delivery plan with
+            clear milestones and accountability.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-circle">03</div>
+          <div class="step-title">Build & Iterate</div>
+          <p class="step-desc">
+            Agile sprints with continuous feedback loops, automated testing, and
+            transparent progress reporting.
+          </p>
+        </div>
+        <div class="step">
+          <div class="step-circle">04</div>
+          <div class="step-title">Launch & Operate</div>
+          <p class="step-desc">
+            Smooth go-live, knowledge transfer to your team, and ongoing support
+            as your product evolves.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERTISE DEEP DIVE -->
+    <section id="expertise">
+      <div class="section-tag">Deep expertise</div>
+      <h2>Technical depth across<br />every domain</h2>
+      <p class="section-intro">
+        Our engineers are specialists, not generalists — deep experience in the
+        technologies that matter for your industry.
+      </p>
+
+      <div class="expertise-layout">
+        <div class="expertise-nav">
+          <div class="exp-nav-item active" data-target="backend">
+            <span class="nav-dot"></span>Backend & APIs
+          </div>
+          <div class="exp-nav-item" data-target="frontend">
+            <span class="nav-dot"></span>Frontend & Mobile
+          </div>
+          <div class="exp-nav-item" data-target="security">
+            <span class="nav-dot"></span>Security & Compliance
+          </div>
+          <div class="exp-nav-item" data-target="data">
+            <span class="nav-dot"></span>Data & AI
+          </div>
+          <div class="exp-nav-item" data-target="cloud">
+            <span class="nav-dot"></span>Cloud & Infrastructure
+          </div>
+        </div>
+
+        <div class="expertise-panels">
+          <div class="exp-panel" id="panel-backend">
+            <div class="exp-panel-header">
+              <div class="exp-panel-icon">
+                <svg viewBox="0 0 24 24">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </div>
+              <h3>Backend & APIs</h3>
+            </div>
+            <p>
+              High-throughput, resilient backend systems handling millions of
+              transactions daily. We design for scalability, observability, and
+              regulatory compliance from the ground up.
+            </p>
+            <div class="exp-tags">
+              <span class="exp-tag">Java / Spring Boot</span>
+              <span class="exp-tag">Kotlin</span>
+              <span class="exp-tag">.NET / C#</span>
+              <span class="exp-tag">Node.js</span>
+              <span class="exp-tag">Python</span>
+              <span class="exp-tag">REST / GraphQL</span>
+              <span class="exp-tag">gRPC</span>
+              <span class="exp-tag">Kafka</span>
+              <span class="exp-tag">PostgreSQL</span>
+              <span class="exp-tag">Redis</span>
+            </div>
+          </div>
+
+          <div class="exp-panel" id="panel-frontend">
+            <div class="exp-panel-header">
+              <div class="exp-panel-icon">
+                <svg viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M3 9h18" />
+                </svg>
+              </div>
+              <h3>Frontend & Mobile</h3>
+            </div>
+            <p>
+              Performant, accessible web applications and native mobile
+              experiences. We build for all screen sizes and network conditions
+              with meticulous attention to user experience.
+            </p>
+            <div class="exp-tags">
+              <span class="exp-tag">React</span>
+              <span class="exp-tag">Angular</span>
+              <span class="exp-tag">TypeScript</span>
+              <span class="exp-tag">Swift (iOS)</span>
+              <span class="exp-tag">Kotlin (Android)</span>
+              <span class="exp-tag">React Native</span>
+              <span class="exp-tag">Flutter</span>
+              <span class="exp-tag">WCAG 2.2</span>
+            </div>
+          </div>
+
+          <div class="exp-panel" id="panel-security">
+            <div class="exp-panel-header">
+              <div class="exp-panel-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <h3>Security & Compliance</h3>
+            </div>
+            <p>
+              Security-by-design for regulated industries. Our engineers hold
+              certifications in application security, cryptography, and
+              financial compliance — embedded in every project team.
+            </p>
+            <div class="exp-tags">
+              <span class="exp-tag">OWASP Top 10</span>
+              <span class="exp-tag">Penetration testing</span>
+              <span class="exp-tag">PCI DSS</span>
+              <span class="exp-tag">GDPR</span>
+              <span class="exp-tag">PSD2 / SCA</span>
+              <span class="exp-tag">ISO 27001</span>
+              <span class="exp-tag">eIDAS 2.0</span>
+              <span class="exp-tag">FIDO2</span>
+            </div>
+          </div>
+
+          <div class="exp-panel" id="panel-data">
+            <div class="exp-panel-header">
+              <div class="exp-panel-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                  <path d="M2 17l10 5 10-5" />
+                  <path d="M2 12l10 5 10-5" />
+                </svg>
+              </div>
+              <h3>Data & AI</h3>
+            </div>
+            <p>
+              From ingestion pipelines to production ML models, our data
+              engineers and data scientists work together to turn raw data into
+              competitive advantage.
+            </p>
+            <div class="exp-tags">
+              <span class="exp-tag">Apache Spark</span>
+              <span class="exp-tag">dbt</span>
+              <span class="exp-tag">Airflow</span>
+              <span class="exp-tag">PyTorch</span>
+              <span class="exp-tag">scikit-learn</span>
+              <span class="exp-tag">LLM integration</span>
+              <span class="exp-tag">Snowflake</span>
+              <span class="exp-tag">Databricks</span>
+            </div>
+          </div>
+
+          <div class="exp-panel" id="panel-cloud">
+            <div class="exp-panel-header">
+              <div class="exp-panel-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+                </svg>
+              </div>
+              <h3>Cloud & Infrastructure</h3>
+            </div>
+            <p>
+              Cloud-native architectures that are secure by default,
+              cost-efficient, and built to scale. We manage the full
+              infrastructure lifecycle so your team can focus on product.
+            </p>
+            <div class="exp-tags">
+              <span class="exp-tag">AWS</span>
+              <span class="exp-tag">Microsoft Azure</span>
+              <span class="exp-tag">Google Cloud</span>
+              <span class="exp-tag">Terraform</span>
+              <span class="exp-tag">Kubernetes</span>
+              <span class="exp-tag">Docker</span>
+              <span class="exp-tag">GitHub Actions</span>
+              <span class="exp-tag">Prometheus / Grafana</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENGAGEMENT MODELS -->
+    <section
+      id="engagement"
+      style="
+        background: var(--navy-mid);
+        border-top: 0.5px solid var(--card-border);
+        border-bottom: 0.5px solid var(--card-border);
+      "
+    >
+      <div class="section-tag">Engagement models</div>
+      <h2>Work with us the way<br />that suits you</h2>
+      <p class="section-intro">
+        We adapt to your procurement model and team structure — no rigid
+        contracts, just effective collaboration.
+      </p>
+
+      <div class="engagement-grid">
+        <div class="eng-card">
+          <div class="eng-title">Team Extension</div>
+          <p class="eng-desc">
+            Embed Network engineers directly into your existing team. You
+            maintain control of priorities and direction; we supply the talent
+            and expertise.
+          </p>
+          <ul class="eng-list">
+            <li>Dedicated senior engineers</li>
+            <li>Minimal onboarding friction</li>
+            <li>Scales up or down monthly</li>
+            <li>Works with your tooling & process</li>
+          </ul>
+        </div>
+
+        <div class="eng-card featured">
+          <div class="eng-badge">Most popular</div>
+          <div class="eng-title">Managed Product Team</div>
+          <p class="eng-desc">
+            A full cross-functional squad — product, design, engineering, QA —
+            that owns delivery end-to-end. Best for greenfield projects or
+            complex modernisations.
+          </p>
+          <ul class="eng-list">
+            <li>Full squad with PM & tech lead</li>
+            <li>Outcome-based accountability</li>
+            <li>Transparent sprint reporting</li>
+            <li>Smooth handover at any stage</li>
+          </ul>
+        </div>
+
+        <div class="eng-card">
+          <div class="eng-title">Fixed-Scope Project</div>
+          <p class="eng-desc">
+            Clearly scoped deliverable with a fixed timeline and budget. Ideal
+            for well-defined integrations, audits, migration projects, or
+            proof-of-concepts.
+          </p>
+          <ul class="eng-list">
+            <li>Clear milestones & deliverables</li>
+            <li>Fixed price & timeline</li>
+            <li>Rapid kick-off process</li>
+            <li>Post-delivery support available</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <div class="testimonial-band">
+      <div class="section-tag" style="text-align: center; margin-bottom: 12px">
+        What clients say
+      </div>
+      <h2 style="text-align: center; margin-bottom: 48px">
+        Trusted by teams who<br />demand excellence
+      </h2>
+
+      <div class="testimonials-grid">
+        <div class="t-card">
+          <div class="t-quote">
+            The Network team became a true extension of our engineering
+            department. Their banking domain knowledge meant we didn't have to
+            explain the basics — they were productive from week one.
+          </div>
+          <div class="t-author">
+            <div class="t-avatar">MH</div>
+            <div>
+              <div class="t-name">Stefan van Houten</div>
+              <div class="t-role">CTO, Regional Bank NV</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-quote">
+            We had a hard compliance deadline and a legacy codebase. Network
+            delivered the PSD2 integration on time, on budget, and the code
+            quality exceeded our internal standards.
+          </div>
+          <div class="t-author">
+            <div class="t-avatar">SB</div>
+            <div>
+              <div class="t-name">Claire Lecomte</div>
+              <div class="t-role">Head of Digital, FinServ Group</div>
+            </div>
+          </div>
+        </div>
+        <div class="t-card">
+          <div class="t-quote">
+            From discovery to go-live in eight months. The managed product team
+            model meant we had a single point of accountability and consistent
+            velocity throughout the project.
+          </div>
+          <div class="t-author">
+            <div class="t-avatar">TP</div>
+            <div>
+              <div class="t-name">Oliver Müller</div>
+              <div class="t-role">VP Engineering, InsurTech BV</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA BAND -->
+    <div class="cta-band">
+      <div class="cta-text">
+        <h3>Ready to start a conversation?</h3>
+        <p>
+          Tell us about your project. We'll recommend the right service and
+          engagement model for your needs.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a href="contact.html" class="btn-primary">Contact us</a>
+        <a href="solutions.html" class="btn-ghost">View our products</a>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">net<span>work</span></div>
+          <p>
+            Creating a secure digital world through software solutions for
+            banking, payments, and beyond. Part of the NordAxis Group.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Solutions</h4>
+          <ul>
+            <li><a href="solutions.html#payments">Secure Payments</a></li>
+            <li><a href="solutions.html#banking">Digital Banking</a></li>
+            <li><a href="solutions.html#identity">Digital Identity</a></li>
+            <li><a href="solutions.html#mobility">Mobility</a></li>
+            <li><a href="solutions.html#healthcare">Healthcare</a></li>
+            <li><a href="solutions.html#pensions">Pensions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="knowledge-hub.html">Knowledge Hub</a></li>
+            <li><a href="careers.html#location">Locations</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Imprint</a></li>
+            <li><a href="#">Cookie Settings</a></li>
+            <li><a href="#">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Network Technologies BV. All rights reserved.</span>
+        <span>Amsterdam · Warsaw · Lisbon · Budapest · Dublin</span>
+      </div>
+    </footer>
+
+    <script>
+      // Expertise nav highlight
+      const navItems = document.querySelectorAll(".exp-nav-item");
+      navItems.forEach((item) => {
+        item.addEventListener("click", () => {
+          navItems.forEach((n) => n.classList.remove("active"));
+          item.classList.add("active");
+          const target = item.dataset.target;
+          document.querySelectorAll(".exp-panel").forEach((p) => {
+            p.style.opacity = p.id === "panel-" + target ? "1" : "0.4";
+            p.style.borderColor =
+              p.id === "panel-" + target
+                ? "rgba(26,95,191,0.3)"
+                : "rgba(255,255,255,0.08)";
+          });
+        });
+      });
+    </script>
+  
+  <script>
+    function toggleMenu() {
+      document.getElementById('hamburger').classList.toggle('open');
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+    document.querySelectorAll('.mobile-menu a').forEach(function(l) {
+      l.addEventListener('click', function() {
+        document.getElementById('hamburger').classList.remove('open');
+        document.getElementById('mobileMenu').classList.remove('open');
+      });
+    });
+  </script>
+
+</body>
+</html>

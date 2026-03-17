@@ -1,0 +1,2013 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Case Studies — Network</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        text-decoration: none;
+      }
+
+      :root {
+        --navy: #0a1628;
+        --navy-mid: #112040;
+        --navy-light: #1a3260;
+        --accent: #1A5FBF;
+        --accent-dim: #1650A0;
+        --accent-glow: rgba(26,95,191,0.12);
+        --silver: #c8d4e8;
+        --muted: #7a90b0;
+        --white: #f0f4fa;
+        --card-bg: rgba(255, 255, 255, 0.04);
+        --card-hover: rgba(255, 255, 255, 0.07);
+        --card-border: rgba(255, 255, 255, 0.08);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--navy);
+        color: var(--silver);
+        font-family: "DM Sans", sans-serif;
+        font-size: 16px;
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 6vw;
+        height: 68px;
+        background: rgba(10, 22, 40, 0.92);
+        backdrop-filter: blur(18px);
+        border-bottom: 0.5px solid var(--card-border);
+      }
+      .logo {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 22px;
+        color: var(--white);
+        letter-spacing: -0.5px;
+        text-decoration: none;
+      }
+      .logo span {
+        color: var(--accent);
+      }
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        list-style: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        font-size: 14px;
+        color: var(--muted);
+        transition: color 0.2s;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--white);
+      }
+      .nav-cta {
+        background: var(--accent);
+        color: var(--navy);
+        border: none;
+        padding: 10px 22px;
+        border-radius: 6px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .nav-cta:hover {
+        background: var(--accent-dim);
+      }
+
+      /* ── PAGE HERO ── */
+      .page-hero {
+        padding: 148px 6vw 72px;
+        position: relative;
+        overflow: hidden;
+      }
+      .grid-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-image:
+          linear-gradient(rgba(26,95,191,0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(26,95,191,0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+      }
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        z-index: 0;
+      }
+      .orb-1 {
+        right: -10vw;
+        top: -5vh;
+        width: 52vw;
+        height: 52vw;
+        background: radial-gradient(
+          circle,
+          rgba(26,95,191,0.07) 0%,
+          transparent 65%
+        );
+      }
+      .orb-2 {
+        left: -10vw;
+        bottom: -10vh;
+        width: 40vw;
+        height: 40vw;
+        background: radial-gradient(
+          circle,
+          rgba(26,95,191,0.05) 0%,
+          transparent 65%
+        );
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        max-width: 860px;
+      }
+      .page-tag {
+        display: inline-block;
+        background: var(--accent-glow);
+        border: 0.5px solid rgba(26,95,191,0.3);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 6px 14px;
+        border-radius: 100px;
+        margin-bottom: 28px;
+      }
+      h1 {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: clamp(38px, 5.5vw, 72px);
+        line-height: 1.05;
+        color: var(--white);
+        letter-spacing: -2.5px;
+        margin-bottom: 22px;
+      }
+      h1 em {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .hero-desc {
+        font-size: 18px;
+        font-weight: 300;
+        color: var(--muted);
+        line-height: 1.75;
+        max-width: 580px;
+        margin-bottom: 48px;
+      }
+
+      /* hero metric row */
+      .hero-metrics {
+        display: flex;
+        gap: 0;
+        border: 0.5px solid var(--card-border);
+        border-radius: 14px;
+        overflow: hidden;
+        max-width: 560px;
+      }
+      .hm {
+        flex: 1;
+        background: var(--card-bg);
+        padding: 24px 20px;
+        text-align: center;
+        border-right: 0.5px solid var(--card-border);
+      }
+      .hm:last-child {
+        border-right: none;
+      }
+      .hm-num {
+        font-family: "Syne", sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--accent);
+        letter-spacing: -1px;
+      }
+      .hm-label {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 300;
+        margin-top: 4px;
+      }
+
+      /* ── FILTER BAR ── */
+      .filter-bar {
+        padding: 0 6vw 56px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .filter-btn {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        color: var(--muted);
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        padding: 8px 20px;
+        border-radius: 100px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .filter-btn:hover {
+        color: var(--silver);
+        border-color: rgba(255, 255, 255, 0.15);
+      }
+      .filter-btn.active {
+        background: var(--accent-glow);
+        border-color: rgba(26,95,191,0.4);
+        color: var(--accent);
+      }
+
+      /* ── FEATURED CASE STUDY ── */
+      .featured-wrap {
+        padding: 0 6vw 32px;
+      }
+      .featured-card {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 0.5px solid var(--card-border);
+        background: var(--card-bg);
+        transition: border-color 0.2s;
+      }
+      .featured-card:hover {
+        border-color: rgba(26,95,191,0.25);
+      }
+      .fc-content {
+        padding: 52px 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .fc-meta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 28px;
+        flex-wrap: wrap;
+      }
+      .fc-badge {
+        background: var(--accent);
+        color: var(--navy);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        padding: 5px 12px;
+        border-radius: 100px;
+      }
+      .fc-industry {
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.5px;
+      }
+      .fc-year {
+        font-size: 12px;
+        color: var(--muted);
+        margin-left: auto;
+      }
+      .fc-content h2 {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: clamp(22px, 2.5vw, 34px);
+        color: var(--white);
+        letter-spacing: -1px;
+        line-height: 1.18;
+        margin-bottom: 18px;
+      }
+      .fc-content p {
+        font-size: 15px;
+        color: var(--muted);
+        font-weight: 300;
+        line-height: 1.8;
+        margin-bottom: 32px;
+      }
+      .fc-stats {
+        display: flex;
+        gap: 32px;
+        margin-bottom: 36px;
+        flex-wrap: wrap;
+      }
+      .fc-stat {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .fc-stat-num {
+        font-family: "Syne", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--accent);
+        letter-spacing: -0.5px;
+      }
+      .fc-stat-label {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .fc-visual {
+        position: relative;
+        overflow: hidden;
+        min-height: 360px;
+        background: linear-gradient(135deg, #0c1f3f 0%, #112a55 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .fc-vis-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(26,95,191,0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(26,95,191,0.05) 1px, transparent 1px);
+        background-size: 40px 40px;
+      }
+      .fc-vis-ring {
+        position: absolute;
+        border-radius: 50%;
+        border: 0.5px solid rgba(26,95,191,0.1);
+      }
+      .fc-vis-icon {
+        position: relative;
+        z-index: 1;
+        width: 96px;
+        height: 96px;
+        border-radius: 22px;
+        background: rgba(26,95,191,0.1);
+        border: 1px solid rgba(26,95,191,0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .fc-vis-icon svg {
+        width: 46px;
+        height: 46px;
+        stroke: var(--accent);
+        fill: none;
+        stroke-width: 1.2;
+      }
+
+      /* ── CASE STUDY GRID ── */
+      .cs-section {
+        padding: 0 6vw 80px;
+      }
+      .cs-section-label {
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 500;
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+        border-bottom: 0.5px solid var(--card-border);
+      }
+      .cs-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-bottom: 48px;
+      }
+
+      .cs-card {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        border-radius: 16px;
+        overflow: hidden;
+        transition:
+          border-color 0.25s,
+          transform 0.2s;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+      }
+      .cs-card:hover {
+        border-color: rgba(26,95,191,0.25);
+        transform: translateY(-4px);
+      }
+
+      .cs-card-visual {
+        height: 160px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .cs-card-pattern {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 32px 32px;
+      }
+      .cs-card-icon {
+        position: relative;
+        z-index: 1;
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .cs-card-icon svg {
+        width: 26px;
+        height: 26px;
+        fill: none;
+        stroke-width: 1.5;
+      }
+
+      .cs-card-body {
+        padding: 26px 24px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+      .cs-card-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+      .cs-ind-badge {
+        font-size: 11px;
+        font-weight: 500;
+        padding: 4px 10px;
+        border-radius: 100px;
+        letter-spacing: 0.3px;
+      }
+      .cs-year {
+        font-size: 11px;
+        color: var(--muted);
+        margin-left: auto;
+      }
+      .cs-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 16px;
+        color: var(--white);
+        line-height: 1.35;
+        margin-bottom: 10px;
+        letter-spacing: -0.2px;
+      }
+      .cs-excerpt {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.7;
+        flex: 1;
+        margin-bottom: 20px;
+      }
+      .cs-results {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+      .cs-result {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .cs-result-num {
+        font-family: "Syne", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+      .cs-result-label {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .cs-read-more {
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: gap 0.15s;
+      }
+      .cs-read-more:hover {
+        gap: 10px;
+      }
+
+      /* ── PULL QUOTE ── */
+      .pull-quote-section {
+        padding: 0 6vw 80px;
+      }
+      .pull-quote {
+        background: var(--navy-mid);
+        border: 0.5px solid var(--card-border);
+        border-left: 3px solid var(--accent);
+        border-radius: 0 16px 16px 0;
+        padding: 48px 52px;
+        position: relative;
+        overflow: hidden;
+      }
+      .pull-quote::before {
+        content: "\201C";
+        position: absolute;
+        right: 40px;
+        top: 10px;
+        font-family: "Syne", sans-serif;
+        font-size: 160px;
+        color: rgba(26,95,191,0.06);
+        line-height: 1;
+      }
+      .pq-text {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(18px, 2.2vw, 26px);
+        font-weight: 700;
+        color: var(--white);
+        line-height: 1.45;
+        letter-spacing: -0.5px;
+        margin-bottom: 28px;
+        max-width: 720px;
+        position: relative;
+        z-index: 1;
+      }
+      .pq-author {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        position: relative;
+        z-index: 1;
+      }
+      .pq-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--accent-glow);
+        border: 0.5px solid rgba(26,95,191,0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Syne", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+      .pq-name {
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--white);
+      }
+      .pq-role {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* ── IMPACT NUMBERS BAND ── */
+      .impact-band {
+        padding: 80px 6vw;
+        background: var(--navy-mid);
+        border-top: 0.5px solid var(--card-border);
+        border-bottom: 0.5px solid var(--card-border);
+      }
+      .impact-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        border: 0.5px solid var(--card-border);
+        border-radius: 16px;
+        overflow: hidden;
+        margin-top: 48px;
+      }
+      .impact-cell {
+        background: var(--card-bg);
+        padding: 36px 28px;
+        text-align: center;
+      }
+      .impact-num {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(28px, 3vw, 42px);
+        font-weight: 800;
+        color: var(--accent);
+        letter-spacing: -2px;
+        margin-bottom: 8px;
+      }
+      .impact-label {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 300;
+        line-height: 1.5;
+      }
+
+      /* ── TIMELINE ── */
+      .timeline-section {
+        padding: 80px 6vw;
+      }
+      .timeline {
+        position: relative;
+        margin-top: 48px;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 140px;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: var(--card-border);
+      }
+      .tl-item {
+        display: flex;
+        gap: 0;
+        margin-bottom: 0;
+        position: relative;
+      }
+      .tl-year {
+        width: 140px;
+        flex-shrink: 0;
+        padding: 28px 24px 28px 0;
+        text-align: right;
+        font-family: "Syne", sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--muted);
+        letter-spacing: -1px;
+        line-height: 1;
+        padding-top: 32px;
+      }
+      .tl-dot-col {
+        width: 0;
+        position: relative;
+        flex-shrink: 0;
+      }
+      .tl-dot {
+        position: absolute;
+        left: -7px;
+        top: 34px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--navy);
+        border: 2px solid var(--card-border);
+        transition: border-color 0.2s;
+      }
+      .tl-item:hover .tl-dot {
+        border-color: var(--accent);
+        background: var(--accent-glow);
+      }
+      .tl-content {
+        flex: 1;
+        padding: 20px 0 20px 40px;
+        border-bottom: 0.5px solid var(--card-border);
+      }
+      .tl-item:last-child .tl-content {
+        border-bottom: none;
+      }
+      .tl-client {
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        font-weight: 500;
+        margin-bottom: 6px;
+      }
+      .tl-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 17px;
+        color: var(--white);
+        margin-bottom: 8px;
+        letter-spacing: -0.3px;
+      }
+      .tl-desc {
+        font-size: 14px;
+        color: var(--muted);
+        font-weight: 300;
+        line-height: 1.7;
+      }
+
+      /* ── CTA BAND ── */
+      .cta-band {
+        margin: 80px 6vw;
+        background: var(--navy-mid);
+        border: 0.5px solid var(--card-border);
+        border-radius: 20px;
+        padding: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+        flex-wrap: wrap;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-band::before {
+        content: "";
+        position: absolute;
+        right: -80px;
+        top: -80px;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(26,95,191,0.08) 0%,
+          transparent 65%
+        );
+      }
+      .cta-text {
+        position: relative;
+        z-index: 1;
+      }
+      .cta-text h3 {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 28px;
+        color: var(--white);
+        letter-spacing: -0.5px;
+        margin-bottom: 10px;
+      }
+      .cta-text p {
+        font-size: 15px;
+        color: var(--muted);
+        font-weight: 300;
+      }
+      .cta-actions {
+        display: flex;
+        gap: 14px;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 1;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: var(--navy);
+        padding: 13px 28px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: "DM Sans", sans-serif;
+        text-decoration: none;
+        transition: background 0.2s;
+        display: inline-block;
+      }
+      .btn-primary:hover {
+        background: var(--accent-dim);
+      }
+      .btn-ghost {
+        color: var(--silver);
+        border: 0.5px solid var(--card-border);
+        padding: 13px 28px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: "DM Sans", sans-serif;
+        text-decoration: none;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+        display: inline-block;
+      }
+      .btn-ghost:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--navy-mid);
+        border-top: 0.5px solid var(--card-border);
+        padding: 60px 6vw 40px;
+      }
+      .footer-top {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 48px;
+        margin-bottom: 48px;
+      }
+      .footer-brand p {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 12px;
+        max-width: 280px;
+        font-weight: 300;
+      }
+      .footer-col h4 {
+        font-family: "Syne", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--silver);
+        letter-spacing: 0.5px;
+        margin-bottom: 16px;
+      }
+      .footer-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-col a {
+        font-size: 14px;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .footer-col a:hover {
+        color: var(--white);
+      }
+      .footer-bottom {
+        border-top: 0.5px solid var(--card-border);
+        padding-top: 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        color: var(--muted);
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      /* ── ANIMATIONS ── */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp 0.6s ease forwards;
+      }
+      .d1 {
+        animation-delay: 0.1s;
+      }
+      .d2 {
+        animation-delay: 0.2s;
+      }
+      .d3 {
+        animation-delay: 0.3s;
+      }
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .cs-card.hidden {
+        display: none;
+      }
+
+      @media (max-width: 1024px) {
+        .cs-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .impact-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 900px) {
+        .featured-card {
+          grid-template-columns: 1fr;
+        }
+        .fc-visual {
+          min-height: 200px;
+        }
+        .cs-grid {
+          grid-template-columns: 1fr;
+        }
+        .timeline::before {
+          left: 0;
+        }
+        .tl-year {
+          display: none;
+        }
+        .tl-dot {
+          left: -7px;
+        }
+        .tl-content {
+          padding-left: 24px;
+        }
+        .footer-top {
+          grid-template-columns: 1fr 1fr;
+        }
+        .nav-links {
+          display: none;
+        }
+        .cta-band {
+          padding: 36px 24px;
+        }
+        .hero-metrics {
+          flex-direction: column;
+        }
+        .hm {
+          border-right: none;
+          border-bottom: 0.5px solid var(--card-border);
+        }
+        .hm:last-child {
+          border-bottom: none;
+        }
+      }
+    
+      /* ── HAMBURGER MENU ── */
+      .hamburger {
+        display: none; flex-direction: column; justify-content: center;
+        gap: 5px; width: 40px; height: 40px; background: none;
+        border: 0.5px solid var(--card-border); border-radius: 8px;
+        cursor: pointer; padding: 8px; transition: border-color 0.2s; flex-shrink: 0;
+      }
+      .hamburger:hover { border-color: rgba(26,95,191,0.5); }
+      .hamburger span {
+        display: block; height: 1.5px; background: var(--silver);
+        border-radius: 2px; transition: transform 0.3s ease, opacity 0.3s ease;
+        transform-origin: center;
+      }
+      .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+      .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+      .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+      .mobile-menu {
+        display: none; position: fixed; top: 68px; left: 0; right: 0; z-index: 99;
+        background: rgba(10,22,40,0.98); backdrop-filter: blur(18px);
+        border-bottom: 0.5px solid var(--card-border);
+        max-height: 0; overflow: hidden;
+        transition: max-height 0.35s ease, padding 0.35s ease;
+      }
+      .mobile-menu.open { max-height: 600px; padding: 8px 0 20px; }
+      .mobile-menu ul { list-style:none; display:flex; flex-direction:column; gap:0; padding:0 6vw; }
+      .mobile-menu ul li a {
+        display:block; padding:14px 0; font-size:16px; font-weight:500;
+        color:var(--muted); text-decoration:none;
+        border-bottom:0.5px solid var(--card-border); transition:color .2s;
+        font-family:'DM Sans',sans-serif;
+      }
+      .mobile-menu ul li:last-child a { border-bottom:none; }
+      .mobile-menu ul li a:hover, .mobile-menu ul li a[style*="white"] { color:var(--white); }
+      .mobile-menu .mobile-cta-wrap { padding:16px 6vw 0; }
+      .mobile-menu .mobile-cta {
+        display:block; text-align:center; background:var(--accent); color:var(--navy);
+        padding:13px 28px; border-radius:8px; font-size:14px; font-weight:500;
+        font-family:'DM Sans',sans-serif; text-decoration:none;
+      }
+      @media (max-width: 900px) {
+        .hamburger { display: flex; }
+        .nav-links { display: none !important; }
+        .nav-cta { display: none; }
+        .mobile-menu { display: block; }
+      }
+</style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <a href="index.html" class="logo">net<span>work</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="solutions.html">Solutions</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="industries.html">Industries</a></li>
+        <li>
+          <a href="case studies.html" style="color: white">Case Studies</a>
+        </li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <a href="contact.html" class="nav-cta">Get in touch</a>
+          <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+</nav>
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+
+        <li><a href="index.html">Home</a></li>
+        <li><a href="solutions.html">Solutions</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="industries.html">Industries</a></li>
+        <li>
+          <a href="case studies.html" style="color: white">Case Studies</a>
+        </li>
+        <li><a href="about.html">About</a></li>
+            </ul>
+      <div class="mobile-cta-wrap"><a href="contact.html" class="mobile-cta">Get in touch</a></div>
+    </div>
+
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <div class="grid-bg"></div>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="hero-inner">
+        <div class="page-tag fade-up">Case Studies</div>
+        <h1 class="fade-up d1">
+          Real problems.<br /><em>Measurable results.</em>
+        </h1>
+        <p class="hero-desc fade-up d2">
+          Thirty years of delivery across banking, payments, transport, and
+          healthcare. Here's what that looks like in practice — the challenges
+          our clients faced, and exactly what we built together.
+        </p>
+        <div class="hero-metrics fade-up d3">
+          <div class="hm">
+            <div class="hm-num">24+</div>
+            <div class="hm-label">Years of delivery</div>
+          </div>
+          <div class="hm">
+            <div class="hm-num">160+</div>
+            <div class="hm-label">Projects delivered</div>
+          </div>
+          <div class="hm">
+            <div class="hm-num">40+</div>
+            <div class="hm-label">Countries reached</div>
+          </div>
+          <div class="hm">
+            <div class="hm-num">98%</div>
+            <div class="hm-label">Client retention rate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar fade-up d3">
+      <button class="filter-btn active" data-filter="all">All stories</button>
+      <button class="filter-btn" data-filter="banking">Banking</button>
+      <button class="filter-btn" data-filter="payments">Payments</button>
+      <button class="filter-btn" data-filter="insurance">Insurance</button>
+      <button class="filter-btn" data-filter="transport">Transport</button>
+      <button class="filter-btn" data-filter="healthcare">Healthcare</button>
+      <button class="filter-btn" data-filter="pensions">Pensions</button>
+    </div>
+
+    <!-- FEATURED CASE STUDY -->
+    <div class="featured-wrap">
+      <div class="featured-card" data-industry="payments">
+        <div class="fc-content">
+          <div>
+            <div class="fc-meta">
+              <span class="fc-badge">Featured story</span>
+              <span class="fc-industry">Payments · Financial Services</span>
+              <span class="fc-year">2023</span>
+            </div>
+            <h2>
+              How a top-5 European issuer cut fraud losses by 62% with adaptive
+              PSX2
+            </h2>
+            <p>
+              A major European card issuer was losing millions annually to
+              card-not-present fraud while simultaneously seeing high checkout
+              abandonment from overly aggressive static authentication rules.
+              Network implemented a risk-adaptive PayShield 2.0 platform with
+              machine learning-driven decisioning — dramatically reducing both
+              fraud and friction at the same time.
+            </p>
+            <div class="fc-stats">
+              <div class="fc-stat">
+                <div class="fc-stat-num">62%</div>
+                <div class="fc-stat-label">Reduction in CNP fraud losses</div>
+              </div>
+              <div class="fc-stat">
+                <div class="fc-stat-num">34%</div>
+                <div class="fc-stat-label">Fewer false declines</div>
+              </div>
+              <div class="fc-stat">
+                <div class="fc-stat-num">8 mo</div>
+                <div class="fc-stat-label">Time to full production</div>
+              </div>
+            </div>
+          </div>
+          <a href="#" class="btn-primary" style="align-self: flex-start"
+            >Read full story</a
+          >
+        </div>
+        <div class="fc-visual">
+          <div class="fc-vis-grid"></div>
+          <div
+            class="fc-vis-ring"
+            style="
+              width: 340px;
+              height: 340px;
+              left: 50%;
+              top: 50%;
+              transform: translate(-50%, -50%);
+            "
+          ></div>
+          <div
+            class="fc-vis-ring"
+            style="
+              width: 210px;
+              height: 210px;
+              left: 50%;
+              top: 50%;
+              transform: translate(-50%, -50%);
+            "
+          ></div>
+          <div class="fc-vis-icon">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="5" width="20" height="14" rx="2" />
+              <line x1="2" y1="10" x2="22" y2="10" />
+              <path d="M6 15h4" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CASE STUDY GRID -->
+    <div class="cs-section" id="case">
+      <div class="cs-section-label">All case studies</div>
+      <div class="cs-grid" id="cs-grid">
+        <!-- 1. Mobile Banking -->
+        <div class="cs-card" data-industry="banking" id="banking">
+          <div
+            class="cs-card-visual"
+            style="background: linear-gradient(135deg, #0c1f3f, #0e2a50)"
+          >
+            <div class="cs-card-pattern"></div>
+            <div
+              class="cs-card-icon"
+              style="
+                background: rgba(26,95,191,0.12);
+                border: 0.5px solid rgba(26,95,191,0.25);
+              "
+            >
+              <svg viewBox="0 0 24 24" style="stroke: #1A5FBF">
+                <rect x="5" y="2" width="14" height="20" rx="2" />
+                <line x1="9" y1="7" x2="15" y2="7" />
+                <line x1="9" y1="11" x2="15" y2="11" />
+                <circle cx="12" cy="17" r="1" />
+              </svg>
+            </div>
+          </div>
+          <div class="cs-card-body">
+            <div class="cs-card-meta">
+              <span
+                class="cs-ind-badge"
+                style="
+                  background: rgba(26,95,191,0.12);
+                  color: #1A5FBF;
+                  border: 0.5px solid rgba(26,95,191,0.2);
+                "
+                >Banking</span
+              >
+              <span class="cs-year">2024</span>
+            </div>
+            <div class="cs-title">
+              Mobile banking relaunch for a Dutch regional bank in 14 weeks
+            </div>
+            <p class="cs-excerpt">
+              A regional Dutch bank needed to replace an aging mobile app before
+              a competitor launched theirs. Network delivered a fully branded,
+              feature-complete iOS and Android app with biometric login and PFM
+              tools — on time and within budget.
+            </p>
+            <div class="cs-results">
+              <div class="cs-result">
+                <div class="cs-result-num" style="color: #1A5FBF">4.7★</div>
+                <div class="cs-result-label">App Store rating</div>
+              </div>
+              <div class="cs-result">
+                <div class="cs-result-num" style="color: #1A5FBF">14 wk</div>
+                <div class="cs-result-label">From kick-off to launch</div>
+              </div>
+              <div class="cs-result">
+                <div class="cs-result-num" style="color: #1A5FBF">+41%</div>
+                <div class="cs-result-label">Active digital users</div>
+              </div>
+            </div>
+            <a href="#" class="cs-read-more" style="color: #1A5FBF"
+              >Read case study →</a
+            >
+          </div>
+        </div>
+
+        <!-- 2. Payment Enablement -->
+        <div class="cs-card" data-industry="payments" id="payments">
+          <div
+            class="cs-card-visual"
+            style="background: linear-gradient(135deg, #0a1f38, #0f2a48)"
+          >
+            <div class="cs-card-pattern"></div>
+            <div
+              class="cs-card-icon"
+              style="
+                background: rgba(26,95,191,0.1);
+                border: 0.5px solid rgba(26,95,191,0.25);
+              "
+            >
+              <svg viewBox="0 0 24 24" style="stroke: #1A5FBF">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M16.24 7.76a6 6 0 0 1 0 8.49" />
+                <path d="M7.76 7.76a6 6 0 0 0 0 8.49" />
+              </svg>
+            </div>
+          </div>
+          <div class="cs-card-body">
+            <div class="cs-card-meta">
+              <span
+                class="cs-ind-badge"
+                style="
+                  background: rgba(26,95,191,0.1);
+                  color: #1A5FBF;
+                  border: 0.5px solid rgba(26,95,191,0.2);
+                "
+                >Payments</span
+              >
+              <span class="cs-year">2023</span>
+            </div>
+            <div class="cs-title">
+              Building a multi-scheme payment gateway for a European
+              acquirer
+            </div>
+            <p class="cs-excerpt">
+              An acquirer expanding across five new EU markets needed a unified
+              processing platform supporting Visa Europe, Visa Europe Europe, and local
+              schemes. Network designed and built a cloud-native gateway that
+              went live in all markets simultaneously.
+            </p>
+            <div class="cs-results">
+              <div class="cs-result">
+                <div class="cs-result-num" style="color: #1A5FBF">5</div>
+                <div class="cs-result-label">Markets launched in parallel</div>
+              </div>
+              <div class="cs-result">
+                <div class="cs-result-num" style="color: #1A5FBF">99.99%</div>
+                <div class="cs-result-label">Uptime SLA achieved</div>
+              </div>
+            </div>
+            <a href="#" class="cs-read-more" style="color: #1A5FBF"
+              >Read case study →</a
+            >
+          </div>
+        </div>
+
+        <!-- 3. Insurance -->
+        <div class="cs-card" data-industry="insurance" id="insurance">
+          <div
+            class="cs-card-visual"
+            style="background: linear-gradient(135deg, #130e2a, #1a1240)"
+          >
+            <div class="cs-card-pattern"></div>
+            <div
+              class="cs-card-icon"
+              style="
+                background: rgba(26,95,191,0.1);
+                border: 0.5px solid rgba(26,95,191,0.25);
+              "
+            >
+              <svg viewBox="0 0 24 24" style="stroke: #1A5FBF">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+          </div>
+          <div class="cs-card-body">
+            <div class="cs-card-meta">
+              <span
+                class="cs-ind-badge"
+                style="
+                  background: rgba(26,95,191,0.1);
+                  color: #1A5FBF;
+                  border: 0.5px solid rgba(26,95,191,0.2);
+                "
+                >Insurance</span
+              >
+              <span class="cs-year">2023</span>
+            </div>
+            <div class="cs-title">
+              Automated claims triage reduces processing time by 70% for a Benelux
+              insurer
+            </div>
+            <p class="cs-excerpt">
+              A leading Dutch insurer was drowning in manual claims workload,
+              with average processing times exceeding 12 days. Network built
+              an AI-assisted triage and document extraction pipeline that
+              automated 80% of straightforward claims.
+            </p>
+            <div class="cs-results">
+              <div class="cs-result">
+                <div class="cs-result-num" style="color: #1A5FBF">70%</div>
+                <div class="cs-result-label">Faster claims processing</div>
+              </div>
+              <div class="cs-result">
+                <div class="cs-result-num" style="color: #1A5FBF">80%</div>
+                <div class="cs-result-label">Claims auto-processed</div>
+              </div>
+            </div>
+            <a href="#" class="cs-read-more" style="color: #1A5FBF"
+              >Read case study →</a
+            >
+          </div>
+        </div>
+
+        <!-- 4. Transport -->
+        <div class="cs-card" data-industry="transport" id="transport">
+          <div
+            class="cs-card-visual"
+            style="background: linear-gradient(135deg, #1a1200, #281a00)"
+          >
+            <div class="cs-card-pattern"></div>
+            <div
+              class="cs-card-icon"
+              style="
+                background: rgba(26,95,191,0.1);
+                border: 0.5px solid rgba(26,95,191,0.25);
+              "
+            >
+              <svg viewBox="0 0 24 24" style="stroke: #1A5FBF">
+                <rect x="1" y="3" width="15" height="13" rx="1" />
+                <path d="M16 8h4l3 3v5h-7V8z" />
+                <circle cx="5.5" cy="18.5" r="2.5" />
+                <circle cx="18.5" cy="18.5" r="2.5" />
+              </svg>
+            </div>
+          </div>
+          <div class="cs-card-body">
+            <div class="cs-card-meta">
+              <span
+                class="cs-ind-badge"
+                style="
+                  background: rgba(26,95,191,0.1);
+                  color: #1A5FBF;
+                  border: 0.5px solid rgba(26,95,191,0.2);
+                "
+                >Transport</span
+              >
+              <span class="cs-year">2022</span>
+            </div>
+            <div class="cs-title">
+              Account-based ticketing platform for a major national rail
+              operator
+            </div>
+            <p class="cs-excerpt">
+              A national rail operator wanted to eliminate physical ticket
+              barriers and move to fully contactless, account-based travel.
+              Network delivered the back-end platform and passenger app,
+              integrated with existing gate hardware across 280 stations.
+            </p>
+            <div class="cs-results">
+              <div class="cs-result">
+                <div class="cs-result-num" style="color: #1A5FBF">280</div>
+                <div class="cs-result-label">Stations integrated</div>
+              </div>
+              <div class="cs-result">
+                <div class="cs-result-num" style="color: #1A5FBF">2M+</div>
+                <div class="cs-result-label">Monthly active travellers</div>
+              </div>
+              <div class="cs-result">
+                <div class="cs-result-num" style="color: #1A5FBF">-18%</div>
+                <div class="cs-result-label">Operational costs</div>
+              </div>
+            </div>
+            <a href="#" class="cs-read-more" style="color: #1A5FBF"
+              >Read case study →</a
+            >
+          </div>
+        </div>
+
+        <!-- 5. Healthcare -->
+        <div class="cs-card" data-industry="healthcare" id="healthcare">
+          <div
+            class="cs-card-visual"
+            style="background: linear-gradient(135deg, #062018, #082a20)"
+          >
+            <div class="cs-card-pattern"></div>
+            <div
+              class="cs-card-icon"
+              style="
+                background: rgba(26,95,191,0.1);
+                border: 0.5px solid rgba(26,95,191,0.25);
+              "
+            >
+              <svg viewBox="0 0 24 24" style="stroke: #1A5FBF">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
+            </div>
+          </div>
+          <div class="cs-card-body">
+            <div class="cs-card-meta">
+              <span
+                class="cs-ind-badge"
+                style="
+                  background: rgba(26,95,191,0.1);
+                  color: #1A5FBF;
+                  border: 0.5px solid rgba(26,95,191,0.2);
+                "
+                >Healthcare</span
+              >
+              <span class="cs-year">2024</span>
+            </div>
+            <div class="cs-title">
+              FHIR-based patient data exchange connecting 40 Dutch hospitals
+            </div>
+            <p class="cs-excerpt">
+              Netherlands's national e-health initiative required a secure,
+              standards-based health data exchange layer linking dozens of
+              independent hospital systems. Network architected and
+              implemented the HL7 FHIR R4 platform that now underpins the
+              country's electronic patient dossier (eHealth Portal).
+            </p>
+            <div class="cs-results">
+              <div class="cs-result">
+                <div class="cs-result-num" style="color: #1A5FBF">40</div>
+                <div class="cs-result-label">Hospitals connected</div>
+              </div>
+              <div class="cs-result">
+                <div class="cs-result-num" style="color: #1A5FBF">FHIR R4</div>
+                <div class="cs-result-label">Fully certified</div>
+              </div>
+            </div>
+            <a href="#" class="cs-read-more" style="color: #1A5FBF"
+              >Read case study →</a
+            >
+          </div>
+        </div>
+
+        <!-- 6. Pensions -->
+        <div class="cs-card" data-industry="pensions" id="pensions">
+          <div
+            class="cs-card-visual"
+            style="background: linear-gradient(135deg, #1a0e00, #261400)"
+          >
+            <div class="cs-card-pattern"></div>
+            <div
+              class="cs-card-icon"
+              style="
+                background: rgba(26,95,191,0.1);
+                border: 0.5px solid rgba(26,95,191,0.25);
+              "
+            >
+              <svg viewBox="0 0 24 24" style="stroke: #1A5FBF">
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+              </svg>
+            </div>
+          </div>
+          <div class="cs-card-body">
+            <div class="cs-card-meta">
+              <span
+                class="cs-ind-badge"
+                style="
+                  background: rgba(26,95,191,0.1);
+                  color: #1A5FBF;
+                  border: 0.5px solid rgba(26,95,191,0.2);
+                "
+                >Pensions</span
+              >
+              <span class="cs-year">2022</span>
+            </div>
+            <div class="cs-title">
+              Digitising a €3.2bn pension fund's entire member lifecycle
+            </div>
+            <p class="cs-excerpt">
+              One of Netherlands's largest occupational pension funds was
+              managing member communications entirely by post, with zero digital
+              self-service. Network delivered a full member portal, document
+              exchange system, and automated regulatory reporting suite.
+            </p>
+            <div class="cs-results">
+              <div class="cs-result">
+                <div class="cs-result-num" style="color: #1A5FBF">€3.2bn</div>
+                <div class="cs-result-label">Assets under management</div>
+              </div>
+              <div class="cs-result">
+                <div class="cs-result-num" style="color: #1A5FBF">-60%</div>
+                <div class="cs-result-label">Admin overhead per member</div>
+              </div>
+            </div>
+            <a href="#" class="cs-read-more" style="color: #1A5FBF"
+              >Read case study →</a
+            >
+          </div>
+        </div>
+
+        <!-- 7. Digital Identity -->
+        <div class="cs-card" data-industry="banking" id="identity">
+          <div
+            class="cs-card-visual"
+            style="background: linear-gradient(135deg, #0a0a20, #10103a)"
+          >
+            <div class="cs-card-pattern"></div>
+            <div
+              class="cs-card-icon"
+              style="
+                background: rgba(26,95,191,0.1);
+                border: 0.5px solid rgba(26,95,191,0.25);
+              "
+            >
+              <svg viewBox="0 0 24 24" style="stroke: #1A5FBF">
+                <rect x="3" y="11" width="18" height="11" rx="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </div>
+          </div>
+          <div class="cs-card-body">
+            <div class="cs-card-meta">
+              <span
+                class="cs-ind-badge"
+                style="
+                  background: rgba(26,95,191,0.12);
+                  color: #1A5FBF;
+                  border: 0.5px solid rgba(26,95,191,0.2);
+                "
+                >Banking</span
+              >
+              <span class="cs-year">2024</span>
+            </div>
+            <div class="cs-title">
+              Passkey rollout for 1.2 million retail banking customers
+            </div>
+            <p class="cs-excerpt">
+              A retail bank wanted to deprecate SMS OTPs in favour of FIDO2
+              passkeys — improving both security and the login experience for
+              1.2 million customers. Network managed the full migration,
+              achieving 91% passkey adoption within six months.
+            </p>
+            <div class="cs-results">
+              <div class="cs-result">
+                <div class="cs-result-num" style="color: #1A5FBF">1.2M</div>
+                <div class="cs-result-label">Customers migrated</div>
+              </div>
+              <div class="cs-result">
+                <div class="cs-result-num" style="color: #1A5FBF">91%</div>
+                <div class="cs-result-label">Passkey adoption rate</div>
+              </div>
+              <div class="cs-result">
+                <div class="cs-result-num" style="color: #1A5FBF">-74%</div>
+                <div class="cs-result-label">
+                  Support tickets post-migration
+                </div>
+              </div>
+            </div>
+            <a href="#" class="cs-read-more" style="color: #1A5FBF"
+              >Read case study →</a
+            >
+          </div>
+        </div>
+
+        <!-- 8. Media -->
+        <div class="cs-card" data-industry="banking">
+          <div
+            class="cs-card-visual"
+            style="background: linear-gradient(135deg, #1a0818, #260b24)"
+          >
+            <div class="cs-card-pattern"></div>
+            <div
+              class="cs-card-icon"
+              style="
+                background: rgba(26,95,191,0.1);
+                border: 0.5px solid rgba(26,95,191,0.25);
+              "
+            >
+              <svg viewBox="0 0 24 24" style="stroke: #1A5FBF">
+                <path d="M4 11a9 9 0 0 1 9 9" />
+                <path d="M4 4a16 16 0 0 1 16 16" />
+                <circle cx="5" cy="19" r="1" />
+              </svg>
+            </div>
+          </div>
+          <div class="cs-card-body">
+            <div class="cs-card-meta">
+              <span
+                class="cs-ind-badge"
+                style="
+                  background: rgba(26,95,191,0.1);
+                  color: #1A5FBF;
+                  border: 0.5px solid rgba(26,95,191,0.2);
+                "
+                >Media</span
+              >
+              <span class="cs-year">2023</span>
+            </div>
+            <div class="cs-title">
+              Rebuilding a 25-year-old news platform without a single hour of
+              downtime
+            </div>
+            <p class="cs-excerpt">
+              A Dutch-language news publisher needed to migrate from a
+              decades-old monolithic CMS to a modern headless architecture —
+              with zero tolerance for downtime given 4 million daily readers.
+              Network designed a strangler-fig migration pattern that
+              completed over 18 months without a single outage.
+            </p>
+            <div class="cs-results">
+              <div class="cs-result">
+                <div class="cs-result-num" style="color: #1A5FBF">0</div>
+                <div class="cs-result-label">Hours of downtime</div>
+              </div>
+              <div class="cs-result">
+                <div class="cs-result-num" style="color: #1A5FBF">4M</div>
+                <div class="cs-result-label">Daily readers served</div>
+              </div>
+            </div>
+            <a href="#" class="cs-read-more" style="color: #1A5FBF"
+              >Read case study →</a
+            >
+          </div>
+        </div>
+
+        <!-- 9. Open Banking -->
+        <div class="cs-card" data-industry="banking">
+          <div
+            class="cs-card-visual"
+            style="background: linear-gradient(135deg, #021818, #031f1f)"
+          >
+            <div class="cs-card-pattern"></div>
+            <div
+              class="cs-card-icon"
+              style="
+                background: rgba(26,95,191,0.1);
+                border: 0.5px solid rgba(26,95,191,0.25);
+              "
+            >
+              <svg viewBox="0 0 24 24" style="stroke: #1A5FBF">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </div>
+          </div>
+          <div class="cs-card-body">
+            <div class="cs-card-meta">
+              <span
+                class="cs-ind-badge"
+                style="
+                  background: rgba(26,95,191,0.1);
+                  color: #1A5FBF;
+                  border: 0.5px solid rgba(26,95,191,0.2);
+                "
+                >Banking</span
+              >
+              <span class="cs-year">2022</span>
+            </div>
+            <div class="cs-title">
+              PSD2 open banking API layer serving 60+ third-party integrations
+            </div>
+            <p class="cs-excerpt">
+              Ahead of the PSD2 regulatory deadline, a mid-sized European bank
+              needed a compliant open banking API hub. Network built the
+              gateway, developer portal, and consent management layer — going
+              from zero to 60 active TPP integrations in under a year.
+            </p>
+            <div class="cs-results">
+              <div class="cs-result">
+                <div class="cs-result-num" style="color: #1A5FBF">60+</div>
+                <div class="cs-result-label">TPP integrations live</div>
+              </div>
+              <div class="cs-result">
+                <div class="cs-result-num" style="color: #1A5FBF">9 mo</div>
+                <div class="cs-result-label">Time to compliance</div>
+              </div>
+            </div>
+            <a href="#" class="cs-read-more" style="color: #1A5FBF"
+              >Read case study →</a
+            >
+          </div>
+        </div>
+      </div>
+      <!-- end cs-grid -->
+    </div>
+
+    <!-- PULL QUOTE -->
+    <div class="pull-quote-section">
+      <div class="pull-quote">
+        <div class="pq-text">
+          Network didn't just build what we asked for — they challenged our
+          assumptions and helped us design something that will still be relevant
+          in a decade. That kind of partnership is rare.
+        </div>
+        <div class="pq-author">
+          <div class="pq-avatar">KW</div>
+          <div>
+            <div class="pq-name">Petra de Vries</div>
+            <div class="pq-role">
+              Chief Digital Officer, Vivat Insurance Group
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMPACT NUMBERS -->
+    <div class="impact-band">
+      <div
+        class="section-tag"
+        style="
+          font-size: 12px;
+          letter-spacing: 2px;
+          text-transform: uppercase;
+          color: var(--accent);
+          font-weight: 500;
+          margin-bottom: 14px;
+        "
+      >
+        Aggregate impact
+      </div>
+      <h2
+        style="
+          font-family: &quot;Syne&quot;, sans-serif;
+          font-weight: 700;
+          font-size: clamp(26px, 3.5vw, 44px);
+          color: var(--white);
+          letter-spacing: -1px;
+          line-height: 1.15;
+        "
+      >
+        Numbers that tell the story
+      </h2>
+      <div class="impact-grid">
+        <div class="impact-cell">
+          <div class="impact-num">€1.8B+</div>
+          <div class="impact-label">
+            Fraud losses prevented across all payment clients
+          </div>
+        </div>
+        <div class="impact-cell">
+          <div class="impact-num">18M+</div>
+          <div class="impact-label">
+            End users actively using Network-built products daily
+          </div>
+        </div>
+        <div class="impact-cell">
+          <div class="impact-num">99.98%</div>
+          <div class="impact-label">
+            Average production uptime across all managed platforms
+          </div>
+        </div>
+        <div class="impact-cell">
+          <div class="impact-num">&lt;6 mo</div>
+          <div class="impact-label">
+            Median time from project kick-off to first production release
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="timeline-section">
+      <div
+        class="section-tag"
+        style="
+          font-size: 12px;
+          letter-spacing: 2px;
+          text-transform: uppercase;
+          color: var(--accent);
+          font-weight: 500;
+          margin-bottom: 14px;
+        "
+      >
+        Project timeline
+      </div>
+      <h2
+        style="
+          font-family: &quot;Syne&quot;, sans-serif;
+          font-weight: 700;
+          font-size: clamp(26px, 3.5vw, 44px);
+          color: var(--white);
+          letter-spacing: -1px;
+          line-height: 1.15;
+          margin-bottom: 14px;
+        "
+      >
+        Selected project history
+      </h2>
+      <p
+        style="
+          font-size: 16px;
+          font-weight: 300;
+          color: var(--muted);
+          max-width: 480px;
+          margin-bottom: 0;
+        "
+      >
+        A snapshot of landmark engagements across our 24-year track record.
+      </p>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">2024</div>
+          <div class="tl-dot-col"><div class="tl-dot"></div></div>
+          <div class="tl-content">
+            <div class="tl-client" style="color: #1A5FBF">
+              Healthcare · Netherlands
+            </div>
+            <div class="tl-title">
+              National eHealth Portal health data exchange platform
+            </div>
+            <p class="tl-desc">
+              HL7 FHIR R4 infrastructure connecting 40 hospitals and enabling
+              Netherlands's electronic patient dossier mandate.
+            </p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">2024</div>
+          <div class="tl-dot-col"><div class="tl-dot"></div></div>
+          <div class="tl-content">
+            <div class="tl-client" style="color: #1A5FBF">
+              Banking · Benelux region
+            </div>
+            <div class="tl-title">
+              FIDO2 passkey migration for 1.2 million retail customers
+            </div>
+            <p class="tl-desc">
+              Deprecating SMS OTP entirely in favour of passkeys — 91% adoption
+              within six months of launch.
+            </p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">2023</div>
+          <div class="tl-dot-col"><div class="tl-dot"></div></div>
+          <div class="tl-content">
+            <div class="tl-client" style="color: #1A5FBF">
+              Payments · Europe
+            </div>
+            <div class="tl-title">
+              Adaptive PSX2 platform reducing fraud by 62%
+            </div>
+            <p class="tl-desc">
+              ML-driven risk scoring deployed across a top-5 European issuer's
+              portfolio, simultaneously cutting fraud losses and checkout
+              abandonment.
+            </p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">2023</div>
+          <div class="tl-dot-col"><div class="tl-dot"></div></div>
+          <div class="tl-content">
+            <div class="tl-client" style="color: #1A5FBF">Media · Germany</div>
+            <div class="tl-title">
+              Zero-downtime CMS migration for 4 million daily readers
+            </div>
+            <p class="tl-desc">
+              18-month strangler-fig migration from a legacy monolith to a
+              headless architecture — not a single minute of unplanned downtime.
+            </p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">2022</div>
+          <div class="tl-dot-col"><div class="tl-dot"></div></div>
+          <div class="tl-content">
+            <div class="tl-client" style="color: #1A5FBF">
+              Transport · Europe
+            </div>
+            <div class="tl-title">
+              Account-based ticketing across 280 stations
+            </div>
+            <p class="tl-desc">
+              National rail operator moves to contactless-only travel; 2M+
+              monthly active passengers, 18% operational cost reduction.
+            </p>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-year">2021</div>
+          <div class="tl-dot-col"><div class="tl-dot"></div></div>
+          <div class="tl-content">
+            <div class="tl-client" style="color: #1A5FBF">
+              Insurance · Netherlands
+            </div>
+            <div class="tl-title">
+              Claims AI cuts processing time from 12 days to 3.5 days
+            </div>
+            <p class="tl-desc">
+              Document extraction and triage pipeline automates 80% of
+              straightforward claims across all product lines.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA BAND -->
+    <div class="cta-band">
+      <div class="cta-text">
+        <h3>Your success story starts here</h3>
+        <p>
+          Tell us about your challenge. We'll show you how we've solved
+          something similar — and how we'd approach yours.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a href="contact.html#formtitle" class="btn-primary"
+          >Start the conversation</a
+        >
+        <a href="services.html" class="btn-ghost">Our services</a>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">net<span>work</span></div>
+          <p>
+            Creating a secure digital world through software solutions for
+            banking, payments, and beyond. Part of the NordAxis Group.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Solutions</h4>
+          <ul>
+            <li><a href="solutions.html#payments">Secure Payments</a></li>
+            <li><a href="solutions.html#banking">Digital Banking</a></li>
+            <li><a href="solutions.html#identity">Digital Identity</a></li>
+            <li><a href="solutions.html#mobility">Mobility</a></li>
+            <li><a href="solutions.html#healthcare">Healthcare</a></li>
+            <li><a href="solutions.html#pensions">Pensions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="knowledge-hub.html">Knowledge Hub</a></li>
+            <li><a href="careers.html#location">Locations</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Imprint</a></li>
+            <li><a href="#">Cookie Settings</a></li>
+            <li><a href="#">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Network Technologies BV. All rights reserved.</span>
+        <span>Amsterdam · Warsaw · Lisbon · Budapest · Dublin</span>
+      </div>
+    </footer>
+
+    <script>
+      // Filter logic
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const cards = document.querySelectorAll(".cs-card");
+      const featured = document.querySelector(".featured-wrap");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const f = btn.dataset.filter;
+
+          // featured card
+          if (f === "all" || f === "payments") {
+            featured.style.display = "";
+          } else {
+            featured.style.display = "none";
+          }
+
+          cards.forEach((card) => {
+            const ind = card.dataset.industry;
+            card.classList.toggle("hidden", f !== "all" && ind !== f);
+          });
+        });
+      });
+    </script>
+  
+  <script>
+    function toggleMenu() {
+      document.getElementById('hamburger').classList.toggle('open');
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+    document.querySelectorAll('.mobile-menu a').forEach(function(l) {
+      l.addEventListener('click', function() {
+        document.getElementById('hamburger').classList.remove('open');
+        document.getElementById('mobileMenu').classList.remove('open');
+      });
+    });
+  </script>
+
+</body>
+</html>

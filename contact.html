@@ -1,0 +1,2349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact — Network</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        text-decoration: none;
+      }
+
+      :root {
+        --navy: #0a1628;
+        --navy-mid: #112040;
+        --navy-light: #1a3260;
+        --accent: #1A5FBF;
+        --accent-dim: #1650A0;
+        --accent-glow: rgba(26,95,191,0.12);
+        --silver: #c8d4e8;
+        --muted: #7a90b0;
+        --white: #f0f4fa;
+        --card-bg: rgba(255, 255, 255, 0.04);
+        --card-hover: rgba(255, 255, 255, 0.07);
+        --card-border: rgba(255, 255, 255, 0.08);
+        --card-border-hover: rgba(26,95,191,0.3);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--navy);
+        color: var(--silver);
+        font-family: "DM Sans", sans-serif;
+        font-size: 16px;
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 6vw;
+        height: 68px;
+        background: rgba(10, 22, 40, 0.93);
+        backdrop-filter: blur(18px);
+        border-bottom: 0.5px solid var(--card-border);
+      }
+      .logo {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 22px;
+        color: var(--white);
+        letter-spacing: -0.5px;
+        text-decoration: none;
+      }
+      .logo span {
+        color: var(--accent);
+      }
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        list-style: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        font-size: 14px;
+        color: var(--muted);
+        transition: color 0.2s;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--white);
+      }
+      .nav-cta {
+        background: var(--accent);
+        color: var(--navy);
+        border: none;
+        padding: 10px 22px;
+        border-radius: 6px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .nav-cta:hover {
+        background: var(--accent-dim);
+      }
+
+      /* ── HERO ── */
+      .page-hero {
+        padding: 148px 6vw 80px;
+        position: relative;
+        overflow: hidden;
+      }
+      .grid-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-image:
+          linear-gradient(rgba(26,95,191,0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(26,95,191,0.025) 1px, transparent 1px);
+        background-size: 64px 64px;
+      }
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        z-index: 0;
+        pointer-events: none;
+      }
+      .orb-tr {
+        right: -10vw;
+        top: -8vh;
+        width: 54vw;
+        height: 54vw;
+        background: radial-gradient(
+          circle,
+          rgba(26,95,191,0.065) 0%,
+          transparent 62%
+        );
+      }
+      .orb-bl {
+        left: -12vw;
+        bottom: -14vh;
+        width: 46vw;
+        height: 46vw;
+        background: radial-gradient(
+          circle,
+          rgba(26,95,191,0.04) 0%,
+          transparent 62%
+        );
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        align-items: start;
+      }
+      .page-tag {
+        display: inline-block;
+        background: var(--accent-glow);
+        border: 0.5px solid rgba(26,95,191,0.3);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 6px 14px;
+        border-radius: 100px;
+        margin-bottom: 28px;
+      }
+      h1 {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: clamp(40px, 5vw, 68px);
+        line-height: 1.03;
+        color: var(--white);
+        letter-spacing: -2.5px;
+        margin-bottom: 24px;
+      }
+      h1 em {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .hero-desc {
+        font-size: 17px;
+        font-weight: 300;
+        color: var(--muted);
+        line-height: 1.8;
+        margin-bottom: 40px;
+        max-width: 480px;
+      }
+
+      /* Contact intent cards */
+      .intent-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .intent-card {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        border-radius: 12px;
+        padding: 20px 22px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        transition:
+          border-color 0.2s,
+          background 0.2s,
+          transform 0.15s;
+      }
+      .intent-card:hover {
+        border-color: var(--card-border-hover);
+        background: var(--card-hover);
+        transform: translateX(4px);
+      }
+      .intent-card.selected {
+        border-color: rgba(26,95,191,0.4);
+        background: var(--accent-glow);
+      }
+      .ic-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: var(--accent-glow);
+        border: 0.5px solid rgba(26,95,191,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: background 0.2s;
+      }
+      .ic-icon svg {
+        width: 20px;
+        height: 20px;
+        stroke: var(--accent);
+        fill: none;
+        stroke-width: 1.5;
+      }
+      .intent-card.selected .ic-icon {
+        background: rgba(26,95,191,0.2);
+      }
+      .ic-body {
+        flex: 1;
+      }
+      .ic-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--white);
+        margin-bottom: 3px;
+      }
+      .ic-desc {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .ic-arrow {
+        color: var(--muted);
+        font-size: 16px;
+        transition:
+          color 0.2s,
+          transform 0.2s;
+        flex-shrink: 0;
+      }
+      .intent-card:hover .ic-arrow,
+      .intent-card.selected .ic-arrow {
+        color: var(--accent);
+        transform: translateX(3px);
+      }
+
+      /* ── MAIN CONTACT LAYOUT ── */
+      .contact-layout {
+        padding: 80px 6vw 0;
+        display: grid;
+        grid-template-columns: 1fr 400px;
+        gap: 64px;
+        align-items: start;
+      }
+
+      /* ── CONTACT FORM ── */
+      .form-wrap {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        border-radius: 20px;
+        padding: 48px 44px;
+      }
+      .form-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 22px;
+        color: var(--white);
+        letter-spacing: -0.5px;
+        margin-bottom: 8px;
+      }
+      .form-subtitle {
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 36px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        margin-bottom: 18px;
+      }
+      .form-label {
+        font-size: 13px;
+        color: var(--silver);
+        font-weight: 500;
+      }
+      .form-label span {
+        color: var(--accent);
+      }
+      .form-input,
+      .form-select,
+      .form-textarea {
+        background: rgba(255, 255, 255, 0.04);
+        border: 0.5px solid var(--card-border);
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        padding: 12px 16px;
+        border-radius: 10px;
+        outline: none;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+        width: 100%;
+      }
+      .form-input::placeholder,
+      .form-textarea::placeholder {
+        color: var(--muted);
+      }
+      .form-input:focus,
+      .form-select:focus,
+      .form-textarea:focus {
+        border-color: rgba(26,95,191,0.45);
+        background: rgba(26,95,191,0.04);
+      }
+      .form-select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A90B0' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 14px center;
+        cursor: pointer;
+      }
+      .form-select option {
+        background: var(--navy-mid);
+      }
+      .form-textarea {
+        resize: vertical;
+        min-height: 130px;
+        line-height: 1.7;
+      }
+      .form-note {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .form-note a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      /* checkbox */
+      .form-check {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+      .form-check input[type="checkbox"] {
+        margin-top: 3px;
+        accent-color: var(--accent);
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+      .form-check label {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.6;
+        cursor: pointer;
+      }
+      .form-check label a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      /* submit button */
+      .form-submit {
+        width: 100%;
+        background: var(--accent);
+        color: var(--navy);
+        border: none;
+        padding: 15px 28px;
+        border-radius: 10px;
+        font-family: "Syne", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -0.3px;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.1s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+      .form-submit:hover {
+        background: var(--accent-dim);
+        transform: translateY(-1px);
+      }
+      .form-submit svg {
+        width: 18px;
+        height: 18px;
+        stroke: var(--navy);
+        fill: none;
+        stroke-width: 2;
+      }
+
+      /* success state */
+      .form-success {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 60px 20px;
+        gap: 20px;
+      }
+      .success-icon {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: var(--accent-glow);
+        border: 1px solid rgba(26,95,191,0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .success-icon svg {
+        width: 32px;
+        height: 32px;
+        stroke: var(--accent);
+        fill: none;
+        stroke-width: 2;
+      }
+      .success-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 22px;
+        color: var(--white);
+        letter-spacing: -0.5px;
+      }
+      .success-text {
+        font-size: 15px;
+        color: var(--muted);
+        font-weight: 300;
+        line-height: 1.7;
+        max-width: 320px;
+      }
+
+      /* ── CONTACT SIDEBAR ── */
+      .contact-sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        position: sticky;
+        top: 90px;
+      }
+      .sb-card {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        border-radius: 16px;
+        padding: 28px 24px;
+      }
+      .sb-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--white);
+        margin-bottom: 18px;
+        letter-spacing: -0.2px;
+      }
+
+      /* direct contacts */
+      .contact-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .contact-person {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .cp-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Syne", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .cp-name {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--white);
+        margin-bottom: 2px;
+      }
+      .cp-role {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+      .cp-email {
+        font-size: 12px;
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      /* office cards */
+      .office-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .office-item {
+        background: rgba(255, 255, 255, 0.02);
+        border: 0.5px solid var(--card-border);
+        border-radius: 10px;
+        padding: 16px 14px;
+        transition: border-color 0.2s;
+        cursor: default;
+      }
+      .office-item:hover {
+        border-color: rgba(26,95,191,0.25);
+      }
+      .office-top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 6px;
+      }
+      .office-flag {
+        font-size: 18px;
+      }
+      .office-city {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--white);
+      }
+      .office-hq {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        background: var(--accent);
+        color: var(--navy);
+        padding: 2px 8px;
+        border-radius: 100px;
+        margin-left: auto;
+      }
+      .office-address {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      /* response time badge */
+      .response-badge {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--accent-glow);
+        border: 0.5px solid rgba(26,95,191,0.25);
+        border-radius: 12px;
+        padding: 16px 18px;
+      }
+      .rb-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex-shrink: 0;
+        animation: pulse 2s ease infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(1.3);
+        }
+      }
+      .rb-text {
+        font-size: 13px;
+        color: var(--silver);
+        line-height: 1.5;
+      }
+      .rb-text strong {
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      /* ── FAQ ── */
+      .faq-section {
+        padding: 80px 6vw;
+      }
+      .faq-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .faq-item {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .faq-q {
+        padding: 22px 22px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .faq-q:hover {
+        background: var(--card-hover);
+      }
+      .faq-q-text {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--white);
+        line-height: 1.4;
+      }
+      .faq-toggle {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition:
+          background 0.2s,
+          transform 0.25s;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .faq-item.open .faq-toggle {
+        background: var(--accent-glow);
+        color: var(--accent);
+        transform: rotate(45deg);
+      }
+      .faq-a {
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.3s ease,
+          padding 0.3s;
+      }
+      .faq-item.open .faq-a {
+        max-height: 200px;
+      }
+      .faq-a-inner {
+        padding: 0 22px 22px;
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.75;
+        border-top: 0.5px solid var(--card-border);
+        padding-top: 16px;
+      }
+
+      /* ── MAP STRIP ── */
+      .map-strip {
+        margin: 0 6vw 80px;
+        border: 0.5px solid var(--card-border);
+        border-radius: 18px;
+        overflow: hidden;
+        background: var(--navy-mid);
+      }
+      .map-header {
+        padding: 28px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 0.5px solid var(--card-border);
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .map-header h3 {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+        color: var(--white);
+        letter-spacing: -0.3px;
+      }
+      .office-pills {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .off-pill {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        font-size: 12px;
+        color: var(--muted);
+        padding: 6px 14px;
+        border-radius: 100px;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .off-pill:hover,
+      .off-pill.active {
+        border-color: rgba(26,95,191,0.35);
+        color: var(--accent);
+        background: var(--accent-glow);
+      }
+      .map-body {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+      }
+      .map-visual {
+        height: 320px;
+        position: relative;
+        overflow: hidden;
+        background: var(--navy);
+        background-image:
+          linear-gradient(rgba(26,95,191,0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(26,95,191,0.04) 1px, transparent 1px);
+        background-size: 40px 40px;
+      }
+      /* SVG map dots */
+      .map-dot {
+        position: absolute;
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+      .map-dot:hover {
+        transform: scale(1.4);
+      }
+      .map-dot-ring {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 2px solid var(--accent);
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        animation: ripple 2s ease infinite;
+      }
+      .map-dot-center {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--accent);
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      @keyframes ripple {
+        0% {
+          width: 9px;
+          height: 9px;
+          opacity: 1;
+        }
+        100% {
+          width: 28px;
+          height: 28px;
+          opacity: 0;
+          top: calc(50% - 9.5px);
+          left: calc(50% - 9.5px);
+        }
+      }
+      .map-panel {
+        padding: 28px 24px;
+        border-left: 0.5px solid var(--card-border);
+      }
+      .mp-office {
+        display: none;
+      }
+      .mp-office.active {
+        display: block;
+      }
+      .mp-city {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 22px;
+        color: var(--white);
+        letter-spacing: -1px;
+        margin-bottom: 4px;
+      }
+      .mp-country {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+      .mp-detail {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .mp-row {
+        display: flex;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .mp-row svg {
+        width: 14px;
+        height: 14px;
+        stroke: var(--muted);
+        fill: none;
+        stroke-width: 2;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+      .mp-row a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      .mp-row a:hover {
+        text-decoration: underline;
+      }
+      .mp-team-count {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 12px;
+        font-size: 12px;
+        color: var(--accent);
+        background: var(--accent-glow);
+        border: 0.5px solid rgba(26,95,191,0.25);
+        padding: 5px 12px;
+        border-radius: 100px;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--navy-mid);
+        border-top: 0.5px solid var(--card-border);
+        padding: 60px 6vw 40px;
+      }
+      .footer-top {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 48px;
+        margin-bottom: 48px;
+      }
+      .footer-brand p {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 12px;
+        max-width: 280px;
+        font-weight: 300;
+      }
+      .footer-col h4 {
+        font-family: "Syne", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--silver);
+        letter-spacing: 0.5px;
+        margin-bottom: 16px;
+      }
+      .footer-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-col a {
+        font-size: 14px;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .footer-col a:hover {
+        color: var(--white);
+      }
+      .footer-bottom {
+        border-top: 0.5px solid var(--card-border);
+        padding-top: 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        color: var(--muted);
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      /* ── ANIMATIONS ── */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp 0.65s ease forwards;
+      }
+      .d1 {
+        animation-delay: 0.1s;
+      }
+      .d2 {
+        animation-delay: 0.2s;
+      }
+      .d3 {
+        animation-delay: 0.3s;
+      }
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 1100px) {
+        .contact-layout {
+          grid-template-columns: 1fr;
+        }
+        .contact-sidebar {
+          position: static;
+        }
+        .faq-grid {
+          grid-template-columns: 1fr;
+        }
+        .map-body {
+          grid-template-columns: 1fr;
+        }
+        .map-panel {
+          border-left: none;
+          border-top: 0.5px solid var(--card-border);
+        }
+      }
+      @media (max-width: 900px) {
+        .hero-inner {
+          grid-template-columns: 1fr;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .footer-top {
+          grid-template-columns: 1fr 1fr;
+        }
+        .nav-links {
+          display: none;
+        }
+        .form-wrap {
+          padding: 32px 24px;
+        }
+      }
+    
+      /* ── HAMBURGER MENU ── */
+      .hamburger {
+        display: none; flex-direction: column; justify-content: center;
+        gap: 5px; width: 40px; height: 40px; background: none;
+        border: 0.5px solid var(--card-border); border-radius: 8px;
+        cursor: pointer; padding: 8px; transition: border-color 0.2s; flex-shrink: 0;
+      }
+      .hamburger:hover { border-color: rgba(26,95,191,0.5); }
+      .hamburger span {
+        display: block; height: 1.5px; background: var(--silver);
+        border-radius: 2px; transition: transform 0.3s ease, opacity 0.3s ease;
+        transform-origin: center;
+      }
+      .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+      .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+      .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+      .mobile-menu {
+        display: none; position: fixed; top: 68px; left: 0; right: 0; z-index: 99;
+        background: rgba(10,22,40,0.98); backdrop-filter: blur(18px);
+        border-bottom: 0.5px solid var(--card-border);
+        max-height: 0; overflow: hidden;
+        transition: max-height 0.35s ease, padding 0.35s ease;
+      }
+      .mobile-menu.open { max-height: 600px; padding: 8px 0 20px; }
+      .mobile-menu ul { list-style:none; display:flex; flex-direction:column; gap:0; padding:0 6vw; }
+      .mobile-menu ul li a {
+        display:block; padding:14px 0; font-size:16px; font-weight:500;
+        color:var(--muted); text-decoration:none;
+        border-bottom:0.5px solid var(--card-border); transition:color .2s;
+        font-family:'DM Sans',sans-serif;
+      }
+      .mobile-menu ul li:last-child a { border-bottom:none; }
+      .mobile-menu ul li a:hover, .mobile-menu ul li a[style*="white"] { color:var(--white); }
+      .mobile-menu .mobile-cta-wrap { padding:16px 6vw 0; }
+      .mobile-menu .mobile-cta {
+        display:block; text-align:center; background:var(--accent); color:var(--navy);
+        padding:13px 28px; border-radius:8px; font-size:14px; font-weight:500;
+        font-family:'DM Sans',sans-serif; text-decoration:none;
+      }
+      @media (max-width: 900px) {
+        .hamburger { display: flex; }
+        .nav-links { display: none !important; }
+        .nav-cta { display: none; }
+        .mobile-menu { display: block; }
+      }
+</style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <a href="index.html" class="logo">net<span>work</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="solutions.html">Solutions</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="industries.html">Industries</a></li>
+        <li><a href="case studies.html">Case Studies</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" style="color: white">Contact</a></li>
+      </ul>
+          <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+</nav>
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+
+        <li><a href="index.html">Home</a></li>
+        <li><a href="solutions.html">Solutions</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="industries.html">Industries</a></li>
+        <li><a href="case studies.html">Case Studies</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" style="color: white">Contact</a></li>
+            </ul>
+      <div class="mobile-cta-wrap"><a href="contact.html" class="mobile-cta">Get in touch</a></div>
+    </div>
+
+
+    <!-- HERO -->
+    <div class="page-hero">
+      <div class="grid-bg"></div>
+      <div class="orb orb-tr"></div>
+      <div class="orb orb-bl"></div>
+      <div class="hero-inner">
+        <div>
+          <div class="page-tag fade-up">Contact</div>
+          <h1 class="fade-up d1">Let's start a<br /><em>conversation.</em></h1>
+          <p class="hero-desc fade-up d2">
+            Whether you're exploring a solution, scoping a project, looking for
+            a career, or just want to learn more about what we do — the right
+            person at Network is ready to talk.
+          </p>
+          <div
+            class="fade-up d3"
+            style="
+              background: var(--card-bg);
+              border: 0.5px solid var(--card-border);
+              border-radius: 12px;
+              padding: 20px 22px;
+              max-width: 400px;
+            "
+          >
+            <div
+              style="
+                font-size: 12px;
+                color: var(--muted);
+                margin-bottom: 10px;
+                letter-spacing: 0.5px;
+                text-transform: uppercase;
+                font-weight: 500;
+              "
+            >
+              Average response time
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px">
+              <div
+                style="
+                  width: 8px;
+                  height: 8px;
+                  border-radius: 50%;
+                  background: var(--accent);
+                  animation: pulse 2s ease infinite;
+                  flex-shrink: 0;
+                "
+              ></div>
+              <div
+                style="
+                  font-family: &quot;Syne&quot;, sans-serif;
+                  font-size: 20px;
+                  font-weight: 700;
+                  color: var(--white);
+                  letter-spacing: -0.5px;
+                "
+              >
+                Under 4 business hours
+              </div>
+            </div>
+            <div
+              style="
+                font-size: 13px;
+                color: var(--muted);
+                margin-top: 6px;
+                font-weight: 300;
+              "
+            >
+              For sales and partnership enquiries. Careers applications within 3
+              business days.
+            </div>
+          </div>
+        </div>
+
+        <!-- Intent selector -->
+        <div class="fade-up d2">
+          <div
+            style="
+              font-size: 12px;
+              color: var(--muted);
+              letter-spacing: 1.5px;
+              text-transform: uppercase;
+              font-weight: 500;
+              margin-bottom: 16px;
+            "
+          >
+            What brings you here?
+          </div>
+          <div class="intent-cards">
+            <div
+              class="intent-card selected"
+              data-intent="sales"
+              onclick="selectIntent(this, 'sales')"
+            >
+              <div class="ic-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+                  />
+                </svg>
+              </div>
+              <div class="ic-body">
+                <div class="ic-title">Discuss a project or solution</div>
+                <div class="ic-desc">
+                  Explore products, scope a custom engagement, or get a demo
+                </div>
+              </div>
+              <div class="ic-arrow">→</div>
+            </div>
+            <div
+              class="intent-card"
+              data-intent="partner"
+              onclick="selectIntent(this, 'partner')"
+            >
+              <div class="ic-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+              <div class="ic-body">
+                <div class="ic-title">Partnership or integration enquiry</div>
+                <div class="ic-desc">
+                  Technology partnerships, reseller arrangements, or API
+                  integrations
+                </div>
+              </div>
+              <div class="ic-arrow">→</div>
+            </div>
+            <div
+              class="intent-card"
+              data-intent="press"
+              onclick="selectIntent(this, 'press')"
+            >
+              <div class="ic-icon">
+                <svg viewBox="0 0 24 24">
+                  <path d="M4 11a9 9 0 0 1 9 9" />
+                  <path d="M4 4a16 16 0 0 1 16 16" />
+                  <circle cx="5" cy="19" r="1" />
+                </svg>
+              </div>
+              <div class="ic-body">
+                <div class="ic-title">Press or media enquiry</div>
+                <div class="ic-desc">
+                  Interview requests, press releases, or background information
+                </div>
+              </div>
+              <div class="ic-arrow">→</div>
+            </div>
+            <div
+              class="intent-card"
+              data-intent="careers"
+              onclick="selectIntent(this, 'careers')"
+            >
+              <div class="ic-icon">
+                <svg viewBox="0 0 24 24">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                </svg>
+              </div>
+              <div class="ic-body">
+                <div class="ic-title">Careers &amp; recruitment</div>
+                <div class="ic-desc">
+                  Open roles, spontaneous applications, or recruitment
+                  partnerships
+                </div>
+              </div>
+              <div class="ic-arrow">→</div>
+            </div>
+            <div
+              class="intent-card"
+              data-intent="support"
+              onclick="selectIntent(this, 'support')"
+            >
+              <div class="ic-icon">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+              </div>
+              <div class="ic-body">
+                <div class="ic-title">Technical support</div>
+                <div class="ic-desc">
+                  Existing clients with support requests or escalations
+                </div>
+              </div>
+              <div class="ic-arrow">→</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN FORM + SIDEBAR -->
+    <div class="contact-layout">
+      <!-- FORM -->
+      <div class="form-wrap">
+        <div id="formContent">
+          <div class="form-title" id="formtitle">Talk to our team</div>
+          <div class="form-subtitle" id="formSubtitle">
+            Tell us about your project and we'll connect you with the right
+            person within 4 hours.
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First name <span>*</span></label>
+              <input
+                class="form-input"
+                type="text"
+                id="firstName"
+                placeholder="e.g. Anna"
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last name <span>*</span></label>
+              <input
+                class="form-input"
+                type="text"
+                id="lastName"
+                placeholder="e.g. Müller"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Work email <span>*</span></label>
+              <input
+                class="form-input"
+                type="email"
+                id="email"
+                placeholder="anna@company.com"
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone number</label>
+              <input
+                class="form-input"
+                type="tel"
+                id="phone"
+                placeholder="+41 44 000 00 00"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Company</label>
+            <input
+              class="form-input"
+              type="text"
+              id="company"
+              placeholder="Your organisation"
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Topic <span>*</span></label>
+              <select class="form-select" id="topic">
+                <option value="">Select a topic…</option>
+                <option value="3ds">PayShield / Payments</option>
+                <option value="banking">Digital Banking</option>
+                <option value="identity">Digital Identity</option>
+                <option value="healthcare">Healthcare Technology</option>
+                <option value="transport">Mobility &amp; Transport</option>
+                <option value="pensions">Pensions Technology</option>
+                <option value="custom">Custom Software Development</option>
+                <option value="partnership">Partnership / Integration</option>
+                <option value="press">Press &amp; Media</option>
+                <option value="careers">Careers</option>
+                <option value="support">Technical Support</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Preferred office</label>
+              <select class="form-select" id="office">
+                <option value="">Any / No preference</option>
+                <option value="zurich">Amsterdam (HQ)</option>
+                <option value="berlin">Lisbon</option>
+                <option value="vienna">Budapest</option>
+                <option value="skopje">Warsaw</option>
+                <option value="belgrade">Dublin</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Message <span>*</span></label>
+            <textarea
+              class="form-textarea"
+              id="message"
+              placeholder="Tell us what you're working on, the challenge you're facing, or the question you'd like answered…"
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">How did you hear about us?</label>
+            <select class="form-select">
+              <option value="">Select…</option>
+              <option>Internet search</option>
+              <option>Word of mouth / referral</option>
+              <option>Industry event or conference</option>
+              <option>LinkedIn</option>
+              <option>Publication or article</option>
+              <option>Existing client</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-check">
+            <input type="checkbox" id="consent" />
+            <label for="consent"
+              >I agree to Network's <a href="#">Privacy Policy</a> and consent
+              to my data being used to process this enquiry. I understand I can
+              withdraw consent at any time.</label
+            >
+          </div>
+
+          <div
+            id="formError"
+            style="
+              display: none;
+              background: rgba(226, 75, 74, 0.1);
+              border: 0.5px solid rgba(226, 75, 74, 0.3);
+              border-radius: 8px;
+              padding: 12px 16px;
+              font-size: 13px;
+              color: #f09595;
+              margin-bottom: 16px;
+            "
+          ></div>
+
+          <button class="form-submit" onclick="submitForm()">
+            Send message
+            <svg viewBox="0 0 24 24">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+          </button>
+
+          <div
+            style="
+              margin-top: 14px;
+              text-align: center;
+              font-size: 12px;
+              color: var(--muted);
+            "
+          >
+            We never share your data with third parties. See our
+            <a href="#" style="color: var(--accent); text-decoration: none"
+              >Privacy Policy</a
+            >.
+          </div>
+        </div>
+
+        <!-- Success message -->
+        <div class="form-success" id="formSuccess">
+          <div class="success-icon">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></svg>
+          </div>
+          <div class="success-title">Message sent!</div>
+          <div class="success-text">
+            Thank you for reaching out. A member of our team will be in touch
+            within 4 business hours.
+          </div>
+          <button
+            onclick="resetForm()"
+            style="
+              background: var(--accent);
+              color: var(--navy);
+              border: none;
+              padding: 11px 24px;
+              border-radius: 8px;
+              font-family: &quot;Syne&quot;, sans-serif;
+              font-size: 14px;
+              font-weight: 700;
+              cursor: pointer;
+              margin-top: 8px;
+            "
+          >
+            Send another message
+          </button>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="contact-sidebar">
+        <div class="response-badge">
+          <div class="rb-dot"></div>
+          <div class="rb-text">
+            Our sales team is <strong>online now</strong> and typically responds
+            within <strong>4 business hours</strong> (Mon–Fri, 08:00–18:00 CET).
+          </div>
+        </div>
+
+        <div class="sb-card">
+          <div class="sb-title">Direct contacts</div>
+          <div class="contact-list">
+            <div class="contact-person">
+              <div
+                class="cp-avatar"
+                style="
+                  background: rgba(26,95,191,0.12);
+                  border: 0.5px solid rgba(26,95,191,0.25);
+                  color: var(--accent);
+                "
+              >
+                RD
+              </div>
+              <div>
+                <div class="cp-name">Luca Ferreira</div>
+                <div class="cp-role">Chief Revenue Officer</div>
+                <a href="/cdn-cgi/l/email-protection#fd8e9c91988ebd9398899e9889988f9cd39e9290" class="cp-email"><span class="__cf_email__" data-cfemail="5c2f3d30392f1c3239283f3928392e3d723f3331">[email&#160;protected]</span></a
+                >
+              </div>
+            </div>
+            <div class="contact-person">
+              <div
+                class="cp-avatar"
+                style="
+                  background: rgba(26,95,191,0.12);
+                  border: 0.5px solid rgba(26,95,191,0.25);
+                  color: #1A5FBF;
+                "
+              >
+                PR
+              </div>
+              <div>
+                <div class="cp-name">Press Office</div>
+                <div class="cp-role">Media &amp; communications</div>
+                <a href="/cdn-cgi/l/email-protection#dbaba9bea8a89bb5beafb8beafbea9baf5b8b4b6" class="cp-email"><span class="__cf_email__" data-cfemail="a4d4d6c1d7d7e4cac1d0c7c1d0c1d6c58ac7cbc9">[email&#160;protected]</span></a
+                >
+              </div>
+            </div>
+            <div class="contact-person">
+              <div
+                class="cp-avatar"
+                style="
+                  background: rgba(26,95,191,0.12);
+                  border: 0.5px solid rgba(26,95,191,0.25);
+                  color: #1A5FBF;
+                "
+              >
+                LP
+              </div>
+              <div>
+                <div class="cp-name">Nina Kowalski</div>
+                <div class="cp-role">Chief People Officer</div>
+                <a href="/cdn-cgi/l/email-protection#ef8c8e9d8a8a9d9caf818a9b8c8a9b8a9d8ec18c8082" class="cp-email"><span class="__cf_email__" data-cfemail="f794968592928584b7999283949283928596d994989a">[email&#160;protected]</span></a
+                >
+              </div>
+            </div>
+            <div class="contact-person">
+              <div
+                class="cp-avatar"
+                style="
+                  background: rgba(26,95,191,0.12);
+                  border: 0.5px solid rgba(26,95,191,0.25);
+                  color: #1A5FBF;
+                "
+              >
+                SU
+              </div>
+              <div>
+                <div class="cp-name">Client Support</div>
+                <div class="cp-role">Existing clients</div>
+                <a href="/cdn-cgi/l/email-protection#394a4c4949564b4d79575c4d5a5c4d5c4b58175a5654" class="cp-email"><span class="__cf_email__" data-cfemail="295a5c5959465b5d69474c5d4a4c5d4c5b48074a4644">[email&#160;protected]</span></a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sb-card">
+          <div class="sb-title">Our offices</div>
+          <div class="office-list">
+            <div class="office-item">
+              <div class="office-top">
+                <span class="office-flag">🇳🇱</span>
+                <div class="office-city">Zurich</div>
+                <span class="office-hq">HQ</span>
+              </div>
+              <div class="office-address">
+                Technoparkstrasse 1<br />8005 Amsterdam, Netherlands<br />+41 44
+                297 37 00
+              </div>
+            </div>
+            <div class="office-item">
+              <div class="office-top">
+                <span class="office-flag">🇵🇹</span>
+                <div class="office-city">Lisbon</div>
+              </div>
+              <div class="office-address">
+                Rua Augusta 112<br />10178 Lisbon, Germany
+              </div>
+            </div>
+            <div class="office-item">
+              <div class="office-top">
+                <span class="office-flag">🇵🇱</span>
+                <div class="office-city">Warsaw</div>
+              </div>
+              <div class="office-address">
+                ul. Marszalkowska 87<br />1000 Warsaw, Poland
+              </div>
+            </div>
+            <div class="office-item">
+              <div class="office-top">
+                <span class="office-flag">🇭🇺</span>
+                <div class="office-city">Budapest</div>
+              </div>
+              <div class="office-address">
+                Andrássy út 60<br />1070 Budapest, Austria
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sb-card">
+          <div class="sb-title">Follow us</div>
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <a
+              href="https://mk.linkedin.com/company/g-d-network"
+              style="
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                color: var(--muted);
+                text-decoration: none;
+                font-size: 13px;
+                transition: color 0.2s;
+              "
+              onmouseover="this.style.color = 'var(--white)'"
+              onmouseout="this.style.color = 'var(--muted)'"
+            >
+              <div
+                style="
+                  width: 32px;
+                  height: 32px;
+                  border-radius: 8px;
+                  background: var(--card-bg);
+                  border: 0.5px solid var(--card-border);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                "
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                  />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              </div>
+              LinkedIn — network
+            </a>
+            <a
+              href="https://x.com/network"
+              style="
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                color: var(--muted);
+                text-decoration: none;
+                font-size: 13px;
+                transition: color 0.2s;
+              "
+              onmouseover="this.style.color = 'var(--white)'"
+              onmouseout="this.style.color = 'var(--muted)'"
+            >
+              <div
+                style="
+                  width: 32px;
+                  height: 32px;
+                  border-radius: 8px;
+                  background: var(--card-bg);
+                  border: 0.5px solid var(--card-border);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                "
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.7 5.3 4.3 8.5 4.5-.3-1.4.2-2.8 1.2-3.7C15.3 3.6 18 3.9 20.2 5.3L22 4z"
+                  />
+                </svg>
+              </div>
+              X (Twitter) — @network
+            </a>
+            <a
+              href="https://github.com/networkgroup"
+              style="
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                color: var(--muted);
+                text-decoration: none;
+                font-size: 13px;
+                transition: color 0.2s;
+              "
+              onmouseover="this.style.color = 'var(--white)'"
+              onmouseout="this.style.color = 'var(--muted)'"
+            >
+              <div
+                style="
+                  width: 32px;
+                  height: 32px;
+                  border-radius: 8px;
+                  background: var(--card-bg);
+                  border: 0.5px solid var(--card-border);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                "
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                  />
+                </svg>
+              </div>
+              GitHub — network
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- OFFICES MAP -->
+    <div class="map-strip">
+      <div class="map-header">
+        <h3>Our offices</h3>
+        <div class="office-pills">
+          <div
+            class="off-pill active"
+            data-office="zurich"
+            onclick="selectOffice(this)"
+          >
+            🇳🇱 Zurich
+          </div>
+          <div
+            class="off-pill"
+            data-office="skopje"
+            onclick="selectOffice(this)"
+          >
+            🇵🇱 Warsaw
+          </div>
+          <div
+            class="off-pill"
+            data-office="berlin"
+            onclick="selectOffice(this)"
+          >
+            🇵🇹 Lisbon
+          </div>
+          <div
+            class="off-pill"
+            data-office="vienna"
+            onclick="selectOffice(this)"
+          >
+            🇭🇺 Budapest
+          </div>
+          <div
+            class="off-pill"
+            data-office="belgrade"
+            onclick="selectOffice(this)"
+          >
+            🇮🇪 Dublin
+          </div>
+        </div>
+      </div>
+      <div class="map-body">
+        <div class="map-visual">
+          <!-- Europe dot map -->
+          <svg
+            width="100%"
+            height="100%"
+            viewBox="0 0 700 320"
+            preserveAspectRatio="xMidYMid meet"
+            style="position: absolute; inset: 0"
+          >
+            <!-- Simplified European coast outlines -->
+            <path
+              d="M 80 60 Q 120 40 180 50 Q 220 45 260 60 Q 300 55 340 65 Q 380 60 420 70 Q 450 65 490 75 Q 520 70 550 80 Q 580 75 610 90 L 640 110 Q 660 130 650 160 Q 640 180 620 190 Q 600 200 580 210 Q 560 215 540 205 Q 510 200 490 215 Q 470 225 450 220 Q 430 215 410 225 Q 390 235 370 230 Q 350 225 330 235 Q 310 245 290 240 Q 270 235 250 245 Q 230 255 210 250 Q 180 245 160 260 Q 140 270 120 265 Q 100 255 80 240 Q 60 225 50 200 Q 40 175 45 150 Q 50 120 65 95 Z"
+              fill="rgba(255,255,255,0.025)"
+              stroke="rgba(26,95,191,0.12)"
+              stroke-width="0.5"
+            />
+            <!-- City dots -->
+            <!-- Zurich ~470, 155 -->
+            <g style="cursor: pointer" onclick="selectOfficeDot('zurich')">
+              <circle
+                cx="468"
+                cy="152"
+                r="14"
+                fill="rgba(26,95,191,0.08)"
+                id="ring-zurich"
+              />
+              <circle
+                cx="468"
+                cy="152"
+                r="6"
+                fill="var(--accent)"
+                opacity="0.9"
+                id="dot-zurich"
+              />
+              <text
+                x="480"
+                y="148"
+                fill="var(--accent)"
+                font-family="Syne"
+                font-size="11"
+                font-weight="700"
+              >
+                Zurich
+              </text>
+              <text
+                x="480"
+                y="161"
+                fill="rgba(26,95,191,0.5)"
+                font-family="DM Sans"
+                font-size="9"
+              >
+                HQ
+              </text>
+            </g>
+            <!-- Lisbon ~500, 115 -->
+            <g style="cursor: pointer" onclick="selectOfficeDot('berlin')">
+              <circle
+                cx="500"
+                cy="112"
+                r="12"
+                fill="rgba(200,212,232,0.06)"
+                id="ring-berlin"
+              />
+              <circle
+                cx="500"
+                cy="112"
+                r="5"
+                fill="var(--muted)"
+                opacity="0.7"
+                id="dot-berlin"
+              />
+              <text
+                x="510"
+                y="109"
+                fill="var(--muted)"
+                font-family="Syne"
+                font-size="11"
+                font-weight="700"
+              >
+                Lisbon
+              </text>
+            </g>
+            <!-- Budapest ~520, 148 -->
+            <g style="cursor: pointer" onclick="selectOfficeDot('vienna')">
+              <circle
+                cx="524"
+                cy="148"
+                r="12"
+                fill="rgba(200,212,232,0.06)"
+                id="ring-vienna"
+              />
+              <circle
+                cx="524"
+                cy="148"
+                r="5"
+                fill="var(--muted)"
+                opacity="0.7"
+                id="dot-vienna"
+              />
+              <text
+                x="534"
+                y="145"
+                fill="var(--muted)"
+                font-family="Syne"
+                font-size="11"
+                font-weight="700"
+              >
+                Budapest
+              </text>
+            </g>
+            <!-- Dublin ~560, 165 -->
+            <g style="cursor: pointer" onclick="selectOfficeDot('belgrade')">
+              <circle
+                cx="558"
+                cy="168"
+                r="12"
+                fill="rgba(200,212,232,0.06)"
+                id="ring-belgrade"
+              />
+              <circle
+                cx="558"
+                cy="168"
+                r="5"
+                fill="var(--muted)"
+                opacity="0.7"
+                id="dot-belgrade"
+              />
+              <text
+                x="568"
+                y="165"
+                fill="var(--muted)"
+                font-family="Syne"
+                font-size="11"
+                font-weight="700"
+              >
+                Dublin
+              </text>
+            </g>
+            <!-- Warsaw ~575, 185 -->
+            <g style="cursor: pointer" onclick="selectOfficeDot('skopje')">
+              <circle
+                cx="578"
+                cy="188"
+                r="12"
+                fill="rgba(200,212,232,0.06)"
+                id="ring-skopje"
+              />
+              <circle
+                cx="578"
+                cy="188"
+                r="5"
+                fill="var(--muted)"
+                opacity="0.7"
+                id="dot-skopje"
+              />
+              <text
+                x="590"
+                y="185"
+                fill="var(--muted)"
+                font-family="Syne"
+                font-size="11"
+                font-weight="700"
+              >
+                Warsaw
+              </text>
+            </g>
+          </svg>
+        </div>
+        <div class="map-panel">
+          <div class="mp-office active" id="mp-zurich">
+            <div class="mp-city">Zurich</div>
+            <div class="mp-country">Netherlands 🇳🇱 — Headquarters</div>
+            <div class="mp-detail">
+              <div class="mp-row">
+                <svg viewBox="0 0 24 24">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" /></svg
+                >Prins Portohardplein 200, 1097 JB Amsterdam
+              </div>
+              <div class="mp-row">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+                  /></svg
+                >+31 20 555 8900
+              </div>
+              <div class="mp-row">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                  />
+                  <polyline points="22,6 12,13 2,6" /></svg
+                ><a href="/cdn-cgi/l/email-protection#ee949b9c878d86ae808b9a8d8b9a8b9c8fc08d8183"><span class="__cf_email__" data-cfemail="344e41465d575c745a51405751405146551a575b59">[email&#160;protected]</span></a>
+              </div>
+              <div class="mp-row">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" /></svg
+                >Mon–Fri 08:00–18:00 CET
+              </div>
+            </div>
+            <span class="mp-team-count">300+ colleagues</span>
+          </div>
+          <div class="mp-office" id="mp-skopje">
+            <div class="mp-city">Warsaw</div>
+            <div class="mp-country">Poland 🇵🇱 — Engineering Hub</div>
+            <div class="mp-detail">
+              <div class="mp-row">
+                <svg viewBox="0 0 24 24">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" /></svg
+                >ul. Marszalkowska 87, 1000 Warsaw
+              </div>
+              <div class="mp-row">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                  />
+                  <polyline points="22,6 12,13 2,6" /></svg
+                ><a href="/cdn-cgi/l/email-protection#9ceff7f3ecf6f9dcf2f9e8fff9e8f9eefdb2fff3f1"><span class="__cf_email__" data-cfemail="76051d19061c13361813021513021304175815191b">[email&#160;protected]</span></a>
+              </div>
+              <div class="mp-row">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" /></svg
+                >Mon–Fri 08:00–17:00 CET
+              </div>
+            </div>
+            <span class="mp-team-count">350+ engineers</span>
+          </div>
+          <div class="mp-office" id="mp-berlin">
+            <div class="mp-city">Lisbon</div>
+            <div class="mp-country">Germany 🇵🇹 — Regional Office</div>
+            <div class="mp-detail">
+              <div class="mp-row">
+                <svg viewBox="0 0 24 24">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" /></svg
+                >Rua Augusta 112, 10178 Lisbon
+              </div>
+              <div class="mp-row">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                  />
+                  <polyline points="22,6 12,13 2,6" /></svg
+                ><a href="/cdn-cgi/l/email-protection#8fedeafde3e6e1cfe1eafbeceafbeafdeea1ece0e2"><span class="__cf_email__" data-cfemail="7d1f180f1114133d1318091e1809180f1c531e1210">[email&#160;protected]</span></a>
+              </div>
+              <div class="mp-row">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" /></svg
+                >Mon–Fri 08:00–18:00 CET
+              </div>
+            </div>
+            <span class="mp-team-count">120+ colleagues</span>
+          </div>
+          <div class="mp-office" id="mp-vienna">
+            <div class="mp-city">Budapest</div>
+            <div class="mp-country">Austria 🇭🇺 — Regional Office</div>
+            <div class="mp-detail">
+              <div class="mp-row">
+                <svg viewBox="0 0 24 24">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" /></svg
+                >Andrássy út 60, 1070 Budapest
+              </div>
+              <div class="mp-row">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                  />
+                  <polyline points="22,6 12,13 2,6" /></svg
+                ><a href="/cdn-cgi/l/email-protection#4e38272b20202f0e202b3a2d2b3a2b3c2f602d2123"><span class="__cf_email__" data-cfemail="d4a2bdb1babab594bab1a0b7b1a0b1a6b5fab7bbb9">[email&#160;protected]</span></a>
+              </div>
+              <div class="mp-row">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" /></svg
+                >Mon–Fri 08:00–18:00 CET
+              </div>
+            </div>
+            <span class="mp-team-count">80+ colleagues</span>
+          </div>
+          <div class="mp-office" id="mp-belgrade">
+            <div class="mp-city">Dublin</div>
+            <div class="mp-country">Serbia 🇮🇪 — Engineering Hub</div>
+            <div class="mp-detail">
+              <div class="mp-row">
+                <svg viewBox="0 0 24 24">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" /></svg
+                >Bulevar Mihajla Pupina 10V, Dublin
+              </div>
+              <div class="mp-row">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                  />
+                  <polyline points="22,6 12,13 2,6" /></svg
+                ><a href="/cdn-cgi/l/email-protection#751710191207141110351b10011610011007145b161a18"><span class="__cf_email__" data-cfemail="7311161f1401121716331d16071016071601125d101c1e">[email&#160;protected]</span></a
+                >
+              </div>
+              <div class="mp-row">
+                <svg viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" /></svg
+                >Mon–Fri 08:00–17:00 CET
+              </div>
+            </div>
+            <span class="mp-team-count">150+ engineers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq-section">
+      <div
+        style="
+          font-size: 12px;
+          letter-spacing: 2px;
+          text-transform: uppercase;
+          color: var(--accent);
+          font-weight: 500;
+          margin-bottom: 14px;
+        "
+      >
+        FAQ
+      </div>
+      <h2
+        style="
+          font-family: &quot;Syne&quot;, sans-serif;
+          font-weight: 700;
+          font-size: clamp(26px, 3.5vw, 44px);
+          color: var(--white);
+          letter-spacing: -1.2px;
+          line-height: 1.12;
+          margin-bottom: 14px;
+        "
+      >
+        Common questions
+      </h2>
+      <p
+        style="
+          font-size: 16px;
+          font-weight: 300;
+          color: var(--muted);
+          margin-bottom: 40px;
+          max-width: 500px;
+        "
+      >
+        Quick answers before you fill in the form.
+      </p>
+      <div class="faq-grid">
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">
+            <span class="faq-q-text"
+              >How quickly will someone get back to me?</span
+            ><span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Sales and partnership enquiries are typically answered within 4
+              business hours during CET working hours. Careers applications
+              receive an acknowledgement within 24 hours and a substantive
+              response within 3 business days.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">
+            <span class="faq-q-text"
+              >Do you work with companies outside Netherlands?</span
+            ><span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Yes — we work with clients across Europe and beyond. Our offices
+              in Zurich, Lisbon, Budapest, Warsaw, and Dublin let us serve
+              clients in all major European markets, and we regularly support
+              engagements in the UK, Nordics, Benelux, and Southern Europe.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">
+            <span class="faq-q-text"
+              >What's the minimum project size you work on?</span
+            ><span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              We work on projects of all sizes — from a focused 4-week
+              architecture review to multi-year product delivery partnerships.
+              Our smallest engagements are typically fixed-scope assessments or
+              integration projects; our largest are long-term managed product
+              teams. Get in touch and we'll tell you honestly whether the fit is
+              right.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">
+            <span class="faq-q-text">Can I request a product demo?</span
+            ><span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Absolutely. Select "Discuss a project or solution" as your enquiry
+              type and mention which product you'd like to see in action. We'll
+              schedule a live demo with the relevant product specialist —
+              usually within 48 hours of your request.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">
+            <span class="faq-q-text"
+              >I'm a journalist — who should I contact?</span
+            ><span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Please email <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8ffffdeafcfccfe1eafbeceafbeafdeea1ece0e2">[email&#160;protected]</a> directly for the fastest
+              response. Our communications team handles all media enquiries,
+              interview requests, and press releases. For urgent enquiries
+              related to a breaking story, mention "urgent" in your subject
+              line.
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">
+            <span class="faq-q-text"
+              >I'm an existing client with a support issue — where do I
+              go?</span
+            ><span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Please email <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="96e5e3e6e6f9e4e2d6f8f3e2f5f3e2f3e4f7b8f5f9fb">[email&#160;protected]</a> or contact your dedicated
+              account manager directly. For critical production issues, please
+              use the emergency support line provided in your service agreement.
+              This contact form is monitored for new business enquiries and may
+              not be the fastest route for support.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">net<span>work</span></div>
+          <p>
+            Creating a secure digital world through software solutions for
+            banking, payments, and beyond. Part of the NordAxis Group.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Solutions</h4>
+          <ul>
+            <li><a href="solutions.html#payments">Secure Payments</a></li>
+            <li><a href="solutions.html#banking">Digital Banking</a></li>
+            <li><a href="solutions.html#identity">Digital Identity</a></li>
+            <li><a href="solutions.html#mobility">Mobility</a></li>
+            <li><a href="solutions.html#healthcare">Healthcare</a></li>
+            <li><a href="solutions.html#pensions">Pensions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="knowledge-hub.html">Knowledge Hub</a></li>
+            <li><a href="careers.html#location">Locations</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Imprint</a></li>
+            <li><a href="#">Cookie Settings</a></li>
+            <li><a href="#">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Network Technologies BV. All rights reserved.</span>
+        <span>Amsterdam · Warsaw · Lisbon · Budapest · Dublin</span>
+      </div>
+    </footer>
+    <script>
+      const formTitles = {
+        sales:   { title: "Talk to our sales team",    sub: "Tell us about your project and we'll connect you with the right person within 4 hours." },
+        partner: { title: "Partnership enquiry",        sub: "Describe the integration or partnership opportunity. We'll route your message to the right team." },
+        press:   { title: "Press & media enquiry",     sub: "Our communications team will respond within one business day." },
+        careers: { title: "Careers enquiry",           sub: "Looking for a role or a recruitment partnership? Tell us more and we'll be in touch within 3 days." },
+        support: { title: "Technical support request", sub: "For urgent production issues, please use the emergency line in your service agreement." }
+      };
+      function selectIntent(el, intent) {
+        document.querySelectorAll('.intent-card').forEach(c => c.classList.remove('selected'));
+        el.classList.add('selected');
+        if (formTitles[intent]) {
+          document.getElementById('formTitle').textContent    = formTitles[intent].title;
+          document.getElementById('formSubtitle').textContent = formTitles[intent].sub;
+        }
+        document.querySelector('.contact-layout').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function submitForm() {
+        const required = ['firstName','lastName','email','topic','message'];
+        let errors = [];
+        required.forEach(id => {
+          const el = document.getElementById(id);
+          if (!el.value.trim()) { errors.push(id); el.style.borderColor = 'rgba(226,75,74,.5)'; }
+          else { el.style.borderColor = ''; }
+        });
+        if (!document.getElementById('consent').checked) errors.push('consent');
+        const errDiv = document.getElementById('formError');
+        if (errors.length > 0) {
+          errDiv.style.display = 'block';
+          errDiv.textContent = 'Please fill in all required fields and accept the privacy policy before submitting.';
+          return;
+        }
+        errDiv.style.display = 'none';
+        document.getElementById('formContent').style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'flex';
+      }
+      function resetForm() {
+        document.getElementById('formContent').style.display = 'block';
+        document.getElementById('formSuccess').style.display  = 'none';
+        ['firstName','lastName','email','phone','company','message'].forEach(id => {
+          document.getElementById(id).value = '';
+        });
+        document.getElementById('consent').checked = false;
+      }
+      function selectOffice(el) {
+        document.querySelectorAll('.off-pill').forEach(p => p.classList.remove('active'));
+        el.classList.add('active');
+        showOfficePanel(el.dataset.office);
+      }
+      function selectOfficeDot(office) {
+        document.querySelectorAll('.off-pill').forEach(p => {
+          p.classList.toggle('active', p.dataset.office === office);
+        });
+        showOfficePanel(office);
+      }
+      function showOfficePanel(office) {
+        document.querySelectorAll('.mp-office').forEach(p => p.classList.remove('active'));
+        const panel = document.getElementById('mp-' + office);
+        if (panel) panel.classList.add('active');
+        ['zurich','skopje','berlin','vienna','belgrade'].forEach(o => {
+          const dot  = document.getElementById('dot-'  + o);
+          const ring = document.getElementById('ring-' + o);
+          if (dot) {
+            dot.setAttribute('fill',    o === office ? 'var(--accent)' : 'var(--muted)');
+            dot.setAttribute('opacity', o === office ? '1' : '0.5');
+            dot.setAttribute('r',       o === office ? '7' : '5');
+          }
+          if (ring) ring.setAttribute('r', o === office ? '16' : '12');
+        });
+      }
+      function toggleFaq(item) {
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(f => f.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      }
+      function toggleMenu() {
+        document.getElementById('hamburger').classList.toggle('open');
+        document.getElementById('mobileMenu').classList.toggle('open');
+      }
+      document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.mobile-menu a').forEach(function(l) {
+          l.addEventListener('click', function() {
+            document.getElementById('hamburger').classList.remove('open');
+            document.getElementById('mobileMenu').classList.remove('open');
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

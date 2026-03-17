@@ -1,0 +1,2497 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Careers — Network</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        text-decoration: none;
+      }
+
+      :root {
+        --navy: #0a1628;
+        --navy-mid: #112040;
+        --navy-light: #1a3260;
+        --accent: #1A5FBF;
+        --accent-dim: #1650A0;
+        --accent-glow: rgba(26,95,191,0.12);
+        --silver: #c8d4e8;
+        --muted: #7a90b0;
+        --white: #f0f4fa;
+        --card-bg: rgba(255, 255, 255, 0.04);
+        --card-hover: rgba(255, 255, 255, 0.07);
+        --card-border: rgba(255, 255, 255, 0.08);
+        --card-border-hover: rgba(26,95,191,0.3);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--navy);
+        color: var(--silver);
+        font-family: "DM Sans", sans-serif;
+        font-size: 16px;
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 6vw;
+        height: 68px;
+        background: rgba(10, 22, 40, 0.92);
+        backdrop-filter: blur(18px);
+        border-bottom: 0.5px solid var(--card-border);
+      }
+      .logo {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 22px;
+        color: var(--white);
+        letter-spacing: -0.5px;
+        text-decoration: none;
+      }
+      .logo span {
+        color: var(--accent);
+      }
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        list-style: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        font-size: 14px;
+        color: var(--muted);
+        transition: color 0.2s;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--white);
+      }
+      .nav-cta {
+        background: var(--accent);
+        color: var(--navy);
+        border: none;
+        padding: 10px 22px;
+        border-radius: 6px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .nav-cta:hover {
+        background: var(--accent-dim);
+      }
+
+      /* ── HERO ── */
+      .page-hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 140px 6vw 80px;
+        position: relative;
+        overflow: hidden;
+      }
+      .grid-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-image:
+          linear-gradient(rgba(26,95,191,0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(26,95,191,0.025) 1px, transparent 1px);
+        background-size: 68px 68px;
+      }
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        z-index: 0;
+        pointer-events: none;
+      }
+      .orb-1 {
+        right: -8vw;
+        top: -6vh;
+        width: 56vw;
+        height: 56vw;
+        background: radial-gradient(
+          circle,
+          rgba(26,95,191,0.06) 0%,
+          transparent 62%
+        );
+      }
+      .orb-2 {
+        left: -10vw;
+        bottom: -10vh;
+        width: 44vw;
+        height: 44vw;
+        background: radial-gradient(
+          circle,
+          rgba(26,95,191,0.045) 0%,
+          transparent 62%
+        );
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 72px;
+        align-items: center;
+      }
+      .page-tag {
+        display: inline-block;
+        background: var(--accent-glow);
+        border: 0.5px solid rgba(26,95,191,0.3);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 6px 14px;
+        border-radius: 100px;
+        margin-bottom: 28px;
+      }
+      h1 {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: clamp(40px, 5.2vw, 72px);
+        line-height: 1.02;
+        color: var(--white);
+        letter-spacing: -2.5px;
+        margin-bottom: 24px;
+      }
+      h1 em {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .hero-desc {
+        font-size: 18px;
+        font-weight: 300;
+        color: var(--muted);
+        line-height: 1.8;
+        margin-bottom: 40px;
+        max-width: 520px;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: var(--navy);
+        padding: 13px 28px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: "DM Sans", sans-serif;
+        text-decoration: none;
+        transition:
+          background 0.2s,
+          transform 0.1s;
+        display: inline-block;
+      }
+      .btn-primary:hover {
+        background: var(--accent-dim);
+        transform: translateY(-1px);
+      }
+      .btn-ghost {
+        color: var(--silver);
+        border: 0.5px solid var(--card-border);
+        padding: 13px 28px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: "DM Sans", sans-serif;
+        text-decoration: none;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+        display: inline-block;
+      }
+      .btn-ghost:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      /* hero right — culture stats mosaic */
+      .culture-mosaic {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto auto;
+        gap: 12px;
+      }
+      .cm-cell {
+        border-radius: 14px;
+        padding: 28px 24px;
+        position: relative;
+        overflow: hidden;
+      }
+      .cm-cell.accent-bg {
+        background: var(--accent-glow);
+        border: 0.5px solid rgba(26,95,191,0.25);
+      }
+      .cm-cell.mid-bg {
+        background: var(--navy-mid);
+        border: 0.5px solid var(--card-border);
+      }
+      .cm-cell.span2 {
+        grid-column: span 2;
+      }
+      .cm-num {
+        font-family: "Syne", sans-serif;
+        font-size: 38px;
+        font-weight: 800;
+        color: var(--accent);
+        letter-spacing: -2px;
+        line-height: 1;
+        margin-bottom: 6px;
+      }
+      .cm-label {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 300;
+        line-height: 1.4;
+      }
+      .cm-quote {
+        font-size: 15px;
+        font-style: italic;
+        color: var(--silver);
+        font-weight: 300;
+        line-height: 1.7;
+      }
+      .cm-quote cite {
+        display: block;
+        font-style: normal;
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 10px;
+      }
+      .cm-watermark {
+        position: absolute;
+        right: -8px;
+        bottom: -16px;
+        font-family: "Syne", sans-serif;
+        font-size: 72px;
+        font-weight: 800;
+        color: rgba(26,95,191,0.05);
+        pointer-events: none;
+        line-height: 1;
+      }
+
+      /* ── SECTION COMMON ── */
+      .section {
+        padding: 88px 6vw;
+      }
+      .sec-tag {
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 500;
+        margin-bottom: 14px;
+      }
+      h2 {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: clamp(26px, 3.5vw, 46px);
+        color: var(--white);
+        letter-spacing: -1.2px;
+        line-height: 1.12;
+        margin-bottom: 16px;
+      }
+      .sec-intro {
+        font-size: 17px;
+        font-weight: 300;
+        color: var(--muted);
+        max-width: 560px;
+        line-height: 1.8;
+        margin-bottom: 56px;
+      }
+
+      /* ── BENEFITS ── */
+      .benefits-section {
+        background: var(--navy-mid);
+        border-top: 0.5px solid var(--card-border);
+        border-bottom: 0.5px solid var(--card-border);
+      }
+      .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        border: 0.5px solid var(--card-border);
+        border-radius: 18px;
+        overflow: hidden;
+      }
+      .benefit-card {
+        background: var(--card-bg);
+        padding: 36px 28px;
+        border-right: 0.5px solid var(--card-border);
+        border-bottom: 0.5px solid var(--card-border);
+        transition: background 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+      .benefit-card:hover {
+        background: var(--card-hover);
+      }
+      .benefit-card:nth-child(4n) {
+        border-right: none;
+      }
+      .benefit-card:nth-last-child(-n + 4) {
+        border-bottom: none;
+      }
+      .b-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: var(--accent-glow);
+        border: 0.5px solid rgba(26,95,191,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+      }
+      .b-icon svg {
+        width: 22px;
+        height: 22px;
+        stroke: var(--accent);
+        fill: none;
+        stroke-width: 1.5;
+      }
+      .b-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--white);
+        margin-bottom: 8px;
+      }
+      .b-desc {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+      .b-watermark {
+        position: absolute;
+        right: 10px;
+        bottom: -10px;
+        font-family: "Syne", sans-serif;
+        font-size: 64px;
+        font-weight: 800;
+        color: rgba(26,95,191,0.03);
+        line-height: 1;
+        pointer-events: none;
+      }
+
+      /* ── ROLES / JOB LISTINGS ── */
+      .jobs-layout {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 48px;
+        align-items: start;
+      }
+
+      .jobs-sidebar {
+        position: sticky;
+        top: 90px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .js-card {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        border-radius: 14px;
+        padding: 24px 20px;
+      }
+      .js-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--white);
+        margin-bottom: 14px;
+      }
+
+      /* dept filter */
+      .dept-list {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .dept-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.2s;
+        border: 0.5px solid transparent;
+      }
+      .dept-item:hover {
+        color: var(--silver);
+        background: var(--card-bg);
+        border-color: var(--card-border);
+      }
+      .dept-item.active {
+        color: var(--white);
+        background: var(--accent-glow);
+        border-color: rgba(26,95,191,0.3);
+      }
+      .dept-count {
+        font-size: 11px;
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        padding: 2px 8px;
+        border-radius: 100px;
+      }
+      .dept-item.active .dept-count {
+        background: rgba(26,95,191,0.15);
+        border-color: rgba(26,95,191,0.3);
+        color: var(--accent);
+      }
+
+      /* location filter */
+      .loc-filter {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .loc-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .loc-item:hover {
+        color: var(--silver);
+      }
+      .loc-item.active {
+        color: var(--accent);
+      }
+      .loc-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--card-border);
+        transition: background 0.2s;
+        flex-shrink: 0;
+      }
+      .loc-item.active .loc-dot {
+        background: var(--accent);
+      }
+
+      /* job search */
+      .job-search-wrap {
+        position: relative;
+      }
+      .job-search {
+        width: 100%;
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        padding: 10px 14px 10px 36px;
+        border-radius: 8px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .job-search::placeholder {
+        color: var(--muted);
+      }
+      .job-search:focus {
+        border-color: rgba(26,95,191,0.4);
+      }
+      .search-icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 14px;
+        height: 14px;
+        stroke: var(--muted);
+        fill: none;
+        stroke-width: 2;
+      }
+
+      /* job cards */
+      .jobs-main {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .jobs-count {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+      .jobs-count span {
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      .job-card {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        border-radius: 14px;
+        padding: 28px 28px;
+        margin-bottom: 12px;
+        transition:
+          border-color 0.25s,
+          transform 0.2s,
+          background 0.2s;
+        cursor: pointer;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 20px;
+        align-items: center;
+      }
+      .job-card:hover {
+        border-color: var(--card-border-hover);
+        background: var(--card-hover);
+        transform: translateX(4px);
+      }
+      .job-card.featured {
+        border-color: rgba(26,95,191,0.25);
+        background: var(--accent-glow);
+      }
+      .jc-dept-badge {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 100px;
+        margin-bottom: 10px;
+        display: inline-block;
+      }
+      .jc-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 18px;
+        color: var(--white);
+        letter-spacing: -0.3px;
+        margin-bottom: 10px;
+        line-height: 1.3;
+      }
+      .jc-meta {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .jc-meta-item {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .jc-meta-item svg {
+        width: 13px;
+        height: 13px;
+        stroke: var(--muted);
+        fill: none;
+        stroke-width: 2;
+        flex-shrink: 0;
+      }
+      .jc-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+      .jc-new {
+        background: var(--accent);
+        color: var(--navy);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 100px;
+      }
+      .jc-apply {
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        transition: gap 0.15s;
+        white-space: nowrap;
+      }
+      .job-card:hover .jc-apply {
+        gap: 9px;
+      }
+
+      .job-card.hidden {
+        display: none;
+      }
+
+      /* ── TEAM VOICES ── */
+      .voices-section {
+        background: var(--navy-mid);
+        border-top: 0.5px solid var(--card-border);
+        border-bottom: 0.5px solid var(--card-border);
+      }
+      .voices-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .voice-card {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: border-color 0.2s;
+      }
+      .voice-card:hover {
+        border-color: var(--card-border-hover);
+      }
+      .voice-header {
+        padding: 28px 26px 0;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .v-avatar {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Syne", sans-serif;
+        font-size: 16px;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+      .v-name {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--white);
+      }
+      .v-role {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .v-location {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 1px;
+      }
+      .voice-body {
+        padding: 20px 26px 28px;
+      }
+      .v-quote {
+        font-size: 14px;
+        color: var(--silver);
+        line-height: 1.75;
+        font-weight: 300;
+        position: relative;
+        padding-left: 16px;
+        border-left: 2px solid;
+      }
+      .v-tenure {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 16px;
+        font-size: 12px;
+        color: var(--muted);
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        padding: 5px 12px;
+        border-radius: 100px;
+      }
+
+      /* ── HIRING PROCESS ── */
+      .process-steps {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 0;
+        position: relative;
+        margin-top: 56px;
+      }
+      .process-steps::before {
+        content: "";
+        position: absolute;
+        top: 32px;
+        left: 10%;
+        right: 10%;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--card-border) 15%,
+          var(--card-border) 85%,
+          transparent
+        );
+      }
+      .proc-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 0 16px;
+        position: relative;
+        z-index: 1;
+      }
+      .proc-circle {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: var(--navy-mid);
+        border: 0.5px solid var(--card-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .proc-circle svg {
+        width: 26px;
+        height: 26px;
+        stroke: var(--muted);
+        fill: none;
+        stroke-width: 1.5;
+        transition: stroke 0.2s;
+      }
+      .proc-step:hover .proc-circle {
+        border-color: rgba(26,95,191,0.4);
+        background: var(--accent-glow);
+      }
+      .proc-step:hover .proc-circle svg {
+        stroke: var(--accent);
+      }
+      .proc-label {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--white);
+        margin-bottom: 8px;
+      }
+      .proc-desc {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+      .proc-time {
+        display: inline-block;
+        font-size: 10px;
+        color: var(--accent);
+        background: var(--accent-glow);
+        border: 0.5px solid rgba(26,95,191,0.25);
+        padding: 3px 10px;
+        border-radius: 100px;
+        margin-top: 8px;
+      }
+
+      /* ── LIFE AT NETWORK GALLERY ── */
+      .gallery-section {
+        padding: 88px 6vw;
+      }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: 200px 200px;
+        gap: 12px;
+        margin-top: 48px;
+      }
+      .gallery-cell {
+        border-radius: 14px;
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s;
+        cursor: default;
+      }
+      .gallery-cell:hover {
+        transform: scale(1.02);
+        z-index: 2;
+      }
+      .gallery-cell.tall {
+        grid-row: span 2;
+      }
+      .gallery-cell.wide {
+        grid-column: span 2;
+      }
+      .gc-pattern {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 24px 24px;
+      }
+      .gc-label {
+        position: relative;
+        z-index: 1;
+        font-family: "Syne", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.7);
+        text-align: center;
+        padding: 16px;
+      }
+      .gc-emoji {
+        display: block;
+        font-size: 32px;
+        margin-bottom: 8px;
+      }
+
+      /* ── LOCATIONS MINI ── */
+      .locations-band {
+        background: var(--navy-mid);
+        border-top: 0.5px solid var(--card-border);
+        border-bottom: 0.5px solid var(--card-border);
+        padding: 72px 6vw;
+      }
+      .loc-cards {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 40px;
+      }
+      .loc-mini {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        border-radius: 12px;
+        padding: 20px 22px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex: 1;
+        min-width: 160px;
+        transition: border-color 0.2s;
+        cursor: default;
+      }
+      .loc-mini:hover {
+        border-color: rgba(26,95,191,0.3);
+      }
+      .loc-flag-big {
+        font-size: 24px;
+        flex-shrink: 0;
+      }
+      .loc-mini-city {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--white);
+      }
+      .loc-mini-roles {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      /* ── ALERT / OPEN ROLES TICKER ── */
+      .roles-ticker {
+        background: var(--accent);
+        padding: 12px 6vw;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        overflow: hidden;
+      }
+      .ticker-label {
+        font-family: "Syne", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--navy);
+        white-space: nowrap;
+        letter-spacing: 0.5px;
+      }
+      .ticker-divider {
+        width: 1px;
+        height: 16px;
+        background: rgba(10, 22, 40, 0.2);
+        flex-shrink: 0;
+      }
+      .ticker-track {
+        display: flex;
+        gap: 32px;
+        animation: ticker 28s linear infinite;
+        white-space: nowrap;
+      }
+      .ticker-track:hover {
+        animation-play-state: paused;
+      }
+      .ticker-item {
+        font-size: 13px;
+        color: var(--navy);
+        font-weight: 500;
+      }
+      .ticker-item strong {
+        font-weight: 700;
+      }
+      @keyframes ticker {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ── CTA ── */
+      .cta-section {
+        padding: 88px 6vw;
+        text-align: center;
+      }
+      .cta-section h2 {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: clamp(32px, 4.5vw, 60px);
+        color: var(--white);
+        letter-spacing: -2px;
+        line-height: 1.08;
+        margin-bottom: 20px;
+      }
+      .cta-section h2 em {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .cta-section p {
+        font-size: 17px;
+        font-weight: 300;
+        color: var(--muted);
+        max-width: 520px;
+        margin: 0 auto 40px;
+        line-height: 1.75;
+      }
+      .cta-btns {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--navy-mid);
+        border-top: 0.5px solid var(--card-border);
+        padding: 60px 6vw 40px;
+      }
+      .footer-top {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 48px;
+        margin-bottom: 48px;
+      }
+      .footer-brand p {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 12px;
+        max-width: 280px;
+        font-weight: 300;
+      }
+      .footer-col h4 {
+        font-family: "Syne", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--silver);
+        letter-spacing: 0.5px;
+        margin-bottom: 16px;
+      }
+      .footer-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-col a {
+        font-size: 14px;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .footer-col a:hover {
+        color: var(--white);
+      }
+      .footer-bottom {
+        border-top: 0.5px solid var(--card-border);
+        padding-top: 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        color: var(--muted);
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      /* ── ANIMATIONS ── */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp 0.65s ease forwards;
+      }
+      .d1 {
+        animation-delay: 0.1s;
+      }
+      .d2 {
+        animation-delay: 0.2s;
+      }
+      .d3 {
+        animation-delay: 0.3s;
+      }
+      .d4 {
+        animation-delay: 0.4s;
+      }
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 1100px) {
+        .benefits-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .benefits-grid .benefit-card:nth-child(2n) {
+          border-right: none;
+        }
+        .jobs-layout {
+          grid-template-columns: 1fr;
+        }
+        .jobs-sidebar {
+          position: static;
+        }
+        .process-steps {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 32px;
+        }
+        .process-steps::before {
+          display: none;
+        }
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+          grid-template-rows: auto;
+        }
+        .gallery-cell.tall,
+        .gallery-cell.wide {
+          grid-column: span 1;
+          grid-row: span 1;
+        }
+      }
+      @media (max-width: 900px) {
+        .hero-inner {
+          grid-template-columns: 1fr;
+        }
+        .culture-mosaic {
+          grid-template-columns: 1fr 1fr;
+        }
+        .voices-grid {
+          grid-template-columns: 1fr;
+        }
+        .process-steps {
+          grid-template-columns: 1fr 1fr;
+        }
+        .footer-top {
+          grid-template-columns: 1fr 1fr;
+        }
+        .nav-links {
+          display: none;
+        }
+        .job-card {
+          grid-template-columns: 1fr;
+        }
+        .jc-right {
+          align-items: flex-start;
+          flex-direction: row;
+        }
+      }
+      @media (max-width: 480px) {
+        .culture-mosaic {
+          grid-template-columns: 1fr;
+        }
+        .cm-cell.span2 {
+          grid-column: span 1;
+        }
+        .process-steps {
+          grid-template-columns: 1fr;
+        }
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    
+      /* ── HAMBURGER MENU ── */
+      .hamburger {
+        display: none; flex-direction: column; justify-content: center;
+        gap: 5px; width: 40px; height: 40px; background: none;
+        border: 0.5px solid var(--card-border); border-radius: 8px;
+        cursor: pointer; padding: 8px; transition: border-color 0.2s; flex-shrink: 0;
+      }
+      .hamburger:hover { border-color: rgba(26,95,191,0.5); }
+      .hamburger span {
+        display: block; height: 1.5px; background: var(--silver);
+        border-radius: 2px; transition: transform 0.3s ease, opacity 0.3s ease;
+        transform-origin: center;
+      }
+      .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+      .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+      .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+      .mobile-menu {
+        display: none; position: fixed; top: 68px; left: 0; right: 0; z-index: 99;
+        background: rgba(10,22,40,0.98); backdrop-filter: blur(18px);
+        border-bottom: 0.5px solid var(--card-border);
+        max-height: 0; overflow: hidden;
+        transition: max-height 0.35s ease, padding 0.35s ease;
+      }
+      .mobile-menu.open { max-height: 600px; padding: 8px 0 20px; }
+      .mobile-menu ul { list-style:none; display:flex; flex-direction:column; gap:0; padding:0 6vw; }
+      .mobile-menu ul li a {
+        display:block; padding:14px 0; font-size:16px; font-weight:500;
+        color:var(--muted); text-decoration:none;
+        border-bottom:0.5px solid var(--card-border); transition:color .2s;
+        font-family:'DM Sans',sans-serif;
+      }
+      .mobile-menu ul li:last-child a { border-bottom:none; }
+      .mobile-menu ul li a:hover, .mobile-menu ul li a[style*="white"] { color:var(--white); }
+      .mobile-menu .mobile-cta-wrap { padding:16px 6vw 0; }
+      .mobile-menu .mobile-cta {
+        display:block; text-align:center; background:var(--accent); color:var(--navy);
+        padding:13px 28px; border-radius:8px; font-size:14px; font-weight:500;
+        font-family:'DM Sans',sans-serif; text-decoration:none;
+      }
+      @media (max-width: 900px) {
+        .hamburger { display: flex; }
+        .nav-links { display: none !important; }
+        .nav-cta { display: none; }
+        .mobile-menu { display: block; }
+      }
+</style>
+  </head>
+  <body>
+    <!-- ROLES TICKER -->
+    <div class="roles-ticker" style="margin-top: 68px">
+      <span class="ticker-label">NOW HIRING</span>
+      <div class="ticker-divider"></div>
+      <div style="overflow: hidden; flex: 1">
+        <div class="ticker-track">
+          <span class="ticker-item"
+            ><strong>Senior Backend Engineer</strong> — Zurich</span
+          >
+          <span class="ticker-item">·</span>
+          <span class="ticker-item"
+            ><strong>Payments Product Manager</strong> — Lisbon</span
+          >
+          <span class="ticker-item">·</span>
+          <span class="ticker-item"
+            ><strong>iOS Engineer</strong> — Warsaw</span
+          >
+          <span class="ticker-item">·</span>
+          <span class="ticker-item"
+            ><strong>Security Architect</strong> — Remote/Zurich</span
+          >
+          <span class="ticker-item">·</span>
+          <span class="ticker-item"
+            ><strong>Data Engineer</strong> — Dublin</span
+          >
+          <span class="ticker-item">·</span>
+          <span class="ticker-item"><strong>UX Designer</strong> — Budapest</span>
+          <span class="ticker-item">·</span>
+          <span class="ticker-item"><strong>ML Engineer</strong> — Warsaw</span>
+          <span class="ticker-item">·</span>
+          <span class="ticker-item"
+            ><strong>Healthcare Solutions Architect</strong> — Porto</span
+          >
+          <span class="ticker-item">·</span>
+          <!-- duplicate for seamless loop -->
+          <span class="ticker-item"
+            ><strong>Senior Backend Engineer</strong> — Zurich</span
+          >
+          <span class="ticker-item">·</span>
+          <span class="ticker-item"
+            ><strong>Payments Product Manager</strong> — Lisbon</span
+          >
+          <span class="ticker-item">·</span>
+          <span class="ticker-item"
+            ><strong>iOS Engineer</strong> — Warsaw</span
+          >
+          <span class="ticker-item">·</span>
+          <span class="ticker-item"
+            ><strong>Security Architect</strong> — Remote/Zurich</span
+          >
+          <span class="ticker-item">·</span>
+          <span class="ticker-item"
+            ><strong>Data Engineer</strong> — Dublin</span
+          >
+          <span class="ticker-item">·</span>
+          <span class="ticker-item"><strong>UX Designer</strong> — Budapest</span>
+          <span class="ticker-item">·</span>
+          <span class="ticker-item"><strong>ML Engineer</strong> — Warsaw</span>
+          <span class="ticker-item">·</span>
+          <span class="ticker-item"
+            ><strong>Healthcare Solutions Architect</strong> — Porto</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- NAV -->
+    <nav style="top: 0">
+      <a href="index.html" class="logo">net<span>work</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="solutions.html">Solutions</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="industries.html">Industries</a></li>
+        <li><a href="case studies.html">Case Studies</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button
+        class="nav-cta"
+        onclick="
+          document.getElementById('jobs').scrollIntoView({ behavior: 'smooth' })
+        "
+      >
+        View open roles
+      </button>
+          <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+</nav>
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+
+        <li><a href="index.html">Home</a></li>
+        <li><a href="solutions.html">Solutions</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="industries.html">Industries</a></li>
+        <li><a href="case studies.html">Case Studies</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+            </ul>
+      <div class="mobile-cta-wrap"><a href="contact.html" class="mobile-cta">Get in touch</a></div>
+    </div>
+
+
+    <!-- HERO -->
+    <div class="page-hero">
+      <div class="grid-bg"></div>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="hero-inner">
+        <div>
+          <div class="page-tag fade-up">Careers at Network</div>
+          <h1 class="fade-up d1">
+            Build software<br />that <em>millions</em><br />depend on.
+          </h1>
+          <p class="hero-desc fade-up d2">
+            We're a 1,200-person engineering company solving genuinely hard
+            problems in banking, payments, healthcare, and transport. If craft,
+            domain depth, and long-term impact matter to you — you'll feel at
+            home here.
+          </p>
+          <div class="hero-actions fade-up d3">
+            <a href="#jobs" class="btn-primary">Browse open roles</a>
+            <a href="#culture" class="btn-ghost">Our culture</a>
+          </div>
+        </div>
+        <div class="culture-mosaic fade-up d2">
+          <div class="cm-cell accent-bg">
+            <div class="cm-num">950+</div>
+            <div class="cm-label">Engineers &amp; specialists worldwide</div>
+            <div class="cm-watermark">+</div>
+          </div>
+          <div class="cm-cell mid-bg">
+            <div class="cm-num">24+</div>
+            <div class="cm-label">Nationalities in our teams</div>
+          </div>
+          <div class="cm-cell mid-bg">
+            <div class="cm-num">89%</div>
+            <div class="cm-label">Would recommend Network as employer</div>
+          </div>
+          <div class="cm-cell accent-bg">
+            <div class="cm-num">€1,800</div>
+            <div class="cm-label">
+              Annual learning &amp; dev budget per person
+            </div>
+          </div>
+          <div class="cm-cell mid-bg span2">
+            <div class="cm-quote">
+              "I came for the technical challenge — I stayed because of the
+              people and the calibre of problems we solve every day."
+              <cite>— Senior Engineer, Warsaw (5 years at Network)</cite>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BENEFITS -->
+    <div class="section benefits-section" id="culture">
+      <div class="sec-tag">Why Network</div>
+      <h2>What you get when<br />you join us</h2>
+      <p class="sec-intro">
+        We invest in the people who make the work possible. Not with ping pong
+        tables — with things that actually matter to engineers and specialists
+        building long-term careers.
+      </p>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="b-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+          </div>
+          <div class="b-title">Meaningful technical problems</div>
+          <p class="b-desc">
+            We build mission-critical systems used by millions of people. The
+            problems are genuinely hard — and the standards are correspondingly
+            high.
+          </p>
+          <div class="b-watermark">01</div>
+        </div>
+        <div class="benefit-card">
+          <div class="b-icon">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4l3 3" />
+            </svg>
+          </div>
+          <div class="b-title">Flexible &amp; remote-friendly</div>
+          <p class="b-desc">
+            Hybrid working across all offices. Remote arrangements considered
+            for senior roles. We trust you to deliver — not to perform "being at
+            work".
+          </p>
+          <div class="b-watermark">02</div>
+        </div>
+        <div class="benefit-card">
+          <div class="b-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+          </div>
+          <div class="b-title">€2,000 learning budget</div>
+          <p class="b-desc">
+            Conferences, courses, certifications, books. Yours to spend on
+            whatever accelerates your growth. No approval process for amounts
+            under €500.
+          </p>
+          <div class="b-watermark">03</div>
+        </div>
+        <div class="benefit-card">
+          <div class="b-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <div class="b-title">World-class colleagues</div>
+          <p class="b-desc">
+            Work alongside engineers who've built systems at tier-1 banks,
+            global payment schemes, and national health authorities. The
+            learning happens on the job.
+          </p>
+          <div class="b-watermark">04</div>
+        </div>
+        <div class="benefit-card">
+          <div class="b-icon">
+            <svg viewBox="0 0 24 24">
+              <line x1="12" y1="1" x2="12" y2="23" />
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+          </div>
+          <div class="b-title">Competitive compensation</div>
+          <p class="b-desc">
+            Market-rate salaries benchmarked annually. Performance bonuses,
+            equity participation available for senior roles, and pension
+            contributions above statutory minimums.
+          </p>
+          <div class="b-watermark">05</div>
+        </div>
+        <div class="benefit-card">
+          <div class="b-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
+            </svg>
+          </div>
+          <div class="b-title">Stability of NordAxis backing</div>
+          <p class="b-desc">
+            As part of the NordAxis Group, we have the financial
+            stability of a 170-year-old global company. No VC runway anxiety —
+            we're playing the long game.
+          </p>
+          <div class="b-watermark">06</div>
+        </div>
+        <div class="benefit-card">
+          <div class="b-icon">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path
+                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+              />
+            </svg>
+          </div>
+          <div class="b-title">International mobility</div>
+          <p class="b-desc">
+            Offices in 7 cities across 6 countries. Internal transfers supported
+            for those who want to experience a different city or take on new
+            challenges in a different market.
+          </p>
+          <div class="b-watermark">07</div>
+        </div>
+        <div class="benefit-card">
+          <div class="b-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+            </svg>
+          </div>
+          <div class="b-title">Health &amp; wellbeing</div>
+          <p class="b-desc">
+            Comprehensive health insurance, mental health support, fitness
+            reimbursement, and generous paid leave. We build for the long term —
+            that applies to our people too.
+          </p>
+          <div class="b-watermark">08</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JOB LISTINGS -->
+    <div class="section" id="jobs">
+      <div class="sec-tag">Open positions</div>
+      <h2>Find your next role</h2>
+      <p class="sec-intro">
+        We're hiring across engineering, design, product, and operations. All
+        roles offer hybrid working unless noted.
+      </p>
+
+      <div class="jobs-layout">
+        <!-- Sidebar filters -->
+        <div class="jobs-sidebar">
+          <div class="js-card">
+            <div class="js-title">Search</div>
+            <div class="job-search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                class="job-search"
+                id="jobSearch"
+                type="text"
+                placeholder="Role, skill, keyword…"
+              />
+            </div>
+          </div>
+          <div class="js-card">
+            <div class="js-title">Department</div>
+            <div class="dept-list">
+              <div class="dept-item active" data-dept="all">
+                All departments <span class="dept-count">18</span>
+              </div>
+              <div class="dept-item" data-dept="engineering">
+                Engineering <span class="dept-count">9</span>
+              </div>
+              <div class="dept-item" data-dept="product">
+                Product &amp; Design <span class="dept-count">3</span>
+              </div>
+              <div class="dept-item" data-dept="data">
+                Data &amp; AI <span class="dept-count">2</span>
+              </div>
+              <div class="dept-item" data-dept="security">
+                Security <span class="dept-count">2</span>
+              </div>
+              <div class="dept-item" data-dept="operations">
+                Operations <span class="dept-count">2</span>
+              </div>
+            </div>
+          </div>
+          <div class="js-card">
+            <div class="js-title" id="location">Location</div>
+            <div class="loc-filter">
+              <div class="loc-item active" data-loc="all">
+                <span class="loc-dot"></span>All locations
+              </div>
+              <div class="loc-item" data-loc="zurich">
+                <span class="loc-dot"></span>Zurich
+              </div>
+              <div class="loc-item" data-loc="skopje">
+                <span class="loc-dot"></span>Warsaw
+              </div>
+              <div class="loc-item" data-loc="berlin">
+                <span class="loc-dot"></span>Lisbon
+              </div>
+              <div class="loc-item" data-loc="vienna">
+                <span class="loc-dot"></span>Budapest
+              </div>
+              <div class="loc-item" data-loc="belgrade">
+                <span class="loc-dot"></span>Dublin
+              </div>
+              <div class="loc-item" data-loc="remote">
+                <span class="loc-dot"></span>Remote
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job cards -->
+        <div class="jobs-main">
+          <div class="jobs-count">
+            Showing <span id="jobCount">18</span> open roles
+          </div>
+
+          <!-- FEATURED -->
+          <div
+            class="job-card featured"
+            data-dept="engineering"
+            data-loc="skopje"
+            data-keywords="backend java kotlin spring"
+          >
+            <div>
+              <span
+                class="jc-dept-badge"
+                style="
+                  background: rgba(26,95,191,0.15);
+                  color: var(--accent);
+                  border: 0.5px solid rgba(26,95,191,0.25);
+                "
+                >Engineering</span
+              >
+              <div class="jc-title">
+                Senior Backend Engineer — Payments Platform
+              </div>
+              <div class="jc-meta">
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" /></svg
+                  >Warsaw / Remote</span
+                >
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" /></svg
+                  >Full-time</span
+                >
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"
+                    />
+                    <line x1="7" y1="7" x2="7.01" y2="7" /></svg
+                  >Java · Kotlin · Kafka</span
+                >
+              </div>
+            </div>
+            <div class="jc-right">
+              <span class="jc-new">New</span>
+              <a href="#" class="jc-apply">Apply →</a>
+            </div>
+          </div>
+
+          <div
+            class="job-card"
+            data-dept="engineering"
+            data-loc="zurich"
+            data-keywords="ios swift mobile banking"
+          >
+            <div>
+              <span
+                class="jc-dept-badge"
+                style="
+                  background: rgba(26,95,191,0.1);
+                  color: #1A5FBF;
+                  border: 0.5px solid rgba(26,95,191,0.2);
+                "
+                >Engineering</span
+              >
+              <div class="jc-title">iOS Engineer — Mobile Banking</div>
+              <div class="jc-meta">
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" /></svg
+                  >Zurich</span
+                >
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" /></svg
+                  >Full-time</span
+                >
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"
+                    />
+                    <line x1="7" y1="7" x2="7.01" y2="7" /></svg
+                  >Swift · SwiftUI</span
+                >
+              </div>
+            </div>
+            <div class="jc-right"><a href="#" class="jc-apply">Apply →</a></div>
+          </div>
+
+          <div
+            class="job-card"
+            data-dept="engineering"
+            data-loc="belgrade"
+            data-keywords="android kotlin mobile"
+          >
+            <div>
+              <span
+                class="jc-dept-badge"
+                style="
+                  background: rgba(26,95,191,0.1);
+                  color: #1A5FBF;
+                  border: 0.5px solid rgba(26,95,191,0.2);
+                "
+                >Engineering</span
+              >
+              <div class="jc-title">Android Engineer — Digital Identity</div>
+              <div class="jc-meta">
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" /></svg
+                  >Dublin / Remote</span
+                >
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" /></svg
+                  >Full-time</span
+                >
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"
+                    />
+                    <line x1="7" y1="7" x2="7.01" y2="7" /></svg
+                  >Kotlin · FIDO2</span
+                >
+              </div>
+            </div>
+            <div class="jc-right"><a href="#" class="jc-apply">Apply →</a></div>
+          </div>
+
+          <div
+            class="job-card"
+            data-dept="security"
+            data-loc="zurich"
+            data-keywords="security architect pci dss payments"
+          >
+            <div>
+              <span
+                class="jc-dept-badge"
+                style="
+                  background: rgba(26,95,191,0.1);
+                  color: #1A5FBF;
+                  border: 0.5px solid rgba(26,95,191,0.2);
+                "
+                >Security</span
+              >
+              <div class="jc-title">
+                Security Architect — Payments &amp; Identity
+              </div>
+              <div class="jc-meta">
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" /></svg
+                  >Zurich / Remote</span
+                >
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" /></svg
+                  >Full-time</span
+                >
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"
+                    />
+                    <line x1="7" y1="7" x2="7.01" y2="7" /></svg
+                  >PCI DSS · OWASP</span
+                >
+              </div>
+            </div>
+            <div class="jc-right"><a href="#" class="jc-apply">Apply →</a></div>
+          </div>
+
+          <div
+            class="job-card"
+            data-dept="product"
+            data-loc="berlin"
+            data-keywords="product manager payments fintech"
+          >
+            <div>
+              <span
+                class="jc-dept-badge"
+                style="
+                  background: rgba(26,95,191,0.1);
+                  color: #1A5FBF;
+                  border: 0.5px solid rgba(26,95,191,0.2);
+                "
+                >Product</span
+              >
+              <div class="jc-title">Senior Product Manager — PayShield</div>
+              <div class="jc-meta">
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" /></svg
+                  >Lisbon / Zurich</span
+                >
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" /></svg
+                  >Full-time</span
+                >
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"
+                    />
+                    <line x1="7" y1="7" x2="7.01" y2="7" /></svg
+                  >Payments domain required</span
+                >
+              </div>
+            </div>
+            <div class="jc-right"><a href="#" class="jc-apply">Apply →</a></div>
+          </div>
+
+          <div
+            class="job-card"
+            data-dept="data"
+            data-loc="skopje"
+            data-keywords="ml machine learning python data engineer"
+          >
+            <div>
+              <span
+                class="jc-dept-badge"
+                style="
+                  background: rgba(26,95,191,0.1);
+                  color: #1A5FBF;
+                  border: 0.5px solid rgba(26,95,191,0.2);
+                "
+                >Data &amp; AI</span
+              >
+              <div class="jc-title">ML Engineer — Fraud Detection</div>
+              <div class="jc-meta">
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" /></svg
+                  >Warsaw / Remote</span
+                >
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" /></svg
+                  >Full-time</span
+                >
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"
+                    />
+                    <line x1="7" y1="7" x2="7.01" y2="7" /></svg
+                  >Python · PyTorch · MLflow</span
+                >
+              </div>
+            </div>
+            <div class="jc-right"><a href="#" class="jc-apply">Apply →</a></div>
+          </div>
+
+          <div
+            class="job-card"
+            data-dept="engineering"
+            data-loc="zurich"
+            data-keywords="frontend react typescript"
+          >
+            <div>
+              <span
+                class="jc-dept-badge"
+                style="
+                  background: rgba(26,95,191,0.1);
+                  color: #1A5FBF;
+                  border: 0.5px solid rgba(26,95,191,0.2);
+                "
+                >Engineering</span
+              >
+              <div class="jc-title">Senior Frontend Engineer — React</div>
+              <div class="jc-meta">
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" /></svg
+                  >Zurich / Remote</span
+                >
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" /></svg
+                  >Full-time</span
+                >
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"
+                    />
+                    <line x1="7" y1="7" x2="7.01" y2="7" /></svg
+                  >React · TypeScript · Accessibility</span
+                >
+              </div>
+            </div>
+            <div class="jc-right"><a href="#" class="jc-apply">Apply →</a></div>
+          </div>
+
+          <div
+            class="job-card"
+            data-dept="product"
+            data-loc="vienna"
+            data-keywords="ux designer figma healthcare"
+          >
+            <div>
+              <span
+                class="jc-dept-badge"
+                style="
+                  background: rgba(26,95,191,0.1);
+                  color: #1A5FBF;
+                  border: 0.5px solid rgba(26,95,191,0.2);
+                "
+                >Design</span
+              >
+              <div class="jc-title">UX/Product Designer — Healthcare</div>
+              <div class="jc-meta">
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" /></svg
+                  >Budapest / Remote</span
+                >
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" /></svg
+                  >Full-time</span
+                >
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"
+                    />
+                    <line x1="7" y1="7" x2="7.01" y2="7" /></svg
+                  >Figma · WCAG 2.2</span
+                >
+              </div>
+            </div>
+            <div class="jc-right"><a href="#" class="jc-apply">Apply →</a></div>
+          </div>
+
+          <div
+            class="job-card"
+            data-dept="engineering"
+            data-loc="skopje"
+            data-keywords="devops kubernetes cloud aws terraform"
+          >
+            <div>
+              <span
+                class="jc-dept-badge"
+                style="
+                  background: rgba(26,95,191,0.1);
+                  color: #1A5FBF;
+                  border: 0.5px solid rgba(26,95,191,0.2);
+                "
+                >Engineering</span
+              >
+              <div class="jc-title">DevOps / Platform Engineer</div>
+              <div class="jc-meta">
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" /></svg
+                  >Warsaw / Remote</span
+                >
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" /></svg
+                  >Full-time</span
+                >
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"
+                    />
+                    <line x1="7" y1="7" x2="7.01" y2="7" /></svg
+                  >Kubernetes · Terraform · AWS</span
+                >
+              </div>
+            </div>
+            <div class="jc-right"><a href="#" class="jc-apply">Apply →</a></div>
+          </div>
+
+          <div
+            class="job-card"
+            data-dept="operations"
+            data-loc="zurich"
+            data-keywords="project manager delivery agile"
+          >
+            <div>
+              <span
+                class="jc-dept-badge"
+                style="
+                  background: rgba(26,95,191,0.1);
+                  color: #1A5FBF;
+                  border: 0.5px solid rgba(26,95,191,0.2);
+                "
+                >Operations</span
+              >
+              <div class="jc-title">Delivery Manager — Banking Projects</div>
+              <div class="jc-meta">
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" /></svg
+                  >Zurich</span
+                >
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" /></svg
+                  >Full-time</span
+                >
+                <span class="jc-meta-item"
+                  ><svg viewBox="0 0 24 24">
+                    <path
+                      d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"
+                    />
+                    <line x1="7" y1="7" x2="7.01" y2="7" /></svg
+                  >Agile · Banking domain</span
+                >
+              </div>
+            </div>
+            <div class="jc-right"><a href="#" class="jc-apply">Apply →</a></div>
+          </div>
+        </div>
+        <!-- end jobs-main -->
+      </div>
+    </div>
+
+    <!-- TEAM VOICES -->
+    <div class="section voices-section">
+      <div class="sec-tag">Life at Network</div>
+      <h2>Straight from the team</h2>
+      <p class="sec-intro">
+        No stock photos, no marketing copy. Real words from real people who work
+        here.
+      </p>
+      <div class="voices-grid">
+        <div class="voice-card">
+          <div class="voice-header">
+            <div
+              class="v-avatar"
+              style="
+                background: rgba(26,95,191,0.12);
+                border: 0.5px solid rgba(26,95,191,0.25);
+                color: var(--accent);
+              "
+            >
+              AV
+            </div>
+            <div>
+              <div class="v-name">Marta Kowalczyk</div>
+              <div class="v-role">Senior Backend Engineer</div>
+              <div class="v-location">📍 Warsaw · 4 years</div>
+            </div>
+          </div>
+          <div class="voice-body">
+            <p class="v-quote" style="border-color: var(--accent)">
+              The payment systems we build process millions of transactions
+              daily. That scale forces you to think differently about
+              reliability, latency, and failure modes. I've learned more in four
+              years here than I did in six years before.
+            </p>
+            <span class="v-tenure"
+              >Joined from a local startup · Now Tech Lead</span
+            >
+          </div>
+        </div>
+        <div class="voice-card">
+          <div class="voice-header">
+            <div
+              class="v-avatar"
+              style="
+                background: rgba(26,95,191,0.12);
+                border: 0.5px solid rgba(26,95,191,0.25);
+                color: #1A5FBF;
+              "
+            >
+              JP
+            </div>
+            <div>
+              <div class="v-name">Ruben de Graaf</div>
+              <div class="v-role">Product Manager</div>
+              <div class="v-location">📍 Lisbon · 2 years</div>
+            </div>
+          </div>
+          <div class="voice-body">
+            <p class="v-quote" style="border-color: #1A5FBF">
+              I came from a neobank. The difference is the depth. Here, when you
+              say "let's implement SCA properly", the engineers actually know
+              what SCA means — the regulation, the edge cases, the fraud
+              implications. It makes product work so much faster.
+            </p>
+            <span class="v-tenure">Moved from Munich · Hybrid working</span>
+          </div>
+        </div>
+        <div class="voice-card">
+          <div class="voice-header">
+            <div
+              class="v-avatar"
+              style="
+                background: rgba(26,95,191,0.12);
+                border: 0.5px solid rgba(26,95,191,0.25);
+                color: #1A5FBF;
+              "
+            >
+              SR
+            </div>
+            <div>
+              <div class="v-name">Emma Dubois</div>
+              <div class="v-role">UX Designer</div>
+              <div class="v-location">📍 Budapest · 3 years</div>
+            </div>
+          </div>
+          <div class="voice-body">
+            <p class="v-quote" style="border-color: #1A5FBF">
+              Designing for healthcare and banking means your work has real
+              stakes — a confusing flow isn't just annoying, it can mean someone
+              misses a critical notification. That responsibility is stressful
+              sometimes, but it makes the work genuinely meaningful.
+            </p>
+            <span class="v-tenure">Masters in HCI · Now Lead Designer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HIRING PROCESS -->
+    <div
+      class="section"
+      style="
+        background: var(--navy-mid);
+        border-top: 0.5px solid var(--card-border);
+        border-bottom: 0.5px solid var(--card-border);
+      "
+    >
+      <div class="sec-tag">How we hire</div>
+      <h2>A clear, respectful process</h2>
+      <p class="sec-intro">
+        We respect your time. No take-home projects that take 20 hours. No
+        multiple rounds of the same interview with different people asking the
+        same questions.
+      </p>
+      <div class="process-steps">
+        <div class="proc-step">
+          <div class="proc-circle">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+              />
+              <polyline points="14 2 14 8 20 8" />
+            </svg>
+          </div>
+          <div class="proc-label">Apply</div>
+          <p class="proc-desc">
+            Submit your CV and a brief note on why this role. No cover letter
+            required — a few sentences is fine.
+          </p>
+          <span class="proc-time">Day 0</span>
+        </div>
+        <div class="proc-step">
+          <div class="proc-circle">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+              />
+            </svg>
+          </div>
+          <div class="proc-label">Recruiter call</div>
+          <p class="proc-desc">
+            30-minute conversation with a recruiter. We discuss the role, your
+            background, and what you're looking for. No trick questions.
+          </p>
+          <span class="proc-time">Within 3 days</span>
+        </div>
+        <div class="proc-step">
+          <div class="proc-circle">
+            <svg viewBox="0 0 24 24">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+          </div>
+          <div class="proc-label">Technical interview</div>
+          <p class="proc-desc">
+            A 60-minute conversation about your technical experience and
+            approach. For engineers, a short live exercise based on real
+            problems we've solved — nothing algorithmic for its own sake.
+          </p>
+          <span class="proc-time">Within 1 week</span>
+        </div>
+        <div class="proc-step">
+          <div class="proc-circle">
+            <svg viewBox="0 0 24 24">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <div class="proc-label">Team fit</div>
+          <p class="proc-desc">
+            Meet the team you'd be joining — your future lead and a peer. This
+            is as much for you to evaluate us as it is for us to evaluate you.
+          </p>
+          <span class="proc-time">Within 2 weeks</span>
+        </div>
+        <div class="proc-step">
+          <div class="proc-circle">
+            <svg viewBox="0 0 24 24">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+          </div>
+          <div class="proc-label">Offer</div>
+          <p class="proc-desc">
+            A verbal offer within 48 hours of your final interview, followed by
+            a written contract within 5 working days. Negotiation is welcome and
+            expected.
+          </p>
+          <span class="proc-time">Within 3 weeks total</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIFE GALLERY -->
+    <div class="gallery-section">
+      <div class="sec-tag">Our culture</div>
+      <h2>A glimpse of life here</h2>
+      <div class="gallery-grid">
+        <div
+          class="gallery-cell tall"
+          style="background: linear-gradient(135deg, #0c1f3f, #112a55)"
+        >
+          <div class="gc-pattern"></div>
+          <div class="gc-label">
+            <span class="gc-emoji">🏗️</span>Engineering all-hands<br />Amsterdam HQ
+          </div>
+        </div>
+        <div
+          class="gallery-cell"
+          style="background: linear-gradient(135deg, #062018, #082a20)"
+        >
+          <div class="gc-pattern"></div>
+          <div class="gc-label">
+            <span class="gc-emoji">🎓</span>Hackathon day<br />Warsaw office
+          </div>
+        </div>
+        <div
+          class="gallery-cell"
+          style="background: linear-gradient(135deg, #1a0818, #240c22)"
+        >
+          <div class="gc-pattern"></div>
+          <div class="gc-label">
+            <span class="gc-emoji">🎤</span>Tech talk<br />Lisbon office
+          </div>
+        </div>
+        <div
+          class="gallery-cell wide"
+          style="background: linear-gradient(135deg, #100a20, #16102a)"
+        >
+          <div class="gc-pattern"></div>
+          <div class="gc-label">
+            <span class="gc-emoji">🌍</span>Annual company gathering — 1,200
+            people, 7 cities
+          </div>
+        </div>
+        <div
+          class="gallery-cell"
+          style="background: linear-gradient(135deg, #1a0e00, #241400)"
+        >
+          <div class="gc-pattern"></div>
+          <div class="gc-label">
+            <span class="gc-emoji">☕</span>Morning standup<br />Budapest office
+          </div>
+        </div>
+        <div
+          class="gallery-cell"
+          style="background: linear-gradient(135deg, #04200f, #062a14)"
+        >
+          <div class="gc-pattern"></div>
+          <div class="gc-label">
+            <span class="gc-emoji">🏆</span>Awards ceremony<br />Dublin team
+          </div>
+        </div>
+        <div
+          class="gallery-cell"
+          style="background: linear-gradient(135deg, #0a1628, #112244)"
+        >
+          <div class="gc-pattern"></div>
+          <div class="gc-label">
+            <span class="gc-emoji">📚</span>Learning &amp; dev day<br />Quarterly
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOCATIONS -->
+    <div class="locations-band">
+      <div class="sec-tag">Where we are</div>
+      <h2>Pick your city</h2>
+      <p
+        style="
+          font-size: 16px;
+          font-weight: 300;
+          color: var(--muted);
+          max-width: 480px;
+          margin-bottom: 0;
+        "
+      >
+        All offices are hybrid-friendly. Remote arrangements available for most
+        senior roles.
+      </p>
+      <div class="loc-cards">
+        <div class="loc-mini" style="border-color: rgba(26,95,191,0.25)">
+          <span class="loc-flag-big">🇳🇱</span>
+          <div>
+            <div class="loc-mini-city">Zurich</div>
+            <div class="loc-mini-roles">
+              HQ · Banking · Payments · Leadership
+            </div>
+          </div>
+        </div>
+        <div class="loc-mini">
+          <span class="loc-flag-big">🇵🇱</span>
+          <div>
+            <div class="loc-mini-city">Warsaw</div>
+            <div class="loc-mini-roles">350+ engineers · All disciplines</div>
+          </div>
+        </div>
+        <div class="loc-mini">
+          <span class="loc-flag-big">🇵🇹</span>
+          <div>
+            <div class="loc-mini-city">Lisbon</div>
+            <div class="loc-mini-roles">Product · Banking · Fintech</div>
+          </div>
+        </div>
+        <div class="loc-mini">
+          <span class="loc-flag-big">🇭🇺</span>
+          <div>
+            <div class="loc-mini-city">Budapest</div>
+            <div class="loc-mini-roles">Design · Public sector · Insurance</div>
+          </div>
+        </div>
+        <div class="loc-mini">
+          <span class="loc-flag-big">🇮🇪</span>
+          <div>
+            <div class="loc-mini-city">Dublin</div>
+            <div class="loc-mini-roles">Engineering · Payments · Identity</div>
+          </div>
+        </div>
+        <div class="loc-mini">
+          <span class="loc-flag-big">🌐</span>
+          <div>
+            <div class="loc-mini-city">Remote</div>
+            <div class="loc-mini-roles">
+              Senior roles · All time zones considered
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BIG CTA -->
+    <div class="cta-section">
+      <div class="sec-tag" style="display: inline-block; margin-bottom: 20px">
+        Join us
+      </div>
+      <h2>Ready to build something<br />that <em>lasts</em>?</h2>
+      <p>
+        We're always looking for engineers and specialists who care deeply about
+        their craft. If that's you — we want to hear from you.
+      </p>
+      <div class="cta-btns">
+        <a href="#jobs" class="btn-primary">Browse all open roles</a>
+        <a href="about.html" class="btn-ghost">Learn more about us</a>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">net<span>work</span></div>
+          <p>
+            Creating a secure digital world through software solutions for
+            banking, payments, and beyond. Part of the NordAxis Group.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Solutions</h4>
+          <ul>
+            <li><a href="solutions.html#payments">Secure Payments</a></li>
+            <li><a href="solutions.html#banking">Digital Banking</a></li>
+            <li><a href="solutions.html#identity">Digital Identity</a></li>
+            <li><a href="solutions.html#mobility">Mobility</a></li>
+            <li><a href="solutions.html#healthcare">Healthcare</a></li>
+            <li><a href="solutions.html#pensions">Pensions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="careers.html" style="color: white">Careers</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="knowledge-hub.html">Knowledge Hub</a></li>
+            <li><a href="careers.html#location">Locations</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Imprint</a></li>
+            <li><a href="#">Cookie Settings</a></li>
+            <li><a href="#">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Network Technologies BV. All rights reserved.</span>
+        <span>Amsterdam · Warsaw · Lisbon · Budapest · Dublin</span>
+      </div>
+    </footer>
+
+    <script>
+      // ── Department filter
+      document.querySelectorAll(".dept-item").forEach((item) => {
+        item.addEventListener("click", () => {
+          document
+            .querySelectorAll(".dept-item")
+            .forEach((d) => d.classList.remove("active"));
+          item.classList.add("active");
+          applyFilters();
+        });
+      });
+
+      // ── Location filter
+      document.querySelectorAll(".loc-item").forEach((item) => {
+        item.addEventListener("click", () => {
+          document
+            .querySelectorAll(".loc-item")
+            .forEach((l) => l.classList.remove("active"));
+          item.classList.add("active");
+          applyFilters();
+        });
+      });
+
+      // ── Search filter
+      document
+        .getElementById("jobSearch")
+        .addEventListener("input", applyFilters);
+
+      function applyFilters() {
+        const dept = document.querySelector(".dept-item.active").dataset.dept;
+        const loc = document.querySelector(".loc-item.active").dataset.loc;
+        const keyword = document
+          .getElementById("jobSearch")
+          .value.toLowerCase()
+          .trim();
+        const cards = document.querySelectorAll(".job-card");
+        let count = 0;
+
+        cards.forEach((card) => {
+          const deptMatch = dept === "all" || card.dataset.dept === dept;
+          const locMatch = loc === "all" || card.dataset.loc === loc;
+          const keywords =
+            (card.dataset.keywords || "") +
+            " " +
+            card.querySelector(".jc-title").textContent.toLowerCase();
+          const kwMatch = !keyword || keywords.includes(keyword);
+          const show = deptMatch && locMatch && kwMatch;
+          card.classList.toggle("hidden", !show);
+          if (show) count++;
+        });
+
+        document.getElementById("jobCount").textContent = count;
+      }
+    </script>
+  
+  <script>
+    function toggleMenu() {
+      document.getElementById('hamburger').classList.toggle('open');
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+    document.querySelectorAll('.mobile-menu a').forEach(function(l) {
+      l.addEventListener('click', function() {
+        document.getElementById('hamburger').classList.remove('open');
+        document.getElementById('mobileMenu').classList.remove('open');
+      });
+    });
+  </script>
+
+</body>
+</html>

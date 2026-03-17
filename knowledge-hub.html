@@ -1,0 +1,2231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Knowledge Hub — Network</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Lora:ital,wght@0,400;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        text-decoration: none;
+      }
+
+      :root {
+        --navy: #0a1628;
+        --navy-mid: #112040;
+        --navy-light: #1a3260;
+        --accent: #1A5FBF;
+        --accent-dim: #1650A0;
+        --accent-glow: rgba(26,95,191,0.12);
+        --silver: #c8d4e8;
+        --muted: #7a90b0;
+        --white: #f0f4fa;
+        --card-bg: rgba(255, 255, 255, 0.04);
+        --card-hover: rgba(255, 255, 255, 0.07);
+        --card-border: rgba(255, 255, 255, 0.08);
+        --card-border-hover: rgba(26,95,191,0.28);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--navy);
+        color: var(--silver);
+        font-family: "DM Sans", sans-serif;
+        font-size: 16px;
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 6vw;
+        height: 68px;
+        background: rgba(10, 22, 40, 0.92);
+        backdrop-filter: blur(18px);
+        border-bottom: 0.5px solid var(--card-border);
+      }
+      .logo {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 22px;
+        color: var(--white);
+        letter-spacing: -0.5px;
+        text-decoration: none;
+      }
+      .logo span {
+        color: var(--accent);
+      }
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        list-style: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        font-size: 14px;
+        color: var(--muted);
+        transition: color 0.2s;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--white);
+      }
+      .nav-cta {
+        background: var(--accent);
+        color: var(--navy);
+        border: none;
+        padding: 10px 22px;
+        border-radius: 6px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .nav-cta:hover {
+        background: var(--accent-dim);
+      }
+
+      /* ── PAGE HERO ── */
+      .page-hero {
+        padding: 140px 6vw 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .grid-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-image:
+          linear-gradient(rgba(26,95,191,0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(26,95,191,0.025) 1px, transparent 1px);
+        background-size: 64px 64px;
+      }
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        z-index: 0;
+        pointer-events: none;
+      }
+      .orb-tr {
+        right: -10vw;
+        top: -5vh;
+        width: 52vw;
+        height: 52vw;
+        background: radial-gradient(
+          circle,
+          rgba(26,95,191,0.065) 0%,
+          transparent 62%
+        );
+      }
+      .orb-bl {
+        left: -12vw;
+        bottom: 0;
+        width: 44vw;
+        height: 44vw;
+        background: radial-gradient(
+          circle,
+          rgba(26,95,191,0.04) 0%,
+          transparent 62%
+        );
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        padding-bottom: 64px;
+      }
+      .hero-top {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 40px;
+        align-items: flex-end;
+        margin-bottom: 56px;
+      }
+      .page-tag {
+        display: inline-block;
+        background: var(--accent-glow);
+        border: 0.5px solid rgba(26,95,191,0.3);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 6px 14px;
+        border-radius: 100px;
+        margin-bottom: 24px;
+      }
+      h1 {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: clamp(40px, 5.5vw, 74px);
+        line-height: 1.02;
+        color: var(--white);
+        letter-spacing: -2.5px;
+        margin-bottom: 20px;
+      }
+      h1 em {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .hero-desc {
+        font-size: 18px;
+        font-weight: 300;
+        color: var(--muted);
+        line-height: 1.8;
+        max-width: 560px;
+      }
+      .hero-search {
+        display: flex;
+        gap: 0;
+        border: 0.5px solid var(--card-border);
+        border-radius: 10px;
+        overflow: hidden;
+        background: var(--card-bg);
+        align-self: flex-end;
+        min-width: 300px;
+      }
+      .hero-search input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        padding: 13px 18px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        color: var(--white);
+      }
+      .hero-search input::placeholder {
+        color: var(--muted);
+      }
+      .hero-search button {
+        background: var(--accent);
+        border: none;
+        padding: 13px 20px;
+        cursor: pointer;
+        color: var(--navy);
+        font-size: 16px;
+        transition: background 0.2s;
+      }
+      .hero-search button:hover {
+        background: var(--accent-dim);
+      }
+
+      /* ── CONTENT TYPE TABS ── */
+      .type-tabs {
+        display: flex;
+        gap: 0;
+        border-bottom: 0.5px solid var(--card-border);
+        position: relative;
+        z-index: 1;
+      }
+      .type-tab {
+        padding: 14px 24px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--muted);
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        transition: all 0.2s;
+        white-space: nowrap;
+        background: transparent;
+        border-top: none;
+        border-left: none;
+        border-right: none;
+        font-family: "DM Sans", sans-serif;
+      }
+      .type-tab:hover {
+        color: var(--silver);
+      }
+      .type-tab.active {
+        color: var(--white);
+        border-bottom-color: var(--accent);
+      }
+
+      /* ── MAIN LAYOUT ── */
+      .hub-layout {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 48px;
+        padding: 64px 6vw 80px;
+        align-items: start;
+      }
+
+      /* ── FEATURED ARTICLE ── */
+      .featured-article {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        border-radius: 18px;
+        overflow: hidden;
+        margin-bottom: 32px;
+        transition: border-color 0.2s;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .featured-article:hover {
+        border-color: var(--card-border-hover);
+      }
+      .fa-visual {
+        min-height: 320px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .fa-pattern {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(26,95,191,0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(26,95,191,0.06) 1px, transparent 1px);
+        background-size: 36px 36px;
+      }
+      .fa-icon {
+        position: relative;
+        z-index: 1;
+        width: 80px;
+        height: 80px;
+        border-radius: 20px;
+        background: rgba(26,95,191,0.12);
+        border: 1px solid rgba(26,95,191,0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .fa-icon svg {
+        width: 38px;
+        height: 38px;
+        stroke: var(--accent);
+        fill: none;
+        stroke-width: 1.2;
+      }
+      .fa-content {
+        padding: 44px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .fa-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+      }
+      .content-badge {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 100px;
+      }
+      .fa-date {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .fa-read {
+        font-size: 12px;
+        color: var(--muted);
+        margin-left: auto;
+      }
+      .fa-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: clamp(20px, 2vw, 28px);
+        color: var(--white);
+        letter-spacing: -0.8px;
+        line-height: 1.2;
+        margin-bottom: 14px;
+      }
+      .fa-excerpt {
+        font-family: "Lora", serif;
+        font-size: 15px;
+        font-style: italic;
+        color: var(--muted);
+        line-height: 1.8;
+        margin-bottom: 28px;
+        flex: 1;
+      }
+      .fa-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .author-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--accent-glow);
+        border: 0.5px solid rgba(26,95,191,0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Syne", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+      .author-name {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--white);
+      }
+      .author-role {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* ── ARTICLE GRID ── */
+      .articles-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+      }
+      .articles-label {
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .articles-sort {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        color: var(--muted);
+        font-family: "DM Sans", sans-serif;
+        font-size: 12px;
+        padding: 6px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        outline: none;
+      }
+
+      .article-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .article-item {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 24px;
+        align-items: center;
+        padding: 24px 0;
+        border-bottom: 0.5px solid var(--card-border);
+        cursor: pointer;
+        transition: background 0.15s;
+        border-radius: 4px;
+      }
+      .article-item:last-child {
+        border-bottom: none;
+      }
+      .article-item:hover .ai-title {
+        color: var(--accent);
+      }
+      .ai-num {
+        font-family: "Syne", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--navy-light);
+        min-width: 28px;
+      }
+      .ai-body {
+        flex: 1;
+        min-width: 0;
+      }
+      .ai-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+        flex-wrap: wrap;
+      }
+      .ai-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 16px;
+        color: var(--white);
+        line-height: 1.35;
+        letter-spacing: -0.2px;
+        margin-bottom: 6px;
+        transition: color 0.2s;
+      }
+      .ai-excerpt {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.65;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .ai-arrow {
+        color: var(--muted);
+        font-size: 18px;
+        transition:
+          transform 0.2s,
+          color 0.2s;
+        flex-shrink: 0;
+      }
+      .article-item:hover .ai-arrow {
+        color: var(--accent);
+        transform: translateX(4px);
+      }
+
+      /* badges */
+      .badge-article {
+        background: rgba(26,95,191,0.1);
+        color: var(--accent);
+        border: 0.5px solid rgba(26,95,191,0.2);
+      }
+      .badge-whitepaper {
+        background: rgba(26,95,191,0.1);
+        color: #1A5FBF;
+        border: 0.5px solid rgba(26,95,191,0.2);
+      }
+      .badge-video {
+        background: rgba(26,95,191,0.1);
+        color: #1A5FBF;
+        border: 0.5px solid rgba(26,95,191,0.2);
+      }
+      .badge-podcast {
+        background: rgba(26,95,191,0.1);
+        color: #1A5FBF;
+        border: 0.5px solid rgba(26,95,191,0.2);
+      }
+      .badge-event {
+        background: rgba(26,95,191,0.1);
+        color: #1A5FBF;
+        border: 0.5px solid rgba(26,95,191,0.2);
+      }
+      .badge-guide {
+        background: rgba(26,95,191,0.1);
+        color: #1A5FBF;
+        border: 0.5px solid rgba(26,95,191,0.2);
+      }
+
+      /* ── SIDEBAR ── */
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        position: sticky;
+        top: 90px;
+      }
+      .sb-card {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        border-radius: 14px;
+        padding: 28px 24px;
+      }
+      .sb-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--white);
+        margin-bottom: 18px;
+        letter-spacing: -0.2px;
+      }
+
+      /* topics */
+      .topics-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .topic-pill {
+        background: transparent;
+        border: 0.5px solid var(--card-border);
+        color: var(--muted);
+        font-family: "DM Sans", sans-serif;
+        font-size: 12px;
+        padding: 6px 14px;
+        border-radius: 100px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .topic-pill:hover,
+      .topic-pill.active {
+        border-color: rgba(26,95,191,0.4);
+        color: var(--accent);
+        background: var(--accent-glow);
+      }
+
+      /* newsletter */
+      .newsletter-form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 4px;
+      }
+      .newsletter-input {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        padding: 11px 14px;
+        border-radius: 8px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .newsletter-input::placeholder {
+        color: var(--muted);
+      }
+      .newsletter-input:focus {
+        border-color: rgba(26,95,191,0.4);
+      }
+      .newsletter-btn {
+        background: var(--accent);
+        color: var(--navy);
+        border: none;
+        padding: 11px 14px;
+        border-radius: 8px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .newsletter-btn:hover {
+        background: var(--accent-dim);
+      }
+      .newsletter-note {
+        font-size: 11px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      /* popular */
+      .popular-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .pop-item {
+        display: flex;
+        gap: 14px;
+        padding: 14px 0;
+        border-bottom: 0.5px solid var(--card-border);
+        cursor: pointer;
+      }
+      .pop-item:last-child {
+        border-bottom: none;
+      }
+      .pop-num {
+        font-family: "Syne", sans-serif;
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--navy-light);
+        flex-shrink: 0;
+        line-height: 1.2;
+      }
+      .pop-title {
+        font-size: 13px;
+        color: var(--silver);
+        line-height: 1.5;
+        transition: color 0.2s;
+      }
+      .pop-item:hover .pop-title {
+        color: var(--accent);
+      }
+      .pop-meta {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
+
+      /* upcoming events */
+      .events-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .ev-item {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .ev-date-box {
+        flex-shrink: 0;
+        width: 44px;
+        background: var(--accent-glow);
+        border: 0.5px solid rgba(26,95,191,0.25);
+        border-radius: 8px;
+        padding: 8px 4px;
+        text-align: center;
+      }
+      .ev-day {
+        font-family: "Syne", sans-serif;
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--accent);
+        line-height: 1;
+      }
+      .ev-month {
+        font-size: 10px;
+        color: var(--accent);
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin-top: 2px;
+      }
+      .ev-title {
+        font-size: 13px;
+        color: var(--silver);
+        line-height: 1.4;
+        margin-bottom: 4px;
+      }
+      .ev-type {
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      /* ── WHITEPAPERS BAND ── */
+      .whitepapers-section {
+        padding: 0 6vw 80px;
+      }
+      .ws-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 28px;
+      }
+      .ws-header h2 {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: clamp(22px, 3vw, 36px);
+        color: var(--white);
+        letter-spacing: -1px;
+        line-height: 1.15;
+      }
+      .ws-header a {
+        font-size: 13px;
+        color: var(--accent);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .whitepapers-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      .wp-card {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        border-radius: 14px;
+        padding: 30px 26px;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+        display: flex;
+        flex-direction: column;
+        cursor: pointer;
+      }
+      .wp-card:hover {
+        border-color: rgba(26,95,191,0.3);
+        transform: translateY(-3px);
+      }
+      .wp-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        background: rgba(26,95,191,0.1);
+        border: 0.5px solid rgba(26,95,191,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+      }
+      .wp-icon svg {
+        width: 20px;
+        height: 20px;
+        stroke: #1A5FBF;
+        fill: none;
+        stroke-width: 1.5;
+      }
+      .wp-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 16px;
+        color: var(--white);
+        margin-bottom: 10px;
+        line-height: 1.35;
+        letter-spacing: -0.2px;
+        flex: 1;
+      }
+      .wp-meta {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 18px;
+      }
+      .wp-download {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #1A5FBF;
+        font-size: 13px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: gap 0.15s;
+      }
+      .wp-download:hover {
+        gap: 10px;
+      }
+
+      /* ── VIDEO SECTION ── */
+      .videos-section {
+        padding: 0 6vw 80px;
+        background: var(--navy-mid);
+        border-top: 0.5px solid var(--card-border);
+        padding-top: 72px;
+      }
+      .videos-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 0;
+      }
+      .vid-card {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        border-radius: 14px;
+        overflow: hidden;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+        cursor: pointer;
+      }
+      .vid-card:hover {
+        border-color: rgba(26,95,191,0.3);
+        transform: translateY(-3px);
+      }
+      .vid-thumb {
+        height: 160px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .vid-pattern {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 28px 28px;
+      }
+      .vid-play {
+        position: relative;
+        z-index: 1;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: rgba(26,95,191,0.15);
+        border: 1px solid rgba(26,95,191,0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+      }
+      .vid-card:hover .vid-play {
+        background: rgba(26,95,191,0.25);
+      }
+      .vid-play svg {
+        width: 20px;
+        height: 20px;
+        fill: #1A5FBF;
+        margin-left: 3px;
+      }
+      .vid-duration {
+        position: absolute;
+        bottom: 10px;
+        right: 12px;
+        font-size: 11px;
+        color: var(--white);
+        background: rgba(0, 0, 0, 0.5);
+        padding: 3px 8px;
+        border-radius: 4px;
+      }
+      .vid-body {
+        padding: 20px 18px;
+      }
+      .vid-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--white);
+        margin-bottom: 8px;
+        line-height: 1.4;
+      }
+      .vid-meta {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      /* ── PAGINATION ── */
+      .pagination {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 40px;
+      }
+      .pg-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Syne", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: 0.5px solid var(--card-border);
+        background: var(--card-bg);
+        color: var(--muted);
+      }
+      .pg-btn:hover {
+        border-color: rgba(26,95,191,0.3);
+        color: var(--accent);
+      }
+      .pg-btn.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--navy);
+      }
+      .pg-dots {
+        color: var(--muted);
+        padding: 0 4px;
+      }
+
+      /* ── CTA BAND ── */
+      .cta-band {
+        margin: 0 6vw 80px;
+        background: var(--navy-mid);
+        border: 0.5px solid var(--card-border);
+        border-radius: 20px;
+        padding: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+        flex-wrap: wrap;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-band::before {
+        content: "";
+        position: absolute;
+        right: -80px;
+        top: -80px;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(26,95,191,0.08) 0%,
+          transparent 65%
+        );
+      }
+      .cta-text {
+        position: relative;
+        z-index: 1;
+      }
+      .cta-text h3 {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 28px;
+        color: var(--white);
+        letter-spacing: -0.5px;
+        margin-bottom: 10px;
+      }
+      .cta-text p {
+        font-size: 15px;
+        color: var(--muted);
+        font-weight: 300;
+      }
+      .cta-actions {
+        display: flex;
+        gap: 14px;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 1;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: var(--navy);
+        padding: 13px 28px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: "DM Sans", sans-serif;
+        text-decoration: none;
+        transition: background 0.2s;
+        display: inline-block;
+      }
+      .btn-primary:hover {
+        background: var(--accent-dim);
+      }
+      .btn-ghost {
+        color: var(--silver);
+        border: 0.5px solid var(--card-border);
+        padding: 13px 28px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: "DM Sans", sans-serif;
+        text-decoration: none;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+        display: inline-block;
+      }
+      .btn-ghost:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--navy-mid);
+        border-top: 0.5px solid var(--card-border);
+        padding: 60px 6vw 40px;
+      }
+      .footer-top {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 48px;
+        margin-bottom: 48px;
+      }
+      .footer-brand p {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 12px;
+        max-width: 280px;
+        font-weight: 300;
+      }
+      .footer-col h4 {
+        font-family: "Syne", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--silver);
+        letter-spacing: 0.5px;
+        margin-bottom: 16px;
+      }
+      .footer-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-col a {
+        font-size: 14px;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .footer-col a:hover {
+        color: var(--white);
+      }
+      .footer-bottom {
+        border-top: 0.5px solid var(--card-border);
+        padding-top: 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        color: var(--muted);
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      /* ── ANIMATIONS ── */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp 0.6s ease forwards;
+      }
+      .d1 {
+        animation-delay: 0.1s;
+      }
+      .d2 {
+        animation-delay: 0.2s;
+      }
+      .d3 {
+        animation-delay: 0.3s;
+      }
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .article-item.hidden {
+        display: none;
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 1100px) {
+        .hub-layout {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          position: static;
+        }
+        .whitepapers-grid,
+        .videos-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 900px) {
+        .featured-article {
+          grid-template-columns: 1fr;
+        }
+        .fa-visual {
+          min-height: 180px;
+        }
+        .hero-top {
+          grid-template-columns: 1fr;
+        }
+        .hero-search {
+          min-width: auto;
+        }
+        .whitepapers-grid,
+        .videos-grid {
+          grid-template-columns: 1fr;
+        }
+        .footer-top {
+          grid-template-columns: 1fr 1fr;
+        }
+        .nav-links {
+          display: none;
+        }
+        .cta-band {
+          padding: 36px 24px;
+        }
+        .article-item {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .ai-num {
+          display: none;
+        }
+      }
+    
+      /* ── HAMBURGER MENU ── */
+      .hamburger {
+        display: none; flex-direction: column; justify-content: center;
+        gap: 5px; width: 40px; height: 40px; background: none;
+        border: 0.5px solid var(--card-border); border-radius: 8px;
+        cursor: pointer; padding: 8px; transition: border-color 0.2s; flex-shrink: 0;
+      }
+      .hamburger:hover { border-color: rgba(26,95,191,0.5); }
+      .hamburger span {
+        display: block; height: 1.5px; background: var(--silver);
+        border-radius: 2px; transition: transform 0.3s ease, opacity 0.3s ease;
+        transform-origin: center;
+      }
+      .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+      .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+      .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+      .mobile-menu {
+        display: none; position: fixed; top: 68px; left: 0; right: 0; z-index: 99;
+        background: rgba(10,22,40,0.98); backdrop-filter: blur(18px);
+        border-bottom: 0.5px solid var(--card-border);
+        max-height: 0; overflow: hidden;
+        transition: max-height 0.35s ease, padding 0.35s ease;
+      }
+      .mobile-menu.open { max-height: 600px; padding: 8px 0 20px; }
+      .mobile-menu ul { list-style:none; display:flex; flex-direction:column; gap:0; padding:0 6vw; }
+      .mobile-menu ul li a {
+        display:block; padding:14px 0; font-size:16px; font-weight:500;
+        color:var(--muted); text-decoration:none;
+        border-bottom:0.5px solid var(--card-border); transition:color .2s;
+        font-family:'DM Sans',sans-serif;
+      }
+      .mobile-menu ul li:last-child a { border-bottom:none; }
+      .mobile-menu ul li a:hover, .mobile-menu ul li a[style*="white"] { color:var(--white); }
+      .mobile-menu .mobile-cta-wrap { padding:16px 6vw 0; }
+      .mobile-menu .mobile-cta {
+        display:block; text-align:center; background:var(--accent); color:var(--navy);
+        padding:13px 28px; border-radius:8px; font-size:14px; font-weight:500;
+        font-family:'DM Sans',sans-serif; text-decoration:none;
+      }
+      @media (max-width: 900px) {
+        .hamburger { display: flex; }
+        .nav-links { display: none !important; }
+        .nav-cta { display: none; }
+        .mobile-menu { display: block; }
+      }
+</style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <a href="index.html" class="logo">net<span>work</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="solutions.html">Solutions</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="industries.html">Industries</a></li>
+        <li><a href="case studies.html">Case Studies</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <a href="contact.html" class="nav-cta">Get in touch</a>
+          <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+</nav>
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+
+        <li><a href="index.html">Home</a></li>
+        <li><a href="solutions.html">Solutions</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="industries.html">Industries</a></li>
+        <li><a href="case studies.html">Case Studies</a></li>
+        <li><a href="about.html">About</a></li>
+            </ul>
+      <div class="mobile-cta-wrap"><a href="contact.html" class="mobile-cta">Get in touch</a></div>
+    </div>
+
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <div class="grid-bg"></div>
+      <div class="orb orb-tr"></div>
+      <div class="orb orb-bl"></div>
+      <div class="hero-content">
+        <div class="hero-top fade-up">
+          <div>
+            <div class="page-tag">Knowledge Hub</div>
+            <h1>Insights from the<br /><em>engineers</em> building it</h1>
+            <p class="hero-desc">
+              Deep-dive articles, research reports, webinar recordings, and
+              event recaps — written by the specialists who live and breathe
+              banking, payments, healthcare, and digital identity every day.
+            </p>
+          </div>
+          <div class="hero-search">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search articles, topics, authors…"
+            />
+            <button onclick="handleSearch()">
+              <svg
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Content type tabs -->
+        <div class="type-tabs fade-up d1">
+          <button class="type-tab active" data-type="all">All content</button>
+          <button class="type-tab" data-type="article">Articles</button>
+          <button class="type-tab" data-type="whitepaper">Whitepapers</button>
+          <button class="type-tab" data-type="video">Videos</button>
+          <button class="type-tab" data-type="podcast">Podcasts</button>
+          <button class="type-tab" data-type="event">Events</button>
+          <button class="type-tab" data-type="guide">Guides</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT LAYOUT -->
+    <div class="hub-layout">
+      <!-- LEFT: Articles -->
+      <div class="main-col">
+        <!-- Featured article -->
+        <div class="featured-article fade-up">
+          <div
+            class="fa-visual"
+            style="background: linear-gradient(135deg, #0c1f3f, #0e2a55)"
+          >
+            <div class="fa-pattern"></div>
+            <div class="fa-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                <path d="M2 17l10 5 10-5" />
+                <path d="M2 12l10 5 10-5" />
+              </svg>
+            </div>
+          </div>
+          <div class="fa-content">
+            <div>
+              <div class="fa-meta">
+                <span class="content-badge badge-article">Article</span>
+                <span
+                  class="content-badge"
+                  style="
+                    background: rgba(26,95,191,0.1);
+                    color: var(--accent);
+                    border: 0.5px solid rgba(26,95,191,0.2);
+                  "
+                  >AI &amp; Data</span
+                >
+                <span class="fa-date">12 March 2025</span>
+                <span class="fa-read">8 min read</span>
+              </div>
+              <div class="fa-title">
+                Why enterprise AI in financial services still fails at
+                production — and what actually fixes it
+              </div>
+              <p class="fa-excerpt">
+                Most banks have run the proof-of-concept. Few have the
+                production ML. We break down the five deployment anti-patterns
+                we encounter most frequently, and the engineering decisions that
+                consistently separate successful rollouts from expensive shelved
+                projects.
+              </p>
+            </div>
+            <div class="fa-author">
+              <div class="author-avatar">MH</div>
+              <div>
+                <div class="author-name">Daniel Brouwer</div>
+                <div class="author-role">Principal AI Engineer, Network</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Article list -->
+        <div class="articles-header fade-up d1">
+          <div class="articles-label" id="articles-count">Latest articles</div>
+          <select class="articles-sort" id="sortSelect">
+            <option value="newest">Newest first</option>
+            <option value="popular">Most popular</option>
+            <option value="readtime">Shortest read</option>
+          </select>
+        </div>
+
+        <div class="article-list" id="articleList">
+          <div class="article-item" data-type="article" data-topic="payments">
+            <div class="ai-num">01</div>
+            <div class="ai-body">
+              <div class="ai-meta">
+                <span class="content-badge badge-article">Article</span>
+                <span
+                  style="
+                    font-size: 11px;
+                    color: #1A5FBF;
+                    background: rgba(26,95,191,0.08);
+                    border: 0.5px solid rgba(26,95,191,0.15);
+                    padding: 3px 8px;
+                    border-radius: 100px;
+                  "
+                  >Payments</span
+                >
+                <span style="font-size: 11px; color: var(--muted)"
+                  >5 min · 4 Mar 2025</span
+                >
+              </div>
+              <div class="ai-title">
+                The case for passkeys in banking: what FIDO2 adoption data
+                actually shows
+              </div>
+              <div class="ai-excerpt">
+                After eighteen months and 1.2 million migrated users, here's
+                what we learned about adoption curves, support ticket volume,
+                and the one edge case that trips up every implementation team.
+              </div>
+            </div>
+            <div class="ai-arrow">→</div>
+          </div>
+
+          <div class="article-item" data-type="whitepaper" data-topic="banking">
+            <div class="ai-num">02</div>
+            <div class="ai-body">
+              <div class="ai-meta">
+                <span class="content-badge badge-whitepaper">Whitepaper</span>
+                <span
+                  style="
+                    font-size: 11px;
+                    color: #1A5FBF;
+                    background: rgba(26,95,191,0.08);
+                    border: 0.5px solid rgba(26,95,191,0.15);
+                    padding: 3px 8px;
+                    border-radius: 100px;
+                  "
+                  >Banking</span
+                >
+                <span style="font-size: 11px; color: var(--muted)"
+                  >22 min · 28 Feb 2025</span
+                >
+              </div>
+              <div class="ai-title">
+                Open banking in 2025: from compliance checkbox to competitive
+                weapon
+              </div>
+              <div class="ai-excerpt">
+                A 24-page analysis of how the most forward-thinking banks are
+                using PSD2 API infrastructure not just to comply, but to build
+                data moats and distribution advantages their competitors can't
+                easily replicate.
+              </div>
+            </div>
+            <div class="ai-arrow">→</div>
+          </div>
+
+          <div class="article-item" data-type="article" data-topic="security">
+            <div class="ai-num">03</div>
+            <div class="ai-body">
+              <div class="ai-meta">
+                <span class="content-badge badge-article">Article</span>
+                <span
+                  style="
+                    font-size: 11px;
+                    color: #1A5FBF;
+                    background: rgba(26,95,191,0.08);
+                    border: 0.5px solid rgba(26,95,191,0.15);
+                    padding: 3px 8px;
+                    border-radius: 100px;
+                  "
+                  >Security</span
+                >
+                <span style="font-size: 11px; color: var(--muted)"
+                  >7 min · 21 Feb 2025</span
+                >
+              </div>
+              <div class="ai-title">
+                eIDAS 2.0 and the EU Digital Identity Wallet: what financial
+                services organisations need to do now
+              </div>
+              <div class="ai-excerpt">
+                The regulation is finalised, the timeline is set. We map the
+                implementation requirements, the technical integration points,
+                and the strategic questions that CISOs and CDOs should be asking
+                their teams today.
+              </div>
+            </div>
+            <div class="ai-arrow">→</div>
+          </div>
+
+          <div class="article-item" data-type="video" data-topic="payments">
+            <div class="ai-num">04</div>
+            <div class="ai-body">
+              <div class="ai-meta">
+                <span class="content-badge badge-video">Video</span>
+                <span
+                  style="
+                    font-size: 11px;
+                    color: #1A5FBF;
+                    background: rgba(26,95,191,0.08);
+                    border: 0.5px solid rgba(26,95,191,0.15);
+                    padding: 3px 8px;
+                    border-radius: 100px;
+                  "
+                  >Payments</span
+                >
+                <span style="font-size: 11px; color: var(--muted)"
+                  >38 min · 14 Feb 2025</span
+                >
+              </div>
+              <div class="ai-title">
+                Webinar replay: PSX2 exemptions in practice — maximising
+                frictionless flow without increasing fraud
+              </div>
+              <div class="ai-excerpt">
+                Our payments team walks through real transaction data from three
+                large issuers to show how exemption strategy directly impacts
+                authorisation rates, chargeback ratios, and customer
+                satisfaction scores.
+              </div>
+            </div>
+            <div class="ai-arrow">→</div>
+          </div>
+
+          <div class="article-item" data-type="article" data-topic="healthcare">
+            <div class="ai-num">05</div>
+            <div class="ai-body">
+              <div class="ai-meta">
+                <span class="content-badge badge-article">Article</span>
+                <span
+                  style="
+                    font-size: 11px;
+                    color: #1A5FBF;
+                    background: rgba(26,95,191,0.08);
+                    border: 0.5px solid rgba(26,95,191,0.15);
+                    padding: 3px 8px;
+                    border-radius: 100px;
+                  "
+                  >Healthcare</span
+                >
+                <span style="font-size: 11px; color: var(--muted)"
+                  >10 min · 7 Feb 2025</span
+                >
+              </div>
+              <div class="ai-title">
+                Implementing HL7 FHIR R4 in a legacy hospital environment: a
+                field guide
+              </div>
+              <div class="ai-excerpt">
+                After connecting 40 hospitals to Netherlands's national eHealth Portal,
+                we've learned what the documentation doesn't tell you. This is
+                the unfiltered engineering guide — the edge cases, the
+                organisational blockers, and the pragmatic shortcuts that
+                actually work.
+              </div>
+            </div>
+            <div class="ai-arrow">→</div>
+          </div>
+
+          <div class="article-item" data-type="podcast" data-topic="banking">
+            <div class="ai-num">06</div>
+            <div class="ai-body">
+              <div class="ai-meta">
+                <span class="content-badge badge-podcast">Podcast</span>
+                <span
+                  style="
+                    font-size: 11px;
+                    color: #1A5FBF;
+                    background: rgba(26,95,191,0.08);
+                    border: 0.5px solid rgba(26,95,191,0.15);
+                    padding: 3px 8px;
+                    border-radius: 100px;
+                  "
+                  >Banking</span
+                >
+                <span style="font-size: 11px; color: var(--muted)"
+                  >52 min · 31 Jan 2025</span
+                >
+              </div>
+              <div class="ai-title">
+                Ep. 14 — The neobank paradox: how challengers are losing the war
+                they seemed to be winning
+              </div>
+              <div class="ai-excerpt">
+                Network's Head of Banking joins industry analyst Anne-Marie Declercq
+                to discuss why neobank profitability is still elusive, what
+                incumbents got right by accident, and which digital banking bets
+                will pay off in the next decade.
+              </div>
+            </div>
+            <div class="ai-arrow">→</div>
+          </div>
+
+          <div class="article-item" data-type="guide" data-topic="security">
+            <div class="ai-num">07</div>
+            <div class="ai-body">
+              <div class="ai-meta">
+                <span class="content-badge badge-guide">Guide</span>
+                <span
+                  style="
+                    font-size: 11px;
+                    color: #1A5FBF;
+                    background: rgba(26,95,191,0.08);
+                    border: 0.5px solid rgba(26,95,191,0.15);
+                    padding: 3px 8px;
+                    border-radius: 100px;
+                  "
+                  >Security</span
+                >
+                <span style="font-size: 11px; color: var(--muted)"
+                  >15 min · 24 Jan 2025</span
+                >
+              </div>
+              <div class="ai-title">
+                PCI DSS 4.0 compliance checklist for software teams: what's
+                changed and what it means for your codebase
+              </div>
+              <div class="ai-excerpt">
+                The new requirements land in March 2025. We've translated the
+                360-page standard into a practical engineering checklist
+                covering authentication, logging, dependency management, and
+                client-side security controls.
+              </div>
+            </div>
+            <div class="ai-arrow">→</div>
+          </div>
+
+          <div class="article-item" data-type="article" data-topic="transport">
+            <div class="ai-num">08</div>
+            <div class="ai-body">
+              <div class="ai-meta">
+                <span class="content-badge badge-article">Article</span>
+                <span
+                  style="
+                    font-size: 11px;
+                    color: #1A5FBF;
+                    background: rgba(26,95,191,0.08);
+                    border: 0.5px solid rgba(26,95,191,0.15);
+                    padding: 3px 8px;
+                    border-radius: 100px;
+                  "
+                  >Transport</span
+                >
+                <span style="font-size: 11px; color: var(--muted)"
+                  >6 min · 17 Jan 2025</span
+                >
+              </div>
+              <div class="ai-title">
+                Account-based ticketing: the architecture decisions that
+                determine whether it scales or buckles
+              </div>
+              <div class="ai-excerpt">
+                ABT sounds simple until you hit 2 million daily taps. We compare
+                three back-end architectures we've deployed across European rail
+                and metro operators — and explain when each one is the right
+                choice.
+              </div>
+            </div>
+            <div class="ai-arrow">→</div>
+          </div>
+
+          <div class="article-item" data-type="event" data-topic="payments">
+            <div class="ai-num">09</div>
+            <div class="ai-body">
+              <div class="ai-meta">
+                <span class="content-badge badge-event">Event</span>
+                <span
+                  style="
+                    font-size: 11px;
+                    color: #1A5FBF;
+                    background: rgba(26,95,191,0.08);
+                    border: 0.5px solid rgba(26,95,191,0.15);
+                    padding: 3px 8px;
+                    border-radius: 100px;
+                  "
+                  >Payments</span
+                >
+                <span style="font-size: 11px; color: var(--muted)"
+                  >3 min · 10 Jan 2025</span
+                >
+              </div>
+              <div class="ai-title">
+                Finovate Europe 2025 recap: five payment trends that will define the next 18
+                months
+              </div>
+              <div class="ai-excerpt">
+                Our team attended Finovate Europe 2025 in Lisbon.
+                Here are the five themes that dominated every hallway
+                conversation — from A2A payments growth to the real-time fraud
+                challenge nobody has solved yet.
+              </div>
+            </div>
+            <div class="ai-arrow">→</div>
+          </div>
+
+          <div class="article-item" data-type="article" data-topic="ai">
+            <div class="ai-num">10</div>
+            <div class="ai-body">
+              <div class="ai-meta">
+                <span class="content-badge badge-article">Article</span>
+                <span
+                  style="
+                    font-size: 11px;
+                    color: var(--accent);
+                    background: rgba(26,95,191,0.08);
+                    border: 0.5px solid rgba(26,95,191,0.15);
+                    padding: 3px 8px;
+                    border-radius: 100px;
+                  "
+                  >AI &amp; Data</span
+                >
+                <span style="font-size: 11px; color: var(--muted)"
+                  >9 min · 3 Jan 2025</span
+                >
+              </div>
+              <div class="ai-title">
+                LLMs in regulated industries: building guardrails that satisfy
+                compliance without killing utility
+              </div>
+              <div class="ai-excerpt">
+                Deploying a large language model in a bank or insurer isn't like
+                deploying one in a SaaS startup. We walk through the governance
+                framework, hallucination detection patterns, and audit logging
+                requirements we've developed across five enterprise deployments.
+              </div>
+            </div>
+            <div class="ai-arrow">→</div>
+          </div>
+        </div>
+        <!-- end article-list -->
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <div class="pg-btn active">1</div>
+          <div class="pg-btn">2</div>
+          <div class="pg-btn">3</div>
+          <div class="pg-dots">…</div>
+          <div class="pg-btn">12</div>
+          <div class="pg-btn" style="width: auto; padding: 0 14px">Next →</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Sidebar -->
+      <aside class="sidebar">
+        <!-- Topics filter -->
+        <div class="sb-card">
+          <div class="sb-title">Browse by topic</div>
+          <div class="topics-list">
+            <button class="topic-pill active" data-topic="all">All</button>
+            <button class="topic-pill" data-topic="payments">Payments</button>
+            <button class="topic-pill" data-topic="banking">Banking</button>
+            <button class="topic-pill" data-topic="security">Security</button>
+            <button class="topic-pill" data-topic="ai">AI &amp; Data</button>
+            <button class="topic-pill" data-topic="healthcare">
+              Healthcare
+            </button>
+            <button class="topic-pill" data-topic="transport">Transport</button>
+            <button class="topic-pill" data-topic="pensions">Pensions</button>
+            <button class="topic-pill" data-topic="cloud">Cloud</button>
+            <button class="topic-pill" data-topic="identity">Identity</button>
+          </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div
+          class="sb-card"
+          style="
+            background: var(--accent-glow);
+            border-color: rgba(26,95,191,0.2);
+          "
+        >
+          <div class="sb-title" style="color: var(--accent)">
+            Get it in your inbox
+          </div>
+          <p
+            style="
+              font-size: 13px;
+              color: var(--muted);
+              margin-bottom: 16px;
+              line-height: 1.65;
+            "
+          >
+            Monthly digest of our best articles, new whitepapers, and upcoming
+            events. No marketing, no fluff — just insight.
+          </p>
+          <div class="newsletter-form">
+            <input
+              class="newsletter-input"
+              type="email"
+              placeholder="your@email.com"
+            />
+            <button class="newsletter-btn">Subscribe</button>
+            <span class="newsletter-note"
+              >We respect your privacy. Unsubscribe any time. No third-party
+              sharing.</span
+            >
+          </div>
+        </div>
+
+        <!-- Most popular -->
+        <div class="sb-card">
+          <div class="sb-title">Most read this month</div>
+          <div class="popular-list">
+            <div class="pop-item">
+              <div class="pop-num">01</div>
+              <div>
+                <div class="pop-title">
+                  Why your PSX fraud rate is lying to you
+                </div>
+                <div class="pop-meta">Payments · 5 min read · 12.4K views</div>
+              </div>
+            </div>
+            <div class="pop-item">
+              <div class="pop-num">02</div>
+              <div>
+                <div class="pop-title">
+                  The hidden cost of building your own mobile banking app
+                </div>
+                <div class="pop-meta">Banking · 8 min read · 9.1K views</div>
+              </div>
+            </div>
+            <div class="pop-item">
+              <div class="pop-num">03</div>
+              <div>
+                <div class="pop-title">
+                  FHIR vs HL7 v2: the definitive migration guide
+                </div>
+                <div class="pop-meta">
+                  Healthcare · 14 min read · 7.8K views
+                </div>
+              </div>
+            </div>
+            <div class="pop-item">
+              <div class="pop-num">04</div>
+              <div>
+                <div class="pop-title">
+                  How to run a IORP actuarial calculation in under 200ms
+                </div>
+                <div class="pop-meta">Pensions · 6 min read · 5.2K views</div>
+              </div>
+            </div>
+            <div class="pop-item">
+              <div class="pop-num">05</div>
+              <div>
+                <div class="pop-title">
+                  Kubernetes in a PCI DSS scope: lessons from the trenches
+                </div>
+                <div class="pop-meta">Security · 11 min read · 4.9K views</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upcoming events -->
+        <div class="sb-card">
+          <div class="sb-title">Upcoming events</div>
+          <div class="events-list">
+            <div class="ev-item">
+              <div class="ev-date-box">
+                <div class="ev-day">18</div>
+                <div class="ev-month">Mar</div>
+              </div>
+              <div>
+                <div class="ev-title">
+                  Webinar: AI fraud detection — moving from rule engines to ML
+                </div>
+                <div class="ev-type">Online · Free · 45 min</div>
+              </div>
+            </div>
+            <div class="ev-item">
+              <div class="ev-date-box">
+                <div class="ev-day">02</div>
+                <div class="ev-month">Apr</div>
+              </div>
+              <div>
+                <div class="ev-title">
+                  Network at Money 20/20 Europe — Amsterdam
+                </div>
+                <div class="ev-type">In person · Amsterdam</div>
+              </div>
+            </div>
+            <div class="ev-item">
+              <div class="ev-date-box">
+                <div class="ev-day">15</div>
+                <div class="ev-month">Apr</div>
+              </div>
+              <div>
+                <div class="ev-title">
+                  Workshop: PCI DSS 4.0 for engineering teams
+                </div>
+                <div class="ev-type">Online · Registered attendees only</div>
+              </div>
+            </div>
+            <div class="ev-item">
+              <div class="ev-date-box">
+                <div class="ev-day">28</div>
+                <div class="ev-month">Apr</div>
+              </div>
+              <div>
+                <div class="ev-title">
+                  Podcast live recording: The future of digital identity
+                </div>
+                <div class="ev-type">Online · Free registration</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- WHITEPAPERS -->
+    <div class="whitepapers-section">
+      <div class="ws-header">
+        <div>
+          <div
+            style="
+              font-size: 12px;
+              letter-spacing: 2px;
+              text-transform: uppercase;
+              color: var(--accent);
+              font-weight: 500;
+              margin-bottom: 10px;
+            "
+          >
+            Research
+          </div>
+          <h2>Download our latest<br />research reports</h2>
+        </div>
+        <a href="#">View all reports →</a>
+      </div>
+      <div class="whitepapers-grid">
+        <div class="wp-card">
+          <div class="wp-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+              />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+              <polyline points="10 9 9 9 8 9" />
+            </svg>
+          </div>
+          <div class="wp-title">
+            The State of Payments Security in Europe 2025
+          </div>
+          <div class="wp-meta">
+            42 pages · Published February 2025 · Payments
+          </div>
+          <a href="#" class="wp-download">↓ Download PDF</a>
+        </div>
+        <div class="wp-card">
+          <div class="wp-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+              />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+              <polyline points="10 9 9 9 8 9" />
+            </svg>
+          </div>
+          <div class="wp-title">
+            Digital Banking Maturity Index: Benelux Region Benchmark
+          </div>
+          <div class="wp-meta">56 pages · Published January 2025 · Banking</div>
+          <a href="#" class="wp-download">↓ Download PDF</a>
+        </div>
+        <div class="wp-card">
+          <div class="wp-icon">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+              />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+              <polyline points="10 9 9 9 8 9" />
+            </svg>
+          </div>
+          <div class="wp-title">
+            Health Data Interoperability in Practice: An Implementation Guide
+          </div>
+          <div class="wp-meta">
+            38 pages · Published December 2024 · Healthcare
+          </div>
+          <a href="#" class="wp-download">↓ Download PDF</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIDEOS -->
+    <div class="videos-section">
+      <div style="padding: 0 0 40px">
+        <div
+          style="
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #1A5FBF;
+            font-weight: 500;
+            margin-bottom: 10px;
+          "
+        >
+          Video &amp; Webinars
+        </div>
+        <div
+          style="
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+          "
+        >
+          <h2
+            style="
+              font-family: &quot;Syne&quot;, sans-serif;
+              font-weight: 700;
+              font-size: clamp(22px, 3vw, 36px);
+              color: var(--white);
+              letter-spacing: -1px;
+              line-height: 1.15;
+            "
+          >
+            Watch our latest<br />webinars &amp; talks
+          </h2>
+          <a
+            href="#"
+            style="
+              font-size: 13px;
+              color: #1A5FBF;
+              text-decoration: none;
+              white-space: nowrap;
+            "
+            >View all videos →</a
+          >
+        </div>
+      </div>
+      <div class="videos-grid">
+        <div class="vid-card">
+          <div
+            class="vid-thumb"
+            style="background: linear-gradient(135deg, #1a0e00, #261400)"
+          >
+            <div class="vid-pattern"></div>
+            <div class="vid-play">
+              <svg viewBox="0 0 24 24">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+            </div>
+            <span class="vid-duration">38:22</span>
+          </div>
+          <div class="vid-body">
+            <div class="vid-title">
+              PSX2 exemptions deep dive: maximising frictionless flow
+            </div>
+            <div class="vid-meta">Webinar · Payments · Feb 2025</div>
+          </div>
+        </div>
+        <div class="vid-card">
+          <div
+            class="vid-thumb"
+            style="background: linear-gradient(135deg, #06180a, #091e0d)"
+          >
+            <div class="vid-pattern"></div>
+            <div class="vid-play">
+              <svg viewBox="0 0 24 24">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+            </div>
+            <span class="vid-duration">54:07</span>
+          </div>
+          <div class="vid-body">
+            <div class="vid-title">
+              Building on FHIR: lessons from Netherlands's national eHealth Portal rollout
+            </div>
+            <div class="vid-meta">Conference talk · Healthcare · Jan 2025</div>
+          </div>
+        </div>
+        <div class="vid-card">
+          <div
+            class="vid-thumb"
+            style="background: linear-gradient(135deg, #100a20, #16102a)"
+          >
+            <div class="vid-pattern"></div>
+            <div class="vid-play">
+              <svg viewBox="0 0 24 24">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+            </div>
+            <span class="vid-duration">29:45</span>
+          </div>
+          <div class="vid-body">
+            <div class="vid-title">
+              eIDAS 2.0 implementation roadmap for financial institutions
+            </div>
+            <div class="vid-meta">Webinar · Identity · Dec 2024</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA BAND -->
+    <div class="cta-band" style="margin-top: 80px">
+      <div class="cta-text">
+        <h3>Want our experts to speak at your event?</h3>
+        <p>
+          Our engineers and domain specialists regularly speak at industry
+          conferences, internal training days, and client workshops.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a href="contact.html#formtitle" class="btn-primary"
+          >Request a speaker</a
+        >
+        <a href="case studies.html" class="btn-ghost">Read our case studies</a>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">net<span>work</span></div>
+          <p>
+            Creating a secure digital world through software solutions for
+            banking, payments, and beyond. Part of the NordAxis Group.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Solutions</h4>
+          <ul>
+            <li><a href="solutions.html#payments">Secure Payments</a></li>
+            <li><a href="solutions.html#banking">Digital Banking</a></li>
+            <li><a href="solutions.html#identity">Digital Identity</a></li>
+            <li><a href="solutions.html#mobility">Mobility</a></li>
+            <li><a href="solutions.html#healthcare">Healthcare</a></li>
+            <li><a href="solutions.html#pensions">Pensions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="news.html">News</a></li>
+            <li>
+              <a href="knowledge-hub.html" style="color: white"
+                >Knowledge Hub</a
+              >
+            </li>
+            <li><a href="careers.html#location">Locations</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Imprint</a></li>
+            <li><a href="#">Cookie Settings</a></li>
+            <li><a href="#">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Network Technologies BV. All rights reserved.</span>
+        <span>Amsterdam · Warsaw · Lisbon · Budapest · Dublin</span>
+      </div>
+    </footer>
+
+    <script>
+      // ── Content type tab filter
+      const typeTabs = document.querySelectorAll(".type-tab");
+      typeTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          typeTabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          filterArticles();
+        });
+      });
+
+      // ── Topic pill filter
+      const topicPills = document.querySelectorAll(".topic-pill");
+      topicPills.forEach((pill) => {
+        pill.addEventListener("click", () => {
+          topicPills.forEach((p) => p.classList.remove("active"));
+          pill.classList.add("active");
+          filterArticles();
+        });
+      });
+
+      function filterArticles() {
+        const activeType =
+          document.querySelector(".type-tab.active").dataset.type;
+        const activeTopic =
+          document.querySelector(".topic-pill.active").dataset.topic;
+        const items = document.querySelectorAll(".article-item");
+        let visible = 0;
+        items.forEach((item) => {
+          const typeMatch =
+            activeType === "all" || item.dataset.type === activeType;
+          const topicMatch =
+            activeTopic === "all" || item.dataset.topic === activeTopic;
+          const show = typeMatch && topicMatch;
+          item.classList.toggle("hidden", !show);
+          if (show) {
+            visible++;
+            item.querySelector(".ai-num").textContent = String(
+              visible,
+            ).padStart(2, "0");
+          }
+        });
+        document.getElementById("articles-count").textContent =
+          visible + " article" + (visible !== 1 ? "s" : "");
+      }
+
+      // ── Search
+      function handleSearch() {
+        const q = document
+          .getElementById("searchInput")
+          .value.toLowerCase()
+          .trim();
+        if (!q) {
+          filterArticles();
+          return;
+        }
+        const items = document.querySelectorAll(".article-item");
+        let visible = 0;
+        items.forEach((item) => {
+          const title = item
+            .querySelector(".ai-title")
+            .textContent.toLowerCase();
+          const excerpt = item
+            .querySelector(".ai-excerpt")
+            .textContent.toLowerCase();
+          const show = title.includes(q) || excerpt.includes(q);
+          item.classList.toggle("hidden", !show);
+          if (show) {
+            visible++;
+            item.querySelector(".ai-num").textContent = String(
+              visible,
+            ).padStart(2, "0");
+          }
+        });
+        document.getElementById("articles-count").textContent =
+          visible + " result" + (visible !== 1 ? "s" : "") + ' for "' + q + '"';
+      }
+
+      document
+        .getElementById("searchInput")
+        .addEventListener("keydown", (e) => {
+          if (e.key === "Enter") handleSearch();
+        });
+
+      // ── Pagination (visual only)
+      document.querySelectorAll(".pg-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".pg-btn")
+            .forEach((b) => b.classList.remove("active"));
+          if (!btn.textContent.includes("Next")) btn.classList.add("active");
+        });
+      });
+    </script>
+  
+  <script>
+    function toggleMenu() {
+      document.getElementById('hamburger').classList.toggle('open');
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+    document.querySelectorAll('.mobile-menu a').forEach(function(l) {
+      l.addEventListener('click', function() {
+        document.getElementById('hamburger').classList.remove('open');
+        document.getElementById('mobileMenu').classList.remove('open');
+      });
+    });
+  </script>
+
+</body>
+</html>

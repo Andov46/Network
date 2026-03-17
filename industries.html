@@ -1,0 +1,2252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Industries — Network</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        text-decoration: none;
+      }
+
+      :root {
+        --navy: #0a1628;
+        --navy-mid: #112040;
+        --navy-light: #1a3260;
+        --accent: #1A5FBF;
+        --accent-dim: #1650A0;
+        --accent-glow: rgba(26,95,191,0.12);
+        --silver: #c8d4e8;
+        --muted: #7a90b0;
+        --white: #f0f4fa;
+        --card-bg: rgba(255, 255, 255, 0.04);
+        --card-hover: rgba(255, 255, 255, 0.065);
+        --card-border: rgba(255, 255, 255, 0.08);
+      }
+
+      /* industry accent colors */
+      --ind-finance: #1A5FBF;
+      --ind-payments: #1A5FBF;
+      --ind-insurance: #1A5FBF;
+      --ind-transport: #1A5FBF;
+      --ind-health: #1A5FBF;
+      --ind-pensions: #1A5FBF;
+      --ind-media: #1A5FBF;
+      --ind-public: #1A5FBF;
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--navy);
+        color: var(--silver);
+        font-family: "DM Sans", sans-serif;
+        font-size: 16px;
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 6vw;
+        height: 68px;
+        background: rgba(10, 22, 40, 0.92);
+        backdrop-filter: blur(18px);
+        border-bottom: 0.5px solid var(--card-border);
+      }
+      .logo {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 22px;
+        color: var(--white);
+        letter-spacing: -0.5px;
+        text-decoration: none;
+      }
+      .logo span {
+        color: var(--accent);
+      }
+      .nav-links {
+        display: flex;
+        gap: 32px;
+        list-style: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        font-size: 14px;
+        color: var(--muted);
+        transition: color 0.2s;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--white);
+      }
+      .nav-cta {
+        background: var(--accent);
+        color: var(--navy);
+        border: none;
+        padding: 10px 22px;
+        border-radius: 6px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .nav-cta:hover {
+        background: var(--accent-dim);
+      }
+
+      /* ── PAGE HERO ── */
+      .page-hero {
+        padding: 148px 6vw 88px;
+        position: relative;
+        overflow: hidden;
+        text-align: center;
+      }
+      .grid-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-image:
+          linear-gradient(rgba(26,95,191,0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(26,95,191,0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+      }
+      .orb-left {
+        position: absolute;
+        left: -15vw;
+        top: -10vh;
+        width: 50vw;
+        height: 50vw;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(26,95,191,0.06) 0%,
+          transparent 65%
+        );
+        z-index: 0;
+      }
+      .orb-right {
+        position: absolute;
+        right: -15vw;
+        bottom: -10vh;
+        width: 50vw;
+        height: 50vw;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(26,95,191,0.06) 0%,
+          transparent 65%
+        );
+        z-index: 0;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      .page-tag {
+        display: inline-block;
+        background: var(--accent-glow);
+        border: 0.5px solid rgba(26,95,191,0.3);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 6px 14px;
+        border-radius: 100px;
+        margin-bottom: 28px;
+      }
+      h1 {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: clamp(38px, 5.5vw, 72px);
+        line-height: 1.05;
+        color: var(--white);
+        letter-spacing: -2.5px;
+        margin-bottom: 24px;
+      }
+      h1 em {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .hero-desc {
+        font-size: 18px;
+        font-weight: 300;
+        color: var(--muted);
+        line-height: 1.75;
+        margin-bottom: 48px;
+        max-width: 580px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* ── INDUSTRIES SELECTOR ── */
+      .ind-selector {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 0 6vw 72px;
+        position: relative;
+        z-index: 1;
+      }
+      .ind-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        padding: 10px 20px;
+        border-radius: 100px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        color: var(--muted);
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+      }
+      .ind-btn .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+        opacity: 0.5;
+        transition: opacity 0.2s;
+      }
+      .ind-btn:hover {
+        color: var(--silver);
+        border-color: rgba(255, 255, 255, 0.15);
+      }
+      .ind-btn.active {
+        border-color: rgba(255, 255, 255, 0.2);
+        color: var(--white);
+        background: var(--card-hover);
+      }
+      .ind-btn.active .dot {
+        opacity: 1;
+      }
+
+      /* ── INDUSTRY PANELS ── */
+      .industries-container {
+        padding: 0 6vw 80px;
+      }
+
+      .ind-panel {
+        display: none;
+        animation: panelIn 0.4s ease forwards;
+      }
+      .ind-panel.active {
+        display: block;
+      }
+      @keyframes panelIn {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Hero split */
+      .panel-hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+        align-items: center;
+        padding: 56px 0 64px;
+        border-bottom: 0.5px solid var(--card-border);
+        margin-bottom: 56px;
+      }
+      .panel-eyebrow {
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-weight: 500;
+        margin-bottom: 16px;
+      }
+      h2 {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: clamp(28px, 3.5vw, 46px);
+        color: var(--white);
+        letter-spacing: -1px;
+        line-height: 1.12;
+        margin-bottom: 20px;
+      }
+      .panel-desc {
+        font-size: 16px;
+        font-weight: 300;
+        color: var(--muted);
+        line-height: 1.8;
+        margin-bottom: 32px;
+      }
+      .panel-actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .btn-industry {
+        padding: 12px 26px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: "DM Sans", sans-serif;
+        text-decoration: none;
+        transition: all 0.2s;
+        display: inline-block;
+        color: var(--navy);
+      }
+      .btn-industry:hover {
+        transform: translateY(-1px);
+        filter: brightness(0.9);
+      }
+      .btn-outline {
+        color: var(--silver);
+        border: 0.5px solid var(--card-border);
+        padding: 12px 26px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: "DM Sans", sans-serif;
+        text-decoration: none;
+        transition: all 0.2s;
+        display: inline-block;
+      }
+      .btn-outline:hover {
+        color: var(--white);
+      }
+
+      /* Stats row */
+      .panel-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        border: 0.5px solid var(--card-border);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .pstat {
+        background: var(--card-bg);
+        padding: 28px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .pstat-num {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 28px;
+        letter-spacing: -1px;
+      }
+      .pstat-label {
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 300;
+      }
+
+      /* Challenges + Solutions */
+      .panel-body {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+        margin-bottom: 40px;
+      }
+      .body-block {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        border-radius: 14px;
+        padding: 32px 28px;
+      }
+      .body-block h3 {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--white);
+        margin-bottom: 20px;
+        letter-spacing: 0.2px;
+      }
+      .check-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .check-list li {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.6;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .check-list li .ck {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 2px;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      /* Related products row */
+      .related-products {
+        margin-top: 8px;
+      }
+      .related-label {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--muted);
+        font-weight: 500;
+        margin-bottom: 16px;
+      }
+      .products-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .prod-pill {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-size: 13px;
+        color: var(--silver);
+        text-decoration: none;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .prod-pill:hover {
+        color: var(--white);
+      }
+      .prod-pill .pill-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+      }
+
+      /* ── ALL INDUSTRIES OVERVIEW (bottom) ── */
+      .overview-section {
+        padding: 80px 6vw;
+        background: var(--navy-mid);
+        border-top: 0.5px solid var(--card-border);
+      }
+      .overview-section .section-tag {
+        font-size: 12px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 500;
+        margin-bottom: 14px;
+      }
+      .overview-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-top: 48px;
+      }
+      .ov-card {
+        background: var(--card-bg);
+        border: 0.5px solid var(--card-border);
+        border-radius: 12px;
+        padding: 28px 22px;
+        cursor: pointer;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+        text-decoration: none;
+        display: block;
+      }
+      .ov-card:hover {
+        transform: translateY(-3px);
+      }
+      .ov-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 16px;
+        font-size: 18px;
+      }
+      .ov-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        color: var(--white);
+        margin-bottom: 8px;
+      }
+      .ov-desc {
+        font-size: 13px;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      /* ── CTA BAND ── */
+      .cta-band {
+        margin: 0 6vw 80px;
+        background: var(--navy-mid);
+        border: 0.5px solid var(--card-border);
+        border-radius: 20px;
+        padding: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+        flex-wrap: wrap;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-band::before {
+        content: "";
+        position: absolute;
+        right: -80px;
+        top: -80px;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(26,95,191,0.08) 0%,
+          transparent 65%
+        );
+      }
+      .cta-text {
+        position: relative;
+        z-index: 1;
+      }
+      .cta-text h3 {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 28px;
+        color: var(--white);
+        letter-spacing: -0.5px;
+        margin-bottom: 10px;
+      }
+      .cta-text p {
+        font-size: 15px;
+        color: var(--muted);
+        font-weight: 300;
+      }
+      .cta-actions {
+        display: flex;
+        gap: 14px;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 1;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: var(--navy);
+        padding: 13px 28px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        font-family: "DM Sans", sans-serif;
+        text-decoration: none;
+        transition: background 0.2s;
+        display: inline-block;
+      }
+      .btn-primary:hover {
+        background: var(--accent-dim);
+      }
+      .btn-ghost {
+        color: var(--silver);
+        border: 0.5px solid var(--card-border);
+        padding: 13px 28px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-family: "DM Sans", sans-serif;
+        text-decoration: none;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+        display: inline-block;
+      }
+      .btn-ghost:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--navy-mid);
+        border-top: 0.5px solid var(--card-border);
+        padding: 60px 6vw 40px;
+      }
+      .footer-top {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 48px;
+        margin-bottom: 48px;
+      }
+      .footer-brand p {
+        font-size: 14px;
+        color: var(--muted);
+        margin-top: 12px;
+        max-width: 280px;
+        font-weight: 300;
+      }
+      .footer-col h4 {
+        font-family: "Syne", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--silver);
+        letter-spacing: 0.5px;
+        margin-bottom: 16px;
+      }
+      .footer-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-col a {
+        font-size: 14px;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .footer-col a:hover {
+        color: var(--white);
+      }
+      .footer-bottom {
+        border-top: 0.5px solid var(--card-border);
+        padding-top: 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        color: var(--muted);
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      /* ── ANIMATIONS ── */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeUp 0.6s ease forwards;
+      }
+      .d1 {
+        animation-delay: 0.1s;
+      }
+      .d2 {
+        animation-delay: 0.2s;
+      }
+      .d3 {
+        animation-delay: 0.3s;
+      }
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 900px) {
+        .panel-hero {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .panel-body {
+          grid-template-columns: 1fr;
+        }
+        .overview-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .panel-stats {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 640px) {
+        .overview-grid {
+          grid-template-columns: 1fr;
+        }
+        .nav-links {
+          display: none;
+        }
+        .cta-band {
+          padding: 36px 24px;
+        }
+        .footer-top {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    
+      /* ── HAMBURGER MENU ── */
+      .hamburger {
+        display: none; flex-direction: column; justify-content: center;
+        gap: 5px; width: 40px; height: 40px; background: none;
+        border: 0.5px solid var(--card-border); border-radius: 8px;
+        cursor: pointer; padding: 8px; transition: border-color 0.2s; flex-shrink: 0;
+      }
+      .hamburger:hover { border-color: rgba(26,95,191,0.5); }
+      .hamburger span {
+        display: block; height: 1.5px; background: var(--silver);
+        border-radius: 2px; transition: transform 0.3s ease, opacity 0.3s ease;
+        transform-origin: center;
+      }
+      .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+      .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+      .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+      .mobile-menu {
+        display: none; position: fixed; top: 68px; left: 0; right: 0; z-index: 99;
+        background: rgba(10,22,40,0.98); backdrop-filter: blur(18px);
+        border-bottom: 0.5px solid var(--card-border);
+        max-height: 0; overflow: hidden;
+        transition: max-height 0.35s ease, padding 0.35s ease;
+      }
+      .mobile-menu.open { max-height: 600px; padding: 8px 0 20px; }
+      .mobile-menu ul { list-style:none; display:flex; flex-direction:column; gap:0; padding:0 6vw; }
+      .mobile-menu ul li a {
+        display:block; padding:14px 0; font-size:16px; font-weight:500;
+        color:var(--muted); text-decoration:none;
+        border-bottom:0.5px solid var(--card-border); transition:color .2s;
+        font-family:'DM Sans',sans-serif;
+      }
+      .mobile-menu ul li:last-child a { border-bottom:none; }
+      .mobile-menu ul li a:hover, .mobile-menu ul li a[style*="white"] { color:var(--white); }
+      .mobile-menu .mobile-cta-wrap { padding:16px 6vw 0; }
+      .mobile-menu .mobile-cta {
+        display:block; text-align:center; background:var(--accent); color:var(--navy);
+        padding:13px 28px; border-radius:8px; font-size:14px; font-weight:500;
+        font-family:'DM Sans',sans-serif; text-decoration:none;
+      }
+      @media (max-width: 900px) {
+        .hamburger { display: flex; }
+        .nav-links { display: none !important; }
+        .nav-cta { display: none; }
+        .mobile-menu { display: block; }
+      }
+</style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <a href="index.html" class="logo">net<span>work</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="solutions.html">Solutions</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="industries.html" style="color: white">Industries</a></li>
+        <li><a href="case studies.html">Case Studies</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <a href="contact.html" class="nav-cta">Get in touch</a>
+          <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+</nav>
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+
+        <li><a href="index.html">Home</a></li>
+        <li><a href="solutions.html">Solutions</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="industries.html" style="color: white">Industries</a></li>
+        <li><a href="case studies.html">Case Studies</a></li>
+        <li><a href="about.html">About</a></li>
+            </ul>
+      <div class="mobile-cta-wrap"><a href="contact.html" class="mobile-cta">Get in touch</a></div>
+    </div>
+
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <div class="grid-bg"></div>
+      <div class="orb-left"></div>
+      <div class="orb-right"></div>
+      <div class="hero-content">
+        <div class="page-tag fade-up">Industries</div>
+        <h1 class="fade-up d1">
+          We speak your<br /><em>industry's language</em>
+        </h1>
+        <p class="hero-desc fade-up d2">
+          Network doesn't just build software — we understand the regulatory
+          pressures, user expectations, and operational realities of every
+          sector we serve.
+        </p>
+      </div>
+    </div>
+
+    <!-- INDUSTRY SELECTOR TABS -->
+    <div class="ind-selector fade-up d3">
+      <button class="ind-btn active" data-ind="finance" style="color: #1A5FBF">
+        <span class="dot"></span>Banking &amp; Finance
+      </button>
+      <button class="ind-btn" data-ind="payments" style="color: #1A5FBF">
+        <span class="dot"></span>Payments
+      </button>
+      <button class="ind-btn" data-ind="insurance" style="color: #1A5FBF">
+        <span class="dot"></span>Insurance
+      </button>
+      <button class="ind-btn" data-ind="transport" style="color: #1A5FBF">
+        <span class="dot"></span>Public Transport
+      </button>
+      <button class="ind-btn" data-ind="health" style="color: #1A5FBF">
+        <span class="dot"></span>Healthcare
+      </button>
+      <button class="ind-btn" data-ind="pensions" style="color: #1A5FBF">
+        <span class="dot"></span>Pensions
+      </button>
+      <button class="ind-btn" data-ind="media" style="color: #1A5FBF">
+        <span class="dot"></span>Media &amp; Publishing
+      </button>
+      <button class="ind-btn" data-ind="public" style="color: #1A5FBF">
+        <span class="dot"></span>Public Sector
+      </button>
+    </div>
+
+    <!-- INDUSTRY PANELS -->
+    <div class="industries-container">
+      <!-- BANKING & FINANCE -->
+      <div class="ind-panel active" id="ind-finance">
+        <div class="panel-hero">
+          <div>
+            <div class="panel-eyebrow" style="color: #1A5FBF">
+              Banking &amp; Financial Services
+            </div>
+            <h2>Where trust and technology meet</h2>
+            <p class="panel-desc">
+              We've been building software for banks and financial institutions
+              since 2001. From core banking integrations to modern mobile
+              experiences, we understand what it takes to operate in a
+              regulated, high-stakes environment.
+            </p>
+            <div class="panel-actions">
+              <a
+                href="solutions.html#banking"
+                class="btn-industry"
+                style="background: #1A5FBF"
+                >Explore banking solutions</a
+              >
+              <a
+                href="services.html"
+                class="btn-outline"
+                style="border-color: rgba(26,95,191,0.3)"
+                >Our services</a
+              >
+            </div>
+          </div>
+          <div class="panel-stats">
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">2,000+</div>
+              <div class="pstat-label">Bank clients worldwide</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">24+</div>
+              <div class="pstat-label">Years in financial services</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">PSD2</div>
+              <div class="pstat-label">Open banking certified</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="body-block">
+            <h3>Challenges we solve</h3>
+            <ul class="check-list">
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Legacy core banking systems blocking digital transformation
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Complex regulatory requirements (PSD2, GDPR, MiFID II)
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Rising customer expectations for real-time mobile banking
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Fraud and cybersecurity threats at scale
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Pressure to compete with neobanks and fintechs
+              </li>
+            </ul>
+          </div>
+          <div class="body-block">
+            <h3>How Network helps</h3>
+            <ul class="check-list">
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >White-label mobile banking platforms that launch fast
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Open banking APIs and PSD2 compliance architecture
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Digital onboarding with KYC/AML automation
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Strong authentication and fraud prevention systems
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Embedded PFM and analytics dashboards
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="related-products">
+          <div class="related-label">Related products</div>
+          <div class="products-row">
+            <a href="solutions.html#banking" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>Mobile
+              Banking Suite</a
+            >
+            <a href="solutions.html#solutions" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>Digital
+              Onboarding</a
+            >
+            <a href="solutions.html#solutions" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span
+              >SpendSmart Manager</a
+            >
+            <a href="solutions.html#identity" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>Digital
+              Identity Platform</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- PAYMENTS -->
+      <div class="ind-panel" id="ind-payments">
+        <div class="panel-hero">
+          <div>
+            <div class="panel-eyebrow" style="color: #1A5FBF">Payments</div>
+            <h2>Securing every transaction, everywhere</h2>
+            <p class="panel-desc">
+              Network is one of Europe's leading payment technology providers.
+              Our PayShield platform authenticates billions of transactions per
+              year, keeping cardholders safe and conversion rates high for
+              issuers and merchants alike.
+            </p>
+            <div class="panel-actions">
+              <a
+                href="solutions.html"
+                class="btn-industry"
+                style="background: #1A5FBF"
+                >Explore payment solutions</a
+              >
+              <a
+                href="services.html"
+                class="btn-outline"
+                style="border-color: rgba(26,95,191,0.3)"
+                >Our services</a
+              >
+            </div>
+          </div>
+          <div class="panel-stats">
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">110K+</div>
+              <div class="pstat-label">Merchants secured</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">PSX2</div>
+              <div class="pstat-label">PCF Council certified</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">SCA</div>
+              <div class="pstat-label">PSD2 compliant</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="body-block">
+            <h3>Challenges we solve</h3>
+            <ul class="check-list">
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >High cart abandonment from clunky PSX authentication
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Increasing CNP fraud and chargeback rates
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >PSD2 Strong Customer Authentication (SCA) compliance
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Multi-scheme and cross-border transaction complexity
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Tokenisation and wallet integration demands
+              </li>
+            </ul>
+          </div>
+          <div class="body-block">
+            <h3>How Network helps</h3>
+            <ul class="check-list">
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Frictionless PSX2 with adaptive risk-based authentication
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >AI-driven fraud scoring with real-time decisioning
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Issuer and acquirer processing platform
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Tokenisation and Apple Pay / Google Pay integration
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Scheme-certified testing and certification support
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="related-products">
+          <div class="related-label">Related products</div>
+          <div class="products-row">
+            <a href="solutions.html" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>3-D
+              Secure Authentication</a
+            >
+            <a href="solutions.html" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>Fraud
+              Prevention</a
+            >
+            <a href="solutions.html" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>Payment
+              Enablement Platform</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- INSURANCE -->
+      <div class="ind-panel" id="ind-insurance">
+        <div class="panel-hero">
+          <div>
+            <div class="panel-eyebrow" style="color: #1A5FBF">Insurance</div>
+            <h2>Digital-first insurance experiences</h2>
+            <p class="panel-desc">
+              The insurance sector is undergoing rapid transformation. Network
+              helps insurers modernise their customer journeys, automate claims
+              workflows, and integrate open insurance data standards — while
+              staying compliant with Solvency II and GDPR.
+            </p>
+            <div class="panel-actions">
+              <a
+                href="solutions.html"
+                class="btn-industry"
+                style="background: #1A5FBF"
+                >Explore insurance solutions</a
+              >
+              <a
+                href="services.html"
+                class="btn-outline"
+                style="border-color: rgba(26,95,191,0.3)"
+                >Our services</a
+              >
+            </div>
+          </div>
+          <div class="panel-stats">
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">S II</div>
+              <div class="pstat-label">Solvency II compliant</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">API</div>
+              <div class="pstat-label">Open insurance ready</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">CH/DE</div>
+              <div class="pstat-label">Dutch &amp; Benelux market expertise</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="body-block">
+            <h3>Challenges we solve</h3>
+            <ul class="check-list">
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Outdated policy administration and claims systems
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Poor digital self-service experiences for policyholders
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Slow, paper-heavy claims processes
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Regulatory reporting and Solvency II data demands
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Emerging telematics and IoT data integration
+              </li>
+            </ul>
+          </div>
+          <div class="body-block">
+            <h3>How Network helps</h3>
+            <ul class="check-list">
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Customer self-service portals for policy and claims
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >API-based open insurance integrations
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Automated claims triage and document processing
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Regulatory reporting and data pipeline modernisation
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Digital identity for agent and broker portals
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="related-products">
+          <div class="related-label">Related products</div>
+          <div class="products-row">
+            <a href="solutions.html" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>Digital
+              Identity Platform</a
+            >
+            <a href="solutions.html" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>Access
+              Management &amp; SSO</a
+            >
+            <a href="solutions.html" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>Custom
+              Software Development</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- PUBLIC TRANSPORT -->
+      <div class="ind-panel" id="ind-transport">
+        <div class="panel-hero">
+          <div>
+            <div class="panel-eyebrow" style="color: #1A5FBF">
+              Public Transport &amp; Mobility
+            </div>
+            <h2>Moving cities into the digital era</h2>
+            <p class="panel-desc">
+              From contactless ticketing to full MoveIQ-as-a-Service
+              platforms, Network helps transport operators reduce friction for
+              travellers and modernise their back-office infrastructure —
+              including integrations with national rail, tram, and bus networks
+              across Europe.
+            </p>
+            <div class="panel-actions">
+              <a
+                href="solutions.html"
+                class="btn-industry"
+                style="background: #1A5FBF"
+                >Explore transport solutions</a
+              >
+              <a
+                href="services.html"
+                class="btn-outline"
+                style="border-color: rgba(26,95,191,0.3)"
+                >Our services</a
+              >
+            </div>
+          </div>
+          <div class="panel-stats">
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">NFC</div>
+              <div class="pstat-label">Contactless ticketing</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">MaaS</div>
+              <div class="pstat-label">Multimodal platform</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">CH/EU</div>
+              <div class="pstat-label">Pan-European deployments</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="body-block">
+            <h3>Challenges we solve</h3>
+            <ul class="check-list">
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Fragmented ticketing systems across operators and modes
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Cash-heavy processes and manual validation overhead
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Demand for real-time journey planning integrations
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Interoperability with national and European standards
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Passenger experience expectations vs. aging infrastructure
+              </li>
+            </ul>
+          </div>
+          <div class="body-block">
+            <h3>How Network helps</h3>
+            <ul class="check-list">
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Account-based ticketing and mobile validation apps
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >QR code and NFC contactless gate integration
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >MaaS platform connecting rail, bus, bike, and car
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Back-office clearing and settlement between operators
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Passenger analytics and capacity planning dashboards
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="related-products">
+          <div class="related-label">Related products</div>
+          <div class="products-row">
+            <a href="solutions.html" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>Digital
+              Ticketing Platform</a
+            >
+            <a href="solutions.html" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span
+              >MoveIQ-as-a-Service</a
+            >
+            <a href="solutions.html" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>Payment
+              Enablement</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- HEALTHCARE -->
+      <div class="ind-panel" id="ind-health">
+        <div class="panel-hero">
+          <div>
+            <div class="panel-eyebrow" style="color: #1A5FBF">Healthcare</div>
+            <h2>Technology that improves patient outcomes</h2>
+            <p class="panel-desc">
+              Healthcare organisations face unique demands: strict data
+              protection requirements, complex stakeholder ecosystems, and the
+              very highest expectations for reliability. Network delivers
+              secure digital infrastructure that connects providers, insurers,
+              and patients — without compromising on privacy or compliance.
+            </p>
+            <div class="panel-actions">
+              <a
+                href="solutions.html"
+                class="btn-industry"
+                style="background: #1A5FBF"
+                >Explore health solutions</a
+              >
+              <a
+                href="services.html"
+                class="btn-outline"
+                style="border-color: rgba(26,95,191,0.3)"
+                >Our services</a
+              >
+            </div>
+          </div>
+          <div class="panel-stats">
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">FHIR</div>
+              <div class="pstat-label">HL7 FHIR R4 certified</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">GDPR</div>
+              <div class="pstat-label">Privacy-by-design</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">IHE</div>
+              <div class="pstat-label">Interoperability standards</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="body-block">
+            <h3>Challenges we solve</h3>
+            <ul class="check-list">
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Siloed patient data across hospitals, labs, and insurers
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >GDPR and HIPAA-compliant data sharing between institutions
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Outdated patient portal experiences
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Digital prescription management and medication adherence
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Integration with national e-health infrastructure
+              </li>
+            </ul>
+          </div>
+          <div class="body-block">
+            <h3>How Network helps</h3>
+            <ul class="check-list">
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >HL7 FHIR-based health data exchange platforms
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Secure patient portals with appointment and record access
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Digital identity and consent management for patients
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Integration with eHealth Portal (Dutch e-patient dossier) and others
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Secure messaging and teleconsultation infrastructure
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="related-products">
+          <div class="related-label">Related products</div>
+          <div class="products-row">
+            <a href="solutions.html" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>Health
+              Data Exchange</a
+            >
+            <a href="solutions.html" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>Patient
+              Portal</a
+            >
+            <a href="solutions.html" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>Digital
+              Identity Platform</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- PENSIONS -->
+      <div class="ind-panel" id="ind-pensions">
+        <div class="panel-hero">
+          <div>
+            <div class="panel-eyebrow" style="color: #1A5FBF">
+              Pensions Technology
+            </div>
+            <h2>Modernising pension administration</h2>
+            <p class="panel-desc">
+              Dutch and European pension funds manage enormous responsibility on
+              behalf of millions of members. Network's pension technology
+              solutions reduce administrative overhead, improve member
+              engagement, and ensure full regulatory compliance with IORP II and
+              IORP II requirements.
+            </p>
+            <div class="panel-actions">
+              <a
+                href="solutions.html"
+                class="btn-industry"
+                style="background: #1A5FBF"
+                >Explore pension solutions</a
+              >
+              <a
+                href="services.html"
+                class="btn-outline"
+                style="border-color: rgba(26,95,191,0.3)"
+                >Our services</a
+              >
+            </div>
+          </div>
+          <div class="panel-stats">
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">IORP</div>
+              <div class="pstat-label">Dutch pension law compliant</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">IORP</div>
+              <div class="pstat-label">EU directive compliant</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">100%</div>
+              <div class="pstat-label">Audit trail coverage</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="body-block">
+            <h3>Challenges we solve</h3>
+            <ul class="check-list">
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Manual, error-prone contribution and benefit calculations
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Low member engagement and poor digital self-service
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Complex actuarial reporting requirements
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Life event processing (retirement, disability, divorce)
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Regulatory change management and submission deadlines
+              </li>
+            </ul>
+          </div>
+          <div class="body-block">
+            <h3>How Network helps</h3>
+            <ul class="check-list">
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Core pension administration platform with full audit trail
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Member self-service portal with retirement projections
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Automated actuarial calculations and regulatory reports
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Secure document exchange with employers and authorities
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Integration with Dutch AHV and international schemes
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="related-products">
+          <div class="related-label">Related products</div>
+          <div class="products-row">
+            <a href="solutions.html" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>Pension
+              Fund Management</a
+            >
+            <a href="solutions.html" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>Member
+              Self-Service Portal</a
+            >
+            <a href="solutions.html" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>Digital
+              Identity Platform</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- MEDIA & PUBLISHING -->
+      <div class="ind-panel" id="ind-media">
+        <div class="panel-hero">
+          <div>
+            <div class="panel-eyebrow" style="color: #1A5FBF">
+              Media &amp; Publishing
+            </div>
+            <h2>Powering the business of content</h2>
+            <p class="panel-desc">
+              Publishers and media companies need digital platforms that can
+              handle scale, support subscription models, and deliver content to
+              any device. Network has delivered editorial platforms, paywall
+              solutions, and digital distribution systems for leading European
+              media groups.
+            </p>
+            <div class="panel-actions">
+              <a
+                href="solutions.html"
+                class="btn-industry"
+                style="background: #1A5FBF"
+                >Explore media solutions</a
+              >
+              <a
+                href="services.html"
+                class="btn-outline"
+                style="border-color: rgba(26,95,191,0.3)"
+                >Our services</a
+              >
+            </div>
+          </div>
+          <div class="panel-stats">
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">Web</div>
+              <div class="pstat-label">Omnichannel delivery</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">API</div>
+              <div class="pstat-label">Headless CMS integrations</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">Benelux</div>
+              <div class="pstat-label">German-speaking market focus</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="body-block">
+            <h3>Challenges we solve</h3>
+            <ul class="check-list">
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Managing subscriptions, paywalls, and metered access
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Multi-platform content distribution (web, app, e-paper)
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Migrating from legacy CMS platforms without downtime
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Reader analytics and personalisation engines
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >GDPR-compliant data collection and consent management
+              </li>
+            </ul>
+          </div>
+          <div class="body-block">
+            <h3>How Network helps</h3>
+            <ul class="check-list">
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Subscription and paywall platform engineering
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Headless CMS implementation and migration
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Native iOS and Android news and magazine apps
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Reader data platforms and recommendation engines
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >GDPR consent management and cookie compliance
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="related-products">
+          <div class="related-label">Related products</div>
+          <div class="products-row">
+            <a href="solutions.html" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>Custom
+              Software Development</a
+            >
+            <a href="solutions.html" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>Cloud
+              &amp; DevOps</a
+            >
+            <a href="solutions.html" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>AI
+              &amp; Data Engineering</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- PUBLIC SECTOR -->
+      <div class="ind-panel" id="ind-public">
+        <div class="panel-hero">
+          <div>
+            <div class="panel-eyebrow" style="color: #1A5FBF">
+              Public Sector &amp; Government
+            </div>
+            <h2>Trusted infrastructure for public services</h2>
+            <p class="panel-desc">
+              Government agencies and public institutions require the highest
+              levels of security, accessibility, and accountability. Network
+              builds e-government portals, digital identity systems, and
+              citizen-facing applications that meet stringent public procurement
+              standards across Netherlands and Europe.
+            </p>
+            <div class="panel-actions">
+              <a
+                href="solutions.html"
+                class="btn-industry"
+                style="background: #1A5FBF"
+                >Explore public sector solutions</a
+              >
+              <a
+                href="services.html"
+                class="btn-outline"
+                style="border-color: rgba(26,95,191,0.3)"
+                >Our services</a
+              >
+            </div>
+          </div>
+          <div class="panel-stats">
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">ISO</div>
+              <div class="pstat-label">27001 certified</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">WCAG</div>
+              <div class="pstat-label">2.2 AA accessibility</div>
+            </div>
+            <div class="pstat">
+              <div class="pstat-num" style="color: #1A5FBF">CH/EU</div>
+              <div class="pstat-label">Procurement compliant</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="body-block">
+            <h3>Challenges we solve</h3>
+            <ul class="check-list">
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Legacy systems blocking digital service delivery
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Accessibility requirements (WCAG 2.2) for all citizens
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Secure citizen identity and authentication (eIDAS 2.0)
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Complex multi-agency data sharing and interoperability
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✕</span
+                >Public procurement transparency and audit requirements
+              </li>
+            </ul>
+          </div>
+          <div class="body-block">
+            <h3>How Network helps</h3>
+            <ul class="check-list">
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >e-Government citizen portals and service platforms
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Digital identity and eIDAS 2.0 wallet integration
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >Inter-agency data exchange with GDPR compliance
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >WCAG 2.2-compliant accessible front-ends
+              </li>
+              <li>
+                <span
+                  class="ck"
+                  style="background: rgba(26,95,191,0.12); color: #1A5FBF"
+                  >✓</span
+                >On-premise and sovereign cloud deployment options
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="related-products">
+          <div class="related-label">Related products</div>
+          <div class="products-row">
+            <a href="solutions.html" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>Digital
+              Identity Platform</a
+            >
+            <a href="solutions.html" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>Access
+              Management &amp; SSO</a
+            >
+            <a href="solutions.html" class="prod-pill"
+              ><span class="pill-dot" style="background: #1A5FBF"></span>Custom
+              Software Development</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- end .industries-container -->
+
+    <!-- ALL INDUSTRIES OVERVIEW -->
+    <div class="overview-section">
+      <div class="section-tag">All industries at a glance</div>
+      <h2
+        style="
+          font-family: &quot;Syne&quot;, sans-serif;
+          font-weight: 700;
+          font-size: clamp(26px, 3vw, 40px);
+          color: var(--white);
+          letter-spacing: -1px;
+          line-height: 1.15;
+          margin-bottom: 14px;
+        "
+      >
+        Every sector we serve
+      </h2>
+      <p
+        style="
+          font-size: 16px;
+          font-weight: 300;
+          color: var(--muted);
+          max-width: 500px;
+        "
+      >
+        Click any sector to explore our expertise, the challenges we solve, and
+        the products we offer.
+      </p>
+      <div class="overview-grid">
+        <a
+          href="case studies.html#case"
+          class="ov-card"
+          data-jump="finance"
+          style="border-color: rgba(26,95,191,0.2)"
+        >
+          <div class="ov-icon" style="background: rgba(26,95,191,0.1)">
+            🏦
+          </div>
+          <div class="ov-title">Banking &amp; Finance</div>
+          <div class="ov-desc">
+            Mobile banking, onboarding, open banking APIs, and fraud prevention.
+          </div>
+        </a>
+        <a
+          href="case studies.html#case"
+          class="ov-card"
+          data-jump="payments"
+          style="border-color: rgba(26,95,191,0.2)"
+        >
+          <div class="ov-icon" style="background: rgba(26,95,191,0.1)">
+            💳
+          </div>
+          <div class="ov-title">Payments</div>
+          <div class="ov-desc">
+            PayShield, fraud scoring, tokenisation, and payment enablement.
+          </div>
+        </a>
+        <a
+          href="case studies.html#case"
+          class="ov-card"
+          data-jump="insurance"
+          style="border-color: rgba(26,95,191,0.2)"
+        >
+          <div class="ov-icon" style="background: rgba(26,95,191,0.1)">
+            🛡️
+          </div>
+          <div class="ov-title">Insurance</div>
+          <div class="ov-desc">
+            Digital portals, claims automation, and open insurance integration.
+          </div>
+        </a>
+        <a
+          href="case studies.html#case"
+          class="ov-card"
+          data-jump="transport"
+          style="border-color: rgba(26,95,191,0.2)"
+        >
+          <div class="ov-icon" style="background: rgba(26,95,191,0.1)">
+            🚆
+          </div>
+          <div class="ov-title">Public Transport</div>
+          <div class="ov-desc">
+            Digital ticketing, account-based travel, and MaaS platforms.
+          </div>
+        </a>
+        <a
+          href="case studies.html#case"
+          class="ov-card"
+          data-jump="health"
+          style="border-color: rgba(26,95,191,0.2)"
+        >
+          <div class="ov-icon" style="background: rgba(26,95,191,0.1)">
+            ⚕️
+          </div>
+          <div class="ov-title">Healthcare</div>
+          <div class="ov-desc">
+            Health data exchange, patient portals, and FHIR integrations.
+          </div>
+        </a>
+        <a
+          href="case studies.html#case"
+          class="ov-card"
+          data-jump="pensions"
+          style="border-color: rgba(26,95,191,0.2)"
+        >
+          <div class="ov-icon" style="background: rgba(26,95,191,0.1)">
+            📊
+          </div>
+          <div class="ov-title">Pensions</div>
+          <div class="ov-desc">
+            Fund administration, member portals, and regulatory reporting.
+          </div>
+        </a>
+        <a
+          href="case studies.html#case"
+          class="ov-card"
+          data-jump="media"
+          style="border-color: rgba(26,95,191,0.2)"
+        >
+          <div class="ov-icon" style="background: rgba(26,95,191,0.1)">
+            📰
+          </div>
+          <div class="ov-title">Media &amp; Publishing</div>
+          <div class="ov-desc">
+            Subscription platforms, headless CMS, and content apps.
+          </div>
+        </a>
+        <a
+          href="case studies.html#case"
+          class="ov-card"
+          data-jump="public"
+          style="border-color: rgba(26,95,191,0.2)"
+        >
+          <div class="ov-icon" style="background: rgba(26,95,191,0.1)">
+            🏛️
+          </div>
+          <div class="ov-title">Public Sector</div>
+          <div class="ov-desc">
+            e-Government portals, eIDAS identity, and accessible services.
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- CTA BAND -->
+    <div class="cta-band">
+      <div class="cta-text">
+        <h3>Don't see your sector listed?</h3>
+        <p>
+          We've delivered across many more verticals. Let's talk about your
+          specific challenges.
+        </p>
+      </div>
+      <div class="cta-actions">
+        <a href="contact.html" class="btn-primary">Contact our team</a>
+        <a href="services.html" class="btn-ghost">View our services</a>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">net<span>work</span></div>
+          <p>
+            Creating a secure digital world through software solutions for
+            banking, payments, and beyond. Part of the NordAxis Group.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Solutions</h4>
+          <ul>
+            <li><a href="solutions.html#payments">Secure Payments</a></li>
+            <li><a href="solutions.html#banking">Digital Banking</a></li>
+            <li><a href="solutions.html#identity">Digital Identity</a></li>
+            <li><a href="solutions.html#mobility">Mobility</a></li>
+            <li><a href="solutions.html#healthcare">Healthcare</a></li>
+            <li><a href="solutions.html#pensions">Pensions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="knowledge-hub.html">Knowledge Hub</a></li>
+            <li><a href="careers.html#location">Locations</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Imprint</a></li>
+            <li><a href="#">Cookie Settings</a></li>
+            <li><a href="#">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Network Technologies BV. All rights reserved.</span>
+        <span>Amsterdam · Warsaw · Lisbon · Budapest · Dublin</span>
+      </div>
+    </footer>
+
+    <script>
+      // Tab switching
+      const indBtns = document.querySelectorAll(".ind-btn");
+      const indPanels = document.querySelectorAll(".ind-panel");
+
+      function switchTo(id) {
+        indBtns.forEach((b) => {
+          b.classList.toggle("active", b.dataset.ind === id);
+        });
+        indPanels.forEach((p) => {
+          p.classList.toggle("active", p.id === "ind-" + id);
+        });
+        // scroll to top of container
+        document
+          .querySelector(".industries-container")
+          .scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      indBtns.forEach((btn) => {
+        btn.addEventListener("click", () => switchTo(btn.dataset.ind));
+      });
+
+      // Overview cards jump to panel
+      document.querySelectorAll(".ov-card").forEach((card) => {
+        card.addEventListener("click", (e) => {
+          e.preventDefault();
+          switchTo(card.dataset.jump);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    </script>
+  
+  <script>
+    function toggleMenu() {
+      document.getElementById('hamburger').classList.toggle('open');
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+    document.querySelectorAll('.mobile-menu a').forEach(function(l) {
+      l.addEventListener('click', function() {
+        document.getElementById('hamburger').classList.remove('open');
+        document.getElementById('mobileMenu').classList.remove('open');
+      });
+    });
+  </script>
+
+</body>
+</html>
